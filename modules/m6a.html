@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6A, Combinational Circuits: NousGate</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js"></script>
+<script src="../labs.js"></script>
+<script src="../lesson.js"></script>
+<script src="banks/m1.js"></script>
+<script src="banks/m2.js"></script>
+<script src="banks/m3.js"></script>
+<script src="banks/m4.js"></script>
+<script src="banks/m5.js"></script>
+<script src="banks/m6a.js"></script>
+<script src="lessons/m6a-1.js"></script>
+<script src="lessons/m6a-2.js"></script>
+<script src="lessons/m6a-3.js"></script>
+<script src="lessons/m6a-4.js"></script>
+<script src="lessons/m6a-5.js"></script>
+<script src="lessons/m6a-6.js"></script>
+<script src="lessons/m6a-7.js"></script>
+<script src="lessons/m6a-examples.js"></script>
+</head>
+<body data-module="m6a">
+<a class="skip" href="#main">Skip to content</a>
+<header data-shell="header"></header>
+
+<main id="main" class="page">
+  <div class="module-hero">
+    <div class="stage-banner">
+      <div data-scene="banner"></div>
+      <p class="module-hero__kicker">Stage 6 of 9</p>
+      <h1 class="print-title">Combinational Circuits</h1>
+      <span class="module-hero__bit" data-bit="explaining"></span>
+    </div>
+    <div class="module-hero__card">
+      <p class="module-hero__lede">Bit teaches this module at the whiteboard, one small step at a time. Use Next or the arrow keys to move, and change the switches on the board whenever Bit asks.</p>
+      <div class="module-hero__progress"><span>This module</span><span class="meter" data-module-progress="m6a"></span><b data-module-pct="m6a">0%</b></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <nav data-module-nav></nav>
+    <div class="module-main" data-scope>
+
+      <!-- 1 Lesson: the teacher-led walkthrough (data: lessons/m6a-*.js) -->
+      <section class="section section--lesson" id="lesson" data-section="lesson" data-label="Lesson" data-lesson="m6a">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="book-open"></i></span><h2 class="section__title">Lesson</h2></header>
+          <div data-lesson-stage></div>
+        </div>
+      </section>
+
+      <!-- 2 Worked examples: Bit solves on the board, then your turn (data: lessons/m6a-examples.js) -->
+      <section class="section section--examples" id="examples" data-section="examples" data-label="Worked examples" data-lesson="m6a-ex" data-nosubs data-unit="Example">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="wrench"></i></span><h2 class="section__title">Worked examples</h2></header>
+          <div data-lesson-stage></div>
+        </div>
+      </section>
+
+      <!-- 3 Practice: the battle quiz -->
+      <section class="section section--practice" id="practice" data-section="practice" data-label="Practice">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="shuffle"></i></span><h2 class="section__title">Practice</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div data-quiz="m6a" data-retrieval="m1,m2,m3,m4,m5" data-mixed></div>
+        </div>
+      </section>
+
+      <!-- 4 Review: rule cards, tips, relations, notes -->
+      <section class="section section--review" id="review" data-section="review" data-label="Review">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="brain"></i></span><h2 class="section__title">Review</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="tabs" data-tabs>
+            <div class="tabs__list" role="tablist" aria-label="Review">
+              <button class="tabs__tab" role="tab" type="button">Rule cards</button>
+              <button class="tabs__tab" role="tab" type="button">Tips</button>
+              <button class="tabs__tab" role="tab" type="button">Notes view</button>
+              <button class="tabs__tab" role="tab" type="button">Source fixes</button>
+            </div>
+            <div class="tabs__panel" role="tabpanel"><div data-lesson-review="m6a" data-show="rules"></div></div>
+            <div class="tabs__panel" role="tabpanel"><div data-lesson-review="m6a" data-show="tips"></div></div>
+            <div class="tabs__panel" role="tabpanel"><div data-lesson-review="m6a" data-show="notes"></div></div>
+            <div class="tabs__panel" role="tabpanel">
+              <p>Places where the course notes or past papers look wrong. The lesson teaches the corrected version.</p>
+              <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Source</th><th scope="col">What it says</th><th scope="col">What is right</th></tr></thead><tbody>
+<tr><td>Notes, Chapter 5 (encoder bullet)</td><td>Tags the encoder with "Tested: 2018 Sem1 Q3c".</td><td>That question uses a 5 &times; 32 decoder and an OR gate. No encoder is involved.</td></tr>
+<tr><td>Notes, Chapter 5 (3-to-8 decoder)</td><td>Calls the decoder's inputs "select inputs".</td><td>Select lines belong to a MUX. A decoder's inputs are its code (address) inputs.</td></tr>
+<tr><td>PYQ 2012 Sem2 Q3</td><td>Asks for an "8:1 decoder".</td><td>An 8:1 device is a MUX. The question means a 3-to-8 (3 &times; 8) decoder.</td></tr>
+<tr><td>PYQ 2018 Sem1 Q3</td><td>Majority-of-5 sum of minterms leaves out m7.</td><td>m7 = 00111 has three 1s, so it belongs: 16 minterms in total.</td></tr>
+<tr><td>PYQ 2020 Sem1 Q4</td><td>F2 (carry or borrow) is printed without the term XZS'.</td><td>F2 needs XZS' for the carry rows; the lesson's K-map shows every group.</td></tr>
+</tbody></table></div>
+            </div>
+          </div>
+          <h3 class="review__h">Relations map</h3>
+              <div data-relmap><script type="application/json">
+{"viewBox":"0 0 720 440","nodes":[
+ {"id":"ha","label":"Half adder","x":90,"y":50,"color":"yellow","note":"S = A XOR B, C = AB. Adds two bits, no carry in."},
+ {"id":"fa","label":"Full adder","x":270,"y":50,"color":"orange","note":"Adds A, B and a carry in: S is odd parity, Cout is majority."},
+ {"id":"rca","label":"Ripple-carry adder","x":470,"y":50,"color":"tomato","note":"n full adders chained by their carries; delay grows with n."},
+ {"id":"as","label":"Adder-subtractor","x":640,"y":140,"color":"magenta","note":"XOR on each B bit and M into C0; V = Cn XOR Cn-1."},
+ {"id":"bcd","label":"BCD adder","x":470,"y":160,"color":"kraft","note":"Binary adder plus a +6 correction when the total is over 9."},
+ {"id":"mux","label":"Multiplexer","x":90,"y":200,"color":"cyan","note":"2^n inputs, n selects, one output: Y = sum of mk Ik."},
+ {"id":"dmx","label":"Demultiplexer","x":270,"y":200,"color":"mint","note":"One input routed to one of 2^n outputs."},
+ {"id":"dec","label":"Decoder","x":270,"y":310,"color":"cobalt","note":"n inputs, one of 2^n outputs active: a minterm generator, usually with an enable."},
+ {"id":"enc","label":"Priority encoder","x":470,"y":290,"color":"lime","note":"Code of the highest active input, plus a valid flag V."},
+ {"id":"xor","label":"XOR and parity","x":90,"y":340,"color":"lilac","later":true},
+ {"id":"twos","label":"2's complement","x":640,"y":290,"color":"lilac","later":true},
+ {"id":"som","label":"Minterms and SOM","x":120,"y":410,"color":"lilac","later":true},
+ {"id":"chip","label":"Chip select","x":440,"y":400,"color":"lilac","later":true},
+ {"id":"bcdc","label":"BCD code","x":640,"y":400,"color":"lilac","later":true}],
+"links":[
+ {"a":"fa","b":"ha","text":"A full adder is just two half adders with an OR gate joining their carries."},
+ {"a":"rca","b":"fa","text":"A ripple-carry adder is just n full adders with each carry out wired to the next carry in."},
+ {"a":"as","b":"rca","text":"An adder-subtractor is just a ripple-carry adder with an XOR on each B bit and M on the carry in."},
+ {"a":"as","b":"twos","text":"Subtraction is just adding the 2's complement (Module 2): flip B with the XORs, add 1 through C0."},
+ {"a":"bcd","b":"rca","text":"A BCD adder is just a 4-bit binary adder with a second adder that adds 6 when the total passes 9."},
+ {"a":"bcd","b":"bcdc","text":"The +6 is just the six unused BCD codes 1010 to 1111 (Module 2) being skipped."},
+ {"a":"dmx","b":"dec","text":"A DEMUX is just a decoder whose enable carries the data."},
+ {"a":"mux","b":"dmx","text":"A DEMUX is just a MUX run backwards: one to many instead of many to one."},
+ {"a":"mux","b":"som","text":"A MUX is just a sum of minterms of the selects (Module 4), each ANDed with a data input."},
+ {"a":"dec","b":"som","text":"Decoder plus OR is just the sum of minterms (Module 4) built in hardware."},
+ {"a":"enc","b":"dec","text":"An encoder is just a decoder run backwards: one active line in, its code out."},
+ {"a":"fa","b":"xor","text":"The full adder's sum is just 3-input XOR, which is odd parity (Module 5)."},
+ {"a":"mux","b":"xor","text":"A 4:1 MUX with inputs 0, 1, 1, 0 is just an XOR of its select lines."},
+ {"a":"dec","b":"chip","text":"Memory chip select (Module 1) is just a decoder on the high address lines."}]}
+              </script></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+<footer data-shell="footer"></footer>
+</body>
+</html>

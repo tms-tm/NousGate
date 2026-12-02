@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 8, Assembly Language: NousGate</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js"></script>
+<script src="banks/m1.js"></script>
+<script src="banks/m2.js"></script>
+<script src="banks/m3.js"></script>
+<script src="banks/m4.js"></script>
+<script src="banks/m5.js"></script>
+<script src="banks/m6a.js"></script>
+<script src="banks/m6b.js"></script>
+<script src="banks/m7.js"></script>
+<script src="banks/m8.js"></script>
+</head>
+<body data-module="m8">
+<a class="skip" href="#main">Skip to content</a>
+<header data-shell="header"></header>
+
+<main id="main" class="page">
+  <div class="module-hero">
+    <div class="stage-banner">
+      <div data-scene="banner"></div>
+      <p class="module-hero__kicker">Stage 9 of 9</p>
+      <h1 class="print-title">Assembly Language</h1>
+      <span class="module-hero__bit" data-bit="idle"></span>
+    </div>
+    <div class="module-hero__card">
+      <p class="module-hero__lede">How the CPU runs a program one instruction at a time, written in 8086 assembly: the fetch-decode-execute cycle, instruction formats, the five instruction groups, the status flags, compare-then-jump, and how to trace and write short programs.</p>
+      <div class="module-hero__progress"><span>This module</span><span class="meter" data-module-progress="m8"></span><b data-module-pct="m8">0%</b></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <nav data-module-nav></nav>
+    <div class="module-main" data-scope>
+
+      <!-- 1 Concept first -->
+      <section class="section section--concept" id="concept" data-section="concept">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="book-open"></i></span><h2 class="section__title">Concept first</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="dialogue">
+            <span class="dialogue__bit" data-bit="thinking"></span>
+            <div class="dialogue__box"><span class="dialogue__name">Bit</span><p class="dialogue__text">A CPU only ever does tiny jobs: copy this byte, add these two, compare, jump. Assembly language is that job list written in words you can read. Learn to follow it line by line, watching the registers and flags, and the whole machine stops being a mystery.</p><span class="dialogue__next" aria-hidden="true"></span></div>
+          </div>
+          <div class="prose">
+            <h3>What it is</h3>
+            <p>A CPU understands only <b>machine code</b>: instructions stored in memory as binary numbers. <b>Assembly language</b> writes each machine instruction as a short word called a <b>mnemonic</b> (such as <code>MOV</code>, <code>ADD</code> or <code>JZ</code>) followed by its <b>operands</b>, the things it works on (registers, numbers, memory addresses). A program called an <b>assembler</b> turns each assembly line into exactly one machine instruction. So <code>MOV BL, 43H</code> ("put 43H into register BL") becomes the two bytes <code>B3 43</code>.</p>
+            <p>This course uses the Intel <b>8086</b> processor and its syntax: the destination comes first, hex numbers end in H, binary numbers end in b.</p>
+            <h3>An everyday analogy</h3>
+            <p>Think of a very literal cook with a numbered recipe card. The cook has two hands and a small tray (the <b>registers</b>), a big pantry with numbered shelves (<b>memory</b>), and a finger that points at the current recipe line (the <b>instruction pointer</b>). Each line is one tiny action: "take the jar from shelf 200 into your left hand", "add the right hand to the left hand". After every action the cook sticks a few notes on the fridge: "the result was zero", "it overflowed the bowl", "the result was negative" (the <b>status flags</b>). Some lines say "if the last result was zero, skip to line 9" (a <b>conditional jump</b>). The cook never thinks ahead and never guesses: exactly one line at a time, in order, unless a jump says otherwise.</p>
+            <h3>Why computers work this way, and why you learn it</h3>
+            <p>Hardware can only follow simple, fixed steps, because each step is a few control signals sent to the ALU, the registers and the buses (Module 1). Every program in every language, from Python to a game engine, is turned into these steps in the end. Reading assembly shows you exactly what the CPU does: why a loop runs one time too many, why 127 + 1 can come out negative, why "greater than" needs a different jump for signed numbers. It is still written by hand for device drivers, small embedded chips and speed-critical code, and exam questions use it to test whether you really understand registers, flags and binary arithmetic.</p>
+          </div>
+          <div class="comic-strip">
+            <div class="panel"><span class="panel__cap">Fetch</span><p>The CPU copies the next instruction from memory, at the address in IP, into its instruction register, and moves IP on.</p></div>
+            <div class="panel"><span class="panel__cap">Decode</span><p>The control unit reads the opcode: "ADD, register AL, register BL".</p></div>
+            <div class="panel"><span class="panel__cap">Execute</span><p>The ALU adds, AL gets the result, and the flags record what happened: zero, carry, sign, overflow.</p></div>
+            <div class="panel"><span class="panel__cap">Decide</span><p>A jump reads those flags. Taken: IP gets a new address. Not taken: carry on to the next line.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 Full notes -->
+      <section class="section section--notes" id="notes" data-section="notes">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="file-text"></i></span><h2 class="section__title">Full notes and formulas</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+
+          <details class="note" open>
+            <summary>Assembly language, the assembler and the 8086 registers<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <dl class="def">
+                <dt>Machine code (machine language)</dt><dd>Instructions as binary numbers, the only form the CPU can run. Different CPU families have different machine codes.</dd>
+                <dt>Assembly language</dt><dd>A low-level language that writes each machine instruction as a mnemonic plus operands. One assembly instruction = one machine instruction.</dd>
+                <dt>Mnemonic</dt><dd>The short name of an operation: <code>MOV</code> (move, meaning copy), <code>ADD</code>, <code>CMP</code> (compare), <code>JZ</code> (jump if zero).</dd>
+                <dt>Operand</dt><dd>What the instruction works on: a register (<code>AL</code>), an immediate value written in the instruction (<code>43H</code>), or a memory location (<code>[0200H]</code>).</dd>
+                <dt>Assembler</dt><dd>The program that translates assembly into machine code. (A compiler translates a high-level language, where one line can become many instructions.)</dd>
+                <dt>Label</dt><dd>A name followed by a colon (<code>again:</code>) that marks an address so a jump can go there.</dd>
+                <dt>Comment</dt><dd>Everything after a semicolon <code>;</code>. Ignored by the assembler.</dd>
+              </dl>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Machine code, assembly language and high-level languages compared"><table class="table table--compare"><thead><tr><th scope="col">Feature</th><th scope="col">Machine code</th><th scope="col">Assembly language</th><th scope="col">High-level language</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Looks like</th><td><code>B3 43</code> (binary, usually shown in hex)</td><td><code>MOV BL, 43H</code></td><td><code>b = 0x43</code></td></tr>
+                  <tr><th scope="row">Translated by</th><td>Nothing: runs directly</td><td>Assembler, one line to one instruction</td><td>Compiler or interpreter, one line to many instructions</td></tr>
+                  <tr><th scope="row">Tied to one CPU family?</th><td>Yes</td><td>Yes</td><td>No (portable)</td></tr>
+                  <tr><th scope="row">Control over registers and flags</th><td>Total</td><td>Total</td><td>Hidden</td></tr>
+                  <tr><th scope="row">Ease of writing</th><td>Hardest</td><td>Hard</td><td>Easiest</td></tr>
+                </tbody></table></div>
+              <h3>The 8086 registers</h3>
+              <p>The 8086 is a 16-bit CPU. Its four general-purpose registers are 16 bits wide, and each can also be used as two separate 8-bit halves: <b>H</b> is the high byte, <b>L</b> the low byte. So AX = AH:AL. If AX = 1234H then AH = 12H and AL = 34H. Writing to AL changes only the low byte of AX.</p>
+              <figure class="diagram diagram--mid">
+                <svg class="dg" viewBox="0 0 400 390" role="img" aria-label="8086 register set: AX, BX, CX and DX each split into high and low bytes; SI, DI, BP and SP as 16-bit pointer and index registers; IP and FLAGS">
+<text class="dg-small" x="10" y="20">General-purpose: 16 bits, or two 8-bit halves</text>
+<text x="10" y="54">AX</text><rect class="dg-part dg-part--soft" x="50" y="30" width="80" height="36" rx="6"/><rect class="dg-part dg-part--soft" x="130" y="30" width="80" height="36" rx="6"/><text class="dg-mono" x="90" y="54" text-anchor="middle">AH</text><text class="dg-mono" x="170" y="54" text-anchor="middle">AL</text><text class="dg-small" x="222" y="53">accumulator</text>
+<text x="10" y="98">BX</text><rect class="dg-part dg-part--soft" x="50" y="74" width="80" height="36" rx="6"/><rect class="dg-part dg-part--soft" x="130" y="74" width="80" height="36" rx="6"/><text class="dg-mono" x="90" y="98" text-anchor="middle">BH</text><text class="dg-mono" x="170" y="98" text-anchor="middle">BL</text><text class="dg-small" x="222" y="97">base</text>
+<text x="10" y="142">CX</text><rect class="dg-part dg-part--soft" x="50" y="118" width="80" height="36" rx="6"/><rect class="dg-part dg-part--soft" x="130" y="118" width="80" height="36" rx="6"/><text class="dg-mono" x="90" y="142" text-anchor="middle">CH</text><text class="dg-mono" x="170" y="142" text-anchor="middle">CL</text><text class="dg-small" x="222" y="141">count</text>
+<text x="10" y="186">DX</text><rect class="dg-part dg-part--soft" x="50" y="162" width="80" height="36" rx="6"/><rect class="dg-part dg-part--soft" x="130" y="162" width="80" height="36" rx="6"/><text class="dg-mono" x="90" y="186" text-anchor="middle">DH</text><text class="dg-mono" x="170" y="186" text-anchor="middle">DL</text><text class="dg-small" x="222" y="185">data</text>
+<text class="dg-small" x="10" y="222">Pointer and index: 16 bits only</text>
+<text x="10" y="256">SI</text><rect class="dg-part" x="46" y="232" width="150" height="36" rx="6"/><text class="dg-small" x="121" y="255" text-anchor="middle">source index</text>
+<text x="200" y="256">DI</text><rect class="dg-part" x="236" y="232" width="150" height="36" rx="6"/><text class="dg-small" x="311" y="255" text-anchor="middle">dest. index</text>
+<text x="10" y="302">BP</text><rect class="dg-part" x="46" y="278" width="150" height="36" rx="6"/><text class="dg-small" x="121" y="301" text-anchor="middle">base pointer</text>
+<text x="200" y="302">SP</text><rect class="dg-part" x="236" y="278" width="150" height="36" rx="6"/><text class="dg-small" x="311" y="301" text-anchor="middle">stack pointer</text>
+<text x="10" y="356">IP</text><rect class="dg-part dg-part--accent" x="46" y="332" width="140" height="36" rx="6"/><text class="dg-small dg-ink" x="116" y="355" text-anchor="middle">next instruction</text>
+<text x="200" y="356">FLAGS</text><rect class="dg-part dg-part--accent" x="262" y="332" width="128" height="36" rx="6"/><text class="dg-small dg-ink" x="326" y="355" text-anchor="middle">CF ZF SF OF ...</text>
+</svg>
+                <figcaption>Only AX, BX, CX and DX split into 8-bit halves. IP is the 8086 name for the program counter.</figcaption>
+              </figure>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="8086 registers and their special jobs"><table class="table table--compare"><thead><tr><th scope="col">Register</th><th scope="col">Name</th><th scope="col">Special job (it can also hold any data)</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">AX (AH, AL)</th><td>Accumulator</td><td>Implied operand of <code>MUL</code> and <code>DIV</code>; some instructions are one byte shorter with AL or AX</td></tr>
+                  <tr><th scope="row">BX (BH, BL)</th><td>Base</td><td>Can hold a memory address: <code>[BX]</code></td></tr>
+                  <tr><th scope="row">CX (CH, CL)</th><td>Count</td><td>Loop counter for <code>LOOP</code>; CL holds a shift or rotate count</td></tr>
+                  <tr><th scope="row">DX (DH, DL)</th><td>Data</td><td>High half of a 16-bit <code>MUL</code> result or <code>DIV</code> dividend; I/O port number</td></tr>
+                  <tr><th scope="row">SI, DI</th><td>Source and destination index</td><td>Point into arrays: <code>[SI]</code>, <code>[DI]</code></td></tr>
+                  <tr><th scope="row">BP, SP</th><td>Base and stack pointer</td><td>Used with the stack</td></tr>
+                  <tr><th scope="row">IP</th><td>Instruction pointer</td><td>Address of the next instruction (the program counter, PC, of the textbook model)</td></tr>
+                  <tr><th scope="row">FLAGS</th><td>Flag register (status register)</td><td>Status flags CF, PF, AF, ZF, SF, OF set by results, plus control flags</td></tr>
+                  <tr><th scope="row">CS, DS, SS, ES</th><td>Segment registers</td><td>Select which 64 KB block of memory is used for code, data, stack and extra data; physical address = segment &times; 10H + offset</td></tr>
+                </tbody></table></div>
+              <h3>Intel syntax rules used in this course</h3>
+              <ol>
+                <li><b>Destination first.</b> <code>MOV AL, BL</code> copies BL <b>into</b> AL. <code>ADD AL, BL</code> means AL &larr; AL + BL. The source is never changed.</li>
+                <li><b>Number suffixes.</b> <code>43H</code> is hex, <code>01000011b</code> is binary, a plain <code>67</code> is decimal. A hex number that starts with a letter needs a leading 0: write <code>0C3H</code>, <code>0FFH</code>, because <code>FFH</code> would be read as a name.</li>
+                <li><b>Square brackets mean memory.</b> <code>MOV AL, 20H</code> loads the number 20H. <code>MOV AL, [20H]</code> loads the byte stored at address 20H. <code>[SI]</code> means "the byte or word at the address held in SI".</li>
+                <li><b>Both operands have the same size.</b> <code>MOV AL, BX</code> is an error (8 bits and 16 bits). When neither operand is a register, say the size: <code>MOV BYTE PTR [0200H], 5</code>.</li>
+                <li><b>No memory-to-memory.</b> <code>MOV [0200H], [0300H]</code> is not allowed: go through a register.</li>
+                <li><b>An immediate value can never be the destination.</b> <code>MOV 5, AL</code> is meaningless.</li>
+              </ol>
+              <div class="callout callout--check"><span class="callout__icon"><i data-icon="search-check"></i></span><p class="callout__title">Check this: the "8051" label in your notes</p><div class="callout__body">
+                <p>Your notes file the 2007 Sem2 Q9 question (final value of BL after <code>NOT</code>, <code>NEG</code>, <code>SHL</code> and <code>ROL</code>) under "8051 Assembly Language". That label is wrong for this question. The code is <b>8086</b>:</p>
+                <ul>
+                  <li><b>BL</b> is an 8086 register, the low byte of BX. The 8051 has no BL: its registers are A, B, R0 to R7, DPTR, SP and PSW.</li>
+                  <li><code>NEG</code>, <code>SHL</code> and <code>ROL</code> with a count are 8086 mnemonics. The 8051 has no NEG and no multi-bit shift; it writes complement as <code>CPL A</code> and rotate left as <code>RL A</code>, one bit at a time.</li>
+                  <li>Your course ISA is confirmed as x86/8086, so answer every assembly question in 8086 terms. The full answers (02H, E3H, 0CH, 62H, all correct in your past-year answer sheet) are worked in Examples 1 and 2.</li>
+                </ul></div></div>
+              <div class="callout callout--notes"><span class="callout__icon"><i data-icon="file-text"></i></span><p class="callout__title">From your notes</p><div class="callout__body">
+                <p>Your notes say <code>MOV</code> copies data from the source operand to the destination register, as in <code>MOV BL, 43H</code>. Right, with one widening: the destination can also be a memory location (<code>MOV [0200H], AL</code>). Your notes also mention special function registers (SFRs). SFRs belong to microcontrollers such as the 8051, where I/O ports and timers appear as registers. The 8086 has no SFR block: it reaches I/O devices through port numbers with <code>IN</code> and <code>OUT</code>.</p></div></div>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>The fetch-decode-execute cycle in register transfer steps<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p>The CPU runs every instruction with the same repeating cycle (the <b>instruction cycle</b>): <b>fetch</b> the instruction from memory, <b>decode</b> it, <b>execute</b> it, then start again with the next one. Each step is written as a <b>register transfer</b>:</p>
+              <dl class="def">
+                <dt><code>X &larr; Y</code></dt><dd>"X is loaded with the value of Y". Y is not changed.</dd>
+                <dt><code>M[X]</code></dt><dd>The memory location whose address is X.</dd>
+                <dt><code>IR(address)</code></dt><dd>The address (operand) field of the instruction now in IR.</dd>
+              </dl>
+              <p>The registers are the ones from Module 1: <b>PC</b> (address of the next instruction; IP on the 8086), <b>MAR</b> (address to access, drives the address bus), <b>MDR</b> (data read or to be written, on the data bus), <b>IR</b> (current instruction), <b>AC</b> (accumulator).</p>
+              <div class="formula"><span class="formula__label">Fetch</span><span class="formula__expr">MAR &larr; PC;  MDR &larr; M[MAR];  IR &larr; MDR;  PC &larr; PC + 1</span><span class="formula__where">PC &larr; PC + 1 may happen at any point after MAR &larr; PC; many textbooks do it at the same time as the memory read.</span></div>
+              <div class="formula"><span class="formula__label">Decode</span><span class="formula__expr">control unit reads the opcode in IR</span><span class="formula__where">It works out the operation, where the operands are (the addressing mode, Module 7) and which control signals to send.</span></div>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Execute steps for common instructions"><table class="table table--compare"><thead><tr><th scope="col">Instruction (accumulator machine)</th><th scope="col">Execute steps</th><th scope="col">Memory accesses, fetch included</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">LOAD X (AC &larr; M[X])</th><td>MAR &larr; IR(address); MDR &larr; M[MAR]; AC &larr; MDR</td><td>2</td></tr>
+                  <tr><th scope="row">ADD X (AC &larr; AC + M[X])</th><td>MAR &larr; IR(address); MDR &larr; M[MAR]; AC &larr; AC + MDR</td><td>2</td></tr>
+                  <tr><th scope="row">STORE X (M[X] &larr; AC)</th><td>MAR &larr; IR(address); MDR &larr; AC; M[MAR] &larr; MDR</td><td>2 (one read, one write)</td></tr>
+                  <tr><th scope="row">JUMP X</th><td>PC &larr; IR(address)</td><td>1</td></tr>
+                  <tr><th scope="row">JZ X (jump if zero)</th><td>if Z = 1 then PC &larr; IR(address)</td><td>1</td></tr>
+                </tbody></table></div>
+              <h3>Step through one ADD</h3>
+              <p class="muted">PC = 0120H, AC = 0005H. Memory holds <code>ADD 0200H</code> at 0120H and the value 0003H at 0200H.</p>
+              <figure class="diagram diagram--mid">
+                <svg class="dg" id="fde-fig" viewBox="0 0 400 410" role="img" aria-label="CPU with PC, IR, control unit, MAR, MDR, ALU and accumulator, drawn above memory and joined to it by vertical address, data and control buses">
+<defs><marker id="m8-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="dg-part" x="10" y="10" width="380" height="220" rx="14"/><text class="dg-small" x="24" y="30">CPU</text>
+<g data-part="pc"><rect class="dg-part dg-part--soft" x="30" y="40" width="90" height="44" rx="8"/><text x="75" y="68" text-anchor="middle">PC</text></g>
+<g data-part="mar"><rect class="dg-part dg-part--soft" x="280" y="40" width="90" height="44" rx="8"/><text x="325" y="68" text-anchor="middle">MAR</text></g>
+<g data-part="ir"><rect class="dg-part dg-part--soft" x="30" y="110" width="90" height="44" rx="8"/><text x="75" y="138" text-anchor="middle">IR</text></g>
+<g data-part="mdr"><rect class="dg-part dg-part--soft" x="280" y="110" width="90" height="44" rx="8"/><text x="325" y="138" text-anchor="middle">MDR</text></g>
+<g data-part="cu"><rect class="dg-part dg-part--accent" x="30" y="175" width="90" height="44" rx="8"/><text class="dg-ink" x="75" y="203" text-anchor="middle">CU</text></g>
+<g data-part="alu"><rect class="dg-part dg-part--accent" x="155" y="175" width="80" height="44" rx="8"/><text class="dg-ink" x="195" y="203" text-anchor="middle">ALU</text></g>
+<g data-part="ac"><rect class="dg-part dg-part--soft" x="280" y="175" width="90" height="44" rx="8"/><text x="325" y="203" text-anchor="middle">AC</text></g>
+<path class="dg-wire" data-part="pc2mar" d="M120 62H273" marker-end="url(#m8-arr)"/>
+<path class="dg-wire" data-part="ir2mar" d="M120 120H200V76H273" marker-end="url(#m8-arr)"/>
+<path class="dg-wire" data-part="mdr2ir" d="M280 140H127" marker-end="url(#m8-arr)"/>
+<path class="dg-wire" data-part="ir2cu" d="M75 154V168" marker-end="url(#m8-arr)"/>
+<path class="dg-wire" data-part="mdr2alu" d="M300 154V163H215V168" marker-end="url(#m8-arr)"/>
+<path class="dg-wire" data-part="alu2ac" d="M235 197H273" marker-end="url(#m8-arr)"/>
+<path class="dg-bus-outline" d="M250 230V300"/><path class="dg-bus dg-bus--addr" data-part="abus" d="M250 230V300"/>
+<path class="dg-bus-outline" d="M300 230V300"/><path class="dg-bus dg-bus--data" data-part="dbus" d="M300 230V300"/>
+<path class="dg-bus-outline" d="M350 230V300"/><path class="dg-bus dg-bus--ctrl" data-part="cbus" d="M350 230V300"/>
+<text class="dg-small" x="20" y="262">buses, left to right:</text><text class="dg-small" x="20" y="280">address, data, control</text>
+<rect class="dg-part" x="10" y="300" width="380" height="100" rx="14"/><text class="dg-small" x="24" y="318">Memory</text>
+<g data-part="m120"><rect class="dg-part dg-part--soft" x="30" y="328" width="160" height="60" rx="8"/><text class="dg-small" x="110" y="352" text-anchor="middle">0120H</text><text class="dg-small" x="110" y="372" text-anchor="middle">ADD 0200H</text></g>
+<g data-part="m200"><rect class="dg-part dg-part--soft" x="210" y="328" width="160" height="60" rx="8"/><text class="dg-small" x="290" y="352" text-anchor="middle">0200H</text><text class="dg-small" x="290" y="372" text-anchor="middle">0003H</text></g>
+</svg>
+                <div class="dg-legend"><span><i style="background:var(--bus-addr)"></i>Address bus</span><span><i style="background:var(--bus-data)"></i>Data bus</span><span><i style="background:var(--bus-ctrl)"></i>Control bus</span></div>
+              </figure>
+              <div class="stepper" data-stepper data-target="fde-fig">
+                <ol class="stepper__steps">
+                  <li class="stepper__step" data-on="pc pc2mar mar" data-why="Only MAR can drive the address bus, so the address of the instruction has to be copied there first.">Fetch 1: <b>MAR &larr; PC</b>, so MAR = 0120H.</li>
+                  <li class="stepper__step" data-on="mar abus cbus m120 dbus mdr" data-why="A memory read needs an address (address bus), a command (Memory Read on the control bus) and a path back for the value (data bus).">Fetch 2: <b>MDR &larr; M[MAR]</b>. 0120H goes out on the address bus with Memory Read; the instruction <code>ADD 0200H</code> comes back on the data bus into MDR.</li>
+                  <li class="stepper__step" data-on="mdr mdr2ir ir" data-why="MDR is only a buffer. The instruction must sit in IR so the control unit can decode it while MDR is reused.">Fetch 3: <b>IR &larr; MDR</b>, so IR = <code>ADD 0200H</code>.</li>
+                  <li class="stepper__step" data-on="pc" data-why="The PC must point to the next instruction before this one executes, so the next fetch is ready (and a jump can overwrite it).">Fetch 4: <b>PC &larr; PC + 1</b>, so PC = 0121H.</li>
+                  <li class="stepper__step" data-on="ir ir2cu cu" data-why="The opcode bits tell the control unit what to do; the rest of the instruction tells it where the operand is.">Decode: the control unit reads the opcode: ADD, with a memory operand at the address in the address field, 0200H.</li>
+                  <li class="stepper__step" data-on="ir ir2mar mar abus cbus" data-why="The operand is in memory, so it needs a second memory access, and every memory access starts by putting the address in MAR.">Execute 1: <b>MAR &larr; IR(address)</b>, so MAR = 0200H, sent with Memory Read.</li>
+                  <li class="stepper__step" data-on="m200 dbus mdr" data-why="The operand arrives the same way the instruction did: over the data bus into MDR.">Execute 2: <b>MDR &larr; M[MAR]</b>, so MDR = 0003H.</li>
+                  <li class="stepper__step" data-on="mdr mdr2alu alu alu2ac ac" data-why="The ALU does the addition; the result goes back to the accumulator and the flags are updated from it.">Execute 3: <b>AC &larr; AC + MDR</b> = 0005H + 0003H = <b>0008H</b>. Flags: not zero, no carry. The cycle restarts with MAR &larr; PC = 0121H.</li>
+                </ol>
+                <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              </div>
+              <h3>The same cycle on the 8086</h3>
+              <ul>
+                <li>The program counter is called <b>IP</b>, and the fetch address is CS:IP (physical address = CS &times; 10H + IP).</li>
+                <li>8086 instructions are 1 to 6 bytes long, so IP moves on by the <b>length of the instruction in bytes</b>, not by 1. <code>MOV AL, 5AH</code> is 2 bytes, so IP goes from 0100H to 0102H.</li>
+                <li>The 8086 overlaps fetch and execute: its bus interface unit prefetches the next bytes into a 6-byte <b>instruction queue</b> while the execution unit works. A taken jump empties the queue, which is one reason jumps cost time.</li>
+              </ul>
+              <div class="callout callout--tip"><span class="callout__icon"><i data-icon="lightbulb"></i></span><p class="callout__title">Which model to write in the exam</p><div class="callout__body"><p>For a "list the register transfer steps" question, write the textbook model with PC and PC &larr; PC + 1. For an 8086 trace with addresses, IP moves by the instruction length. Say which one you use in one line and you cannot lose the mark.</p></div></div>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Instruction format: opcode and operand fields<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p>An instruction is a binary word split into <b>fields</b>:</p>
+              <dl class="def">
+                <dt>Opcode (operation code)</dt><dd>The bits that say which operation to do (add, move, jump).</dd>
+                <dt>Operand (address) fields</dt><dd>Bits that say where the operands are: a register number, a memory address, or the data itself (an immediate value).</dd>
+                <dt>Mode field</dt><dd>Bits that say how to read the operand field: the addressing mode (Module 7), such as immediate, direct or register indirect.</dd>
+              </dl>
+              <figure class="diagram diagram--mid">
+                <svg class="dg" viewBox="0 0 400 170" role="img" aria-label="Instruction formats: a generic word with opcode, mode and address fields, and the 8086 instruction MOV BL, 43H encoded as opcode byte B3 and immediate byte 43">
+<text class="dg-small" x="10" y="20">Generic format</text>
+<rect class="dg-part dg-part--accent" x="10" y="30" width="110" height="44" rx="6"/><text class="dg-ink" x="65" y="58" text-anchor="middle">Opcode</text>
+<rect class="dg-part dg-part--soft" x="120" y="30" width="80" height="44" rx="6"/><text x="160" y="58" text-anchor="middle">Mode</text>
+<rect class="dg-part" x="200" y="30" width="190" height="44" rx="6"/><text x="295" y="58" text-anchor="middle">Address or operand</text>
+<text class="dg-small" x="10" y="108">8086: MOV BL, 43H = B3 43</text>
+<rect class="dg-part dg-part--accent" x="10" y="118" width="190" height="44" rx="6"/><text class="dg-ink dg-mono" x="105" y="146" text-anchor="middle">1011 0 011 = B3H</text>
+<rect class="dg-part" x="200" y="118" width="190" height="44" rx="6"/><text class="dg-mono" x="295" y="146" text-anchor="middle">0100 0011 = 43H</text>
+</svg>
+                <figcaption>In B3H, 1011 means "move an immediate value into a register", 0 means 8-bit, and 011 is the register code for BL. The second byte is the immediate operand 43H.</figcaption>
+              </figure>
+              <div class="formula"><span class="formula__label">Operations from opcode bits</span><span class="formula__expr">k opcode bits give 2<sup>k</sup> operations; N operations need k = &lceil;log<sub>2</sub> N&rceil; bits</span><span class="formula__where">100 operations: 2<sup>6</sup> = 64 is too few, 2<sup>7</sup> = 128 is enough, so 7 bits.</span></div>
+              <div class="formula"><span class="formula__label">Locations from address bits</span><span class="formula__expr">an a-bit address field reaches 2<sup>a</sup> locations</span><span class="formula__where">The same 2<sup>n</sup> rule as the address bus in Module 1.</span></div>
+              <div class="formula"><span class="formula__label">Field widths add up</span><span class="formula__expr">instruction length = opcode + mode + every operand field</span><span class="formula__where">Spare bits = length &minus; the sum of the fields used.</span></div>
+              <p>The 8086 has variable-length instructions (1 to 6 bytes). <code>HLT</code> is 1 byte (F4H). <code>MOV BL, 43H</code> is 2 bytes. <code>MOV CX, 0005H</code> is 3 bytes (B9 05 00: the 16-bit immediate is stored low byte first, called little-endian).</p>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Three, two, one and zero-address instructions<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p>Instruction sets are grouped by <b>how many operand addresses</b> an arithmetic instruction names. Fewer addresses make each instruction shorter but the program longer. The programs below use the generic textbook notation (not 8086) with the destination first, R1 and R2 as registers, A to D and X as memory variables, and T as a temporary memory location.</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="The four instruction formats by number of addresses"><table class="table table--compare"><thead><tr><th scope="col">Format</th><th scope="col">Example</th><th scope="col">Meaning</th><th scope="col">Where the result goes</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">3-address</th><td><code>ADD X, A, B</code></td><td>X &larr; A + B</td><td>A third, separate operand</td></tr>
+                  <tr><th scope="row">2-address</th><td><code>ADD R1, B</code></td><td>R1 &larr; R1 + B</td><td>Over the first operand (destination is also a source)</td></tr>
+                  <tr><th scope="row">1-address</th><td><code>ADD B</code></td><td>AC &larr; AC + B</td><td>The implied accumulator; <code>LOAD</code> and <code>STORE</code> move AC to and from memory</td></tr>
+                  <tr><th scope="row">0-address</th><td><code>ADD</code></td><td>pop two values, push their sum</td><td>The top of a stack; only <code>PUSH</code> and <code>POP</code> name an address</td></tr>
+                </tbody></table></div>
+              <h3>Evaluate X = (A + B) &times; (C + D) in each format</h3>
+              <div class="tabs" data-tabs>
+                <div class="tabs__list"><button class="tabs__tab" type="button">3-address</button><button class="tabs__tab" type="button">2-address</button><button class="tabs__tab" type="button">1-address</button><button class="tabs__tab" type="button">0-address</button></div>
+                <div class="tabs__panel">
+<pre class="code code--asm"><span class="code__title">3-address: 3 instructions</span><span class="ln">1</span><span class="asm-op">ADD</span>   <span class="asm-reg">R1</span>, A, B        <span class="asm-cmt">; R1 &lt;- A + B</span>
+<span class="ln">2</span><span class="asm-op">ADD</span>   <span class="asm-reg">R2</span>, C, D        <span class="asm-cmt">; R2 &lt;- C + D</span>
+<span class="ln">3</span><span class="asm-op">MUL</span>   X, <span class="asm-reg">R1</span>, <span class="asm-reg">R2</span>       <span class="asm-cmt">; X &lt;- R1 * R2</span></pre>
+                  <p>Shortest program, longest instructions: each one carries three addresses.</p>
+                </div>
+                <div class="tabs__panel">
+<pre class="code code--asm"><span class="code__title">2-address: 6 instructions</span><span class="ln">1</span><span class="asm-op">MOV</span>   <span class="asm-reg">R1</span>, A           <span class="asm-cmt">; R1 &lt;- A</span>
+<span class="ln">2</span><span class="asm-op">ADD</span>   <span class="asm-reg">R1</span>, B           <span class="asm-cmt">; R1 &lt;- R1 + B</span>
+<span class="ln">3</span><span class="asm-op">MOV</span>   <span class="asm-reg">R2</span>, C           <span class="asm-cmt">; R2 &lt;- C</span>
+<span class="ln">4</span><span class="asm-op">ADD</span>   <span class="asm-reg">R2</span>, D           <span class="asm-cmt">; R2 &lt;- R2 + D</span>
+<span class="ln">5</span><span class="asm-op">MUL</span>   <span class="asm-reg">R1</span>, <span class="asm-reg">R2</span>          <span class="asm-cmt">; R1 &lt;- R1 * R2</span>
+<span class="ln">6</span><span class="asm-op">MOV</span>   X, <span class="asm-reg">R1</span>           <span class="asm-cmt">; X &lt;- R1</span></pre>
+                  <p>The first operand is overwritten, so values are copied into registers first. This is the 8086 style.</p>
+                </div>
+                <div class="tabs__panel">
+<pre class="code code--asm"><span class="code__title">1-address: 7 instructions</span><span class="ln">1</span><span class="asm-op">LOAD</span>  A               <span class="asm-cmt">; AC &lt;- A</span>
+<span class="ln">2</span><span class="asm-op">ADD</span>   B               <span class="asm-cmt">; AC &lt;- AC + B</span>
+<span class="ln">3</span><span class="asm-op">STORE</span> T               <span class="asm-cmt">; T &lt;- AC</span>
+<span class="ln">4</span><span class="asm-op">LOAD</span>  C               <span class="asm-cmt">; AC &lt;- C</span>
+<span class="ln">5</span><span class="asm-op">ADD</span>   D               <span class="asm-cmt">; AC &lt;- AC + D</span>
+<span class="ln">6</span><span class="asm-op">MUL</span>   T               <span class="asm-cmt">; AC &lt;- AC * T</span>
+<span class="ln">7</span><span class="asm-op">STORE</span> X               <span class="asm-cmt">; X &lt;- AC</span></pre>
+                  <p>With one accumulator, the first result must be parked in memory (T) while the second is worked out.</p>
+                </div>
+                <div class="tabs__panel">
+<pre class="code code--asm"><span class="code__title">0-address (stack): 8 instructions</span><span class="ln">1</span><span class="asm-op">PUSH</span>  A               <span class="asm-cmt">; stack: A</span>
+<span class="ln">2</span><span class="asm-op">PUSH</span>  B               <span class="asm-cmt">; stack: A, B</span>
+<span class="ln">3</span><span class="asm-op">ADD</span>                   <span class="asm-cmt">; stack: A+B</span>
+<span class="ln">4</span><span class="asm-op">PUSH</span>  C               <span class="asm-cmt">; stack: A+B, C</span>
+<span class="ln">5</span><span class="asm-op">PUSH</span>  D               <span class="asm-cmt">; stack: A+B, C, D</span>
+<span class="ln">6</span><span class="asm-op">ADD</span>                   <span class="asm-cmt">; stack: A+B, C+D</span>
+<span class="ln">7</span><span class="asm-op">MUL</span>                   <span class="asm-cmt">; stack: (A+B)*(C+D)</span>
+<span class="ln">8</span><span class="asm-op">POP</span>   X               <span class="asm-cmt">; X &lt;- top of stack</span></pre>
+                  <p>Write the expression in <b>postfix</b> (reverse Polish) form, A B + C D + &times;, then read it left to right: each variable becomes a <code>PUSH</code>, each operator becomes its 0-address instruction, and a final <code>POP</code> stores the answer. An operator pops the top value (second operand) and the one below it (first operand), so for <code>SUB</code> the result is lower &minus; top.</p>
+                </div>
+              </div>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of 0, 1, 2 and 3-address instructions"><table class="table table--compare"><thead><tr><th scope="col">Feature</th><th scope="col">3-address</th><th scope="col">2-address</th><th scope="col">1-address</th><th scope="col">0-address</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Instructions for X = (A+B)(C+D)</th><td>3</td><td>6</td><td>7</td><td>8</td></tr>
+                  <tr><th scope="row">Length of each instruction</th><td>Longest</td><td>Long</td><td>Short</td><td>Shortest (except PUSH and POP)</td></tr>
+                  <tr><th scope="row">Program length in instructions</th><td>Shortest</td><td>Medium</td><td>Long</td><td>Longest</td></tr>
+                  <tr><th scope="row">Operands kept in</th><td>Registers or memory, all named</td><td>Registers or memory; destination overwritten</td><td>Implied accumulator</td><td>Implied stack</td></tr>
+                  <tr><th scope="row">Typical machines</th><td>RISC CPUs with three register fields (ARM, MIPS)</td><td>8086 and other x86</td><td>Early accumulator machines, simple microcontrollers</td><td>Stack machines, calculators using reverse Polish, the Java virtual machine</td></tr>
+                </tbody></table></div>
+              <h3>Where the 8086 fits</h3>
+              <p>The 8086 is mainly a <b>2-address</b> machine: <code>ADD AX, BX</code>, <code>SUB AL, 13H</code>. A few instructions name only <b>one</b> operand and imply the other: <code>MUL BL</code> means AX &larr; AL &times; BL. Some name <b>none</b>: <code>HLT</code>, <code>CLC</code> (clear carry). The 8086 has no 3-address arithmetic.</p>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Instruction categories, with the 8086 instructions in each<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <div class="table-wrap" tabindex="0" role="region" aria-label="The five instruction categories"><table class="table table--compare"><thead><tr><th scope="col">Category</th><th scope="col">What it does</th><th scope="col">8086 instructions</th><th scope="col">Flags</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Data transfer</th><td>Copies data between registers, memory and I/O; computes nothing</td><td><code>MOV</code>, <code>XCHG</code> (swap), <code>LEA</code> (load effective address), <code>IN</code>, <code>OUT</code></td><td>None changed</td></tr>
+                  <tr><th scope="row">Arithmetic</th><td>Binary arithmetic on numbers</td><td><code>ADD</code>, <code>ADC</code> (add with carry), <code>SUB</code>, <code>SBB</code> (subtract with borrow), <code>INC</code>, <code>DEC</code>, <code>NEG</code>, <code>CMP</code>, <code>MUL</code>, <code>DIV</code></td><td>Set from the result (INC and DEC leave CF alone)</td></tr>
+                  <tr><th scope="row">Logic</th><td>Bit-by-bit Boolean operations</td><td><code>AND</code>, <code>OR</code>, <code>XOR</code>, <code>NOT</code>, <code>TEST</code></td><td>CF = OF = 0; ZF, SF, PF from the result; NOT changes none</td></tr>
+                  <tr><th scope="row">Shift and rotate</th><td>Move bits left or right</td><td><code>SHL</code>/<code>SAL</code>, <code>SHR</code>, <code>SAR</code>, <code>ROL</code>, <code>ROR</code>, <code>RCL</code>, <code>RCR</code></td><td>CF = last bit moved out; shifts also set ZF, SF, PF; rotates change only CF and OF</td></tr>
+                  <tr><th scope="row">Control (branch)</th><td>Change the order of execution by loading a new address into IP</td><td><code>JMP</code>, conditional jumps (<code>JZ</code>, <code>JC</code>, <code>JG</code>...), <code>LOOP</code>, <code>HLT</code>, <code>NOP</code>; flag control <code>CLC</code>, <code>STC</code></td><td>Jumps and LOOP change none; they only read flags</td></tr>
+                </tbody></table></div>
+              <p><code>CALL</code> and <code>RET</code> (subroutine calls, which use the stack with <code>PUSH</code> and <code>POP</code>) also belong to the control group. They are not in your notes or past papers, so this module does not go into them.</p>
+              <h3>Each instruction in one line</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="8086 instructions with their effect and an example"><table class="table table--compare"><thead><tr><th scope="col">Instruction</th><th scope="col">Effect</th><th scope="col">Example (before &rarr; after)</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>MOV d, s</code></th><td>d &larr; s</td><td>BL = 12H; <code>MOV AL, BL</code> &rarr; AL = 12H</td></tr>
+                  <tr><th scope="row"><code>XCHG a, b</code></th><td>swap a and b</td><td>AH = 12H, AL = 46H &rarr; AH = 46H, AL = 12H</td></tr>
+                  <tr><th scope="row"><code>LEA r, [m]</code></th><td>r &larr; the address of m (no memory read)</td><td>BX = 0200H; <code>LEA SI, [BX+4]</code> &rarr; SI = 0204H</td></tr>
+                  <tr><th scope="row"><code>ADD d, s</code></th><td>d &larr; d + s</td><td>AL = 34H; <code>ADD AL, 12H</code> &rarr; AL = 46H</td></tr>
+                  <tr><th scope="row"><code>ADC d, s</code></th><td>d &larr; d + s + CF</td><td>Adds the carry from a previous ADD: used for multi-byte sums</td></tr>
+                  <tr><th scope="row"><code>SUB d, s</code></th><td>d &larr; d &minus; s</td><td>AL = 12H; <code>SUB AL, 13H</code> &rarr; AL = FFH, CF = 1 (borrow)</td></tr>
+                  <tr><th scope="row"><code>SBB d, s</code></th><td>d &larr; d &minus; s &minus; CF</td><td>Multi-byte subtraction</td></tr>
+                  <tr><th scope="row"><code>INC d</code> / <code>DEC d</code></th><td>d &larr; d + 1 / d &larr; d &minus; 1</td><td>AL = FFH; <code>INC AL</code> &rarr; AL = 00H, ZF = 1, CF unchanged</td></tr>
+                  <tr><th scope="row"><code>NEG d</code></th><td>d &larr; 0 &minus; d (2's complement)</td><td>BL = 1DH; <code>NEG BL</code> &rarr; BL = E3H</td></tr>
+                  <tr><th scope="row"><code>CMP a, b</code></th><td>works out a &minus; b, sets the flags, throws the result away</td><td>AL = 05H; <code>CMP AL, 05H</code> &rarr; AL still 05H, ZF = 1</td></tr>
+                  <tr><th scope="row"><code>MUL s</code></th><td>8-bit: AX &larr; AL &times; s. 16-bit: DX:AX &larr; AX &times; s (unsigned)</td><td>AL = 10H, BL = 20H; <code>MUL BL</code> &rarr; AX = 0200H</td></tr>
+                  <tr><th scope="row"><code>DIV s</code></th><td>8-bit: AL &larr; AX &divide; s, AH &larr; remainder (unsigned)</td><td>AX = 0011H, BL = 05H; <code>DIV BL</code> &rarr; AL = 03H, AH = 02H</td></tr>
+                  <tr><th scope="row"><code>AND</code> / <code>OR</code> / <code>XOR d, s</code></th><td>bitwise AND / OR / XOR into d</td><td>AL = F0H; <code>AND AL, 0FH</code> &rarr; AL = 00H, ZF = 1</td></tr>
+                  <tr><th scope="row"><code>NOT d</code></th><td>invert every bit (1's complement)</td><td>BL = FDH; <code>NOT BL</code> &rarr; BL = 02H</td></tr>
+                  <tr><th scope="row"><code>TEST a, b</code></th><td>works out a AND b, sets the flags, throws the result away</td><td>AL = 05H; <code>TEST AL, 01H</code> &rarr; ZF = 0 (bit 0 is 1, so AL is odd)</td></tr>
+                  <tr><th scope="row"><code>JMP label</code></th><td>IP &larr; address of label, always</td><td>Skips over code or closes a loop</td></tr>
+                  <tr><th scope="row"><code>Jcc label</code></th><td>if the condition on the flags is true, IP &larr; label; otherwise go on</td><td>ZF = 1; <code>JZ done</code> &rarr; jumps</td></tr>
+                  <tr><th scope="row"><code>LOOP label</code></th><td>CX &larr; CX &minus; 1; if CX &ne; 0, IP &larr; label</td><td>CX = 1; <code>LOOP again</code> &rarr; CX = 0, falls through</td></tr>
+                  <tr><th scope="row"><code>HLT</code></th><td>stop the processor</td><td>Ends the program in these exercises</td></tr>
+                </tbody></table></div>
+              <p>MUL sets CF and OF to 1 when the upper half of the product (AH, or DX) is not zero, and leaves the other status flags undefined. DIV leaves all six status flags undefined.</p>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Register operations: halves, masks, NOT and NEG, shifts and rotates<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <h3>Working with halves</h3>
+              <p>AX, BX, CX and DX each hold one 16-bit value or two 8-bit values. They are the same bits seen two ways: with AX = 1234H, <code>MOV AL, 0FFH</code> gives AX = 12FFH (AH untouched), and <code>MOV AX, 0</code> clears both AH and AL.</p>
+              <h3>Masks with AND, OR and XOR</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Bit masks with AND, OR, XOR and TEST"><table class="table table--compare"><thead><tr><th scope="col">Job</th><th scope="col">Instruction</th><th scope="col">Rule</th><th scope="col">Example</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Clear chosen bits</th><td><code>AND</code></td><td>Mask bit 0 clears, mask bit 1 keeps</td><td><code>AND AL, 0FH</code> keeps the low 4 bits: 5AH &rarr; 0AH</td></tr>
+                  <tr><th scope="row">Set chosen bits</th><td><code>OR</code></td><td>Mask bit 1 sets, mask bit 0 keeps</td><td><code>OR AL, 80H</code> sets bit 7: 12H &rarr; 92H</td></tr>
+                  <tr><th scope="row">Flip chosen bits</th><td><code>XOR</code></td><td>Mask bit 1 flips, mask bit 0 keeps</td><td><code>XOR AL, 0FFH</code> flips all 8 bits, the same as NOT but with flags set</td></tr>
+                  <tr><th scope="row">Clear a whole register</th><td><code>XOR AX, AX</code></td><td>x XOR x = 0</td><td>AX = 0000H, ZF = 1, CF = 0</td></tr>
+                  <tr><th scope="row">Check a bit without changing it</th><td><code>TEST</code></td><td>AND, but only the flags are kept</td><td><code>TEST AL, 80H</code>: ZF = 1 means bit 7 is 0</td></tr>
+                </tbody></table></div>
+              <h3>NOT compared with NEG</h3>
+              <div class="formula"><span class="formula__label">NOT (1's complement)</span><span class="formula__expr">NOT x = FFH &minus; x (8-bit), every bit inverted</span><span class="formula__where">Changes no flags.</span></div>
+              <div class="formula"><span class="formula__label">NEG (2's complement)</span><span class="formula__expr">NEG x = (NOT x) + 1 = 100H &minus; x (8-bit), 10000H &minus; x (16-bit)</span><span class="formula__where">Sets flags as 0 &minus; x: CF = 1 unless x = 0; OF = 1 only for x = 80H (8-bit) or 8000H (16-bit), which stays the same.</span></div>
+              <h3>Shifts and rotates</h3>
+              <figure class="diagram diagram--mid">
+                <svg class="dg" viewBox="0 0 400 265" role="img" aria-label="Shift and rotate diagrams. SHL: bits move left, the MSB goes to CF and 0 enters on the right. SHR: bits move right, the LSB goes to CF and 0 enters on the left. ROL: bits move left, the MSB goes to CF and also wraps to the right end. ROR: bits move right, the LSB goes to CF and also wraps to the left end.">
+<defs><marker id="m8-arr2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0L10 5L0 10z"/></marker></defs>
+<text x="6" y="48">SHL</text><rect class="dg-part dg-part--accent" x="52" y="25" width="46" height="34" rx="6"/><text class="dg-ink" x="75" y="48" text-anchor="middle">CF</text><rect class="dg-part dg-part--soft" x="120" y="25" width="210" height="34" rx="6"/><text class="dg-mono dg-small" x="225" y="47" text-anchor="middle">b7 b6 b5 b4 b3 b2 b1 b0</text><text class="dg-mono" x="372" y="48" text-anchor="middle">0</text>
+<path class="dg-wire" d="M120 42H105" marker-end="url(#m8-arr2)"/><path class="dg-wire" d="M362 42H337" marker-end="url(#m8-arr2)"/>
+<text x="6" y="113">SHR</text><text class="dg-mono" x="78" y="113" text-anchor="middle">0</text><rect class="dg-part dg-part--soft" x="120" y="90" width="210" height="34" rx="6"/><text class="dg-mono dg-small" x="225" y="112" text-anchor="middle">b7 b6 b5 b4 b3 b2 b1 b0</text><rect class="dg-part dg-part--accent" x="350" y="90" width="46" height="34" rx="6"/><text class="dg-ink" x="373" y="113" text-anchor="middle">CF</text>
+<path class="dg-wire" d="M88 107H113" marker-end="url(#m8-arr2)"/><path class="dg-wire" d="M330 107H343" marker-end="url(#m8-arr2)"/>
+<text x="6" y="183">ROL</text><rect class="dg-part dg-part--accent" x="52" y="160" width="46" height="34" rx="6"/><text class="dg-ink" x="75" y="183" text-anchor="middle">CF</text><rect class="dg-part dg-part--soft" x="120" y="160" width="210" height="34" rx="6"/><text class="dg-mono dg-small" x="225" y="182" text-anchor="middle">b7 b6 b5 b4 b3 b2 b1 b0</text>
+<path class="dg-wire" d="M120 177H105" marker-end="url(#m8-arr2)"/><path class="dg-wire" d="M130 160V146H320V153" marker-end="url(#m8-arr2)"/>
+<text x="6" y="248">ROR</text><rect class="dg-part dg-part--soft" x="120" y="225" width="210" height="34" rx="6"/><text class="dg-mono dg-small" x="225" y="247" text-anchor="middle">b7 b6 b5 b4 b3 b2 b1 b0</text><rect class="dg-part dg-part--accent" x="350" y="225" width="46" height="34" rx="6"/><text class="dg-ink" x="373" y="248" text-anchor="middle">CF</text>
+<path class="dg-wire" d="M330 242H343" marker-end="url(#m8-arr2)"/><path class="dg-wire" d="M320 225V211H130V218" marker-end="url(#m8-arr2)"/>
+</svg>
+                <figcaption>A shift pushes a bit out (into CF) and lets a 0 in. A rotate pushes a bit out of one end and feeds the same bit back in at the other end, with a copy in CF.</figcaption>
+              </figure>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="All seven 8086 shift and rotate instructions"><table class="table table--compare"><thead><tr><th scope="col">Instruction</th><th scope="col">Bits move</th><th scope="col">Bit entering</th><th scope="col">CF gets</th><th scope="col">Arithmetic meaning</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>SHL</code> = <code>SAL</code> (shift left)</th><td>Left</td><td>0 into bit 0</td><td>Old MSB</td><td>&times; 2 per shift (if nothing important falls out)</td></tr>
+                  <tr><th scope="row"><code>SHR</code> (logical shift right)</th><td>Right</td><td>0 into the MSB</td><td>Old bit 0</td><td>Unsigned &divide; 2, remainder dropped</td></tr>
+                  <tr><th scope="row"><code>SAR</code> (arithmetic shift right)</th><td>Right</td><td>A copy of the old MSB (sign kept)</td><td>Old bit 0</td><td>Signed &divide; 2, rounding down: F0H (&minus;16) &rarr; F8H (&minus;8)</td></tr>
+                  <tr><th scope="row"><code>ROL</code> (rotate left)</th><td>Left</td><td>The old MSB, wrapped round</td><td>Old MSB</td><td>None; no bits are lost</td></tr>
+                  <tr><th scope="row"><code>ROR</code> (rotate right)</th><td>Right</td><td>The old bit 0, wrapped round</td><td>Old bit 0</td><td>None</td></tr>
+                  <tr><th scope="row"><code>RCL</code> (rotate left through carry)</th><td>Left</td><td>The old CF</td><td>Old MSB</td><td>A 9-bit (or 17-bit) rotate with CF as the extra bit</td></tr>
+                  <tr><th scope="row"><code>RCR</code> (rotate right through carry)</th><td>Right</td><td>The old CF</td><td>Old bit 0</td><td>Same, to the right</td></tr>
+                </tbody></table></div>
+              <ul>
+                <li>Shifting by n moves every bit n places: <code>SHL BL, 2</code> = shift left twice. CF holds the <b>last</b> bit moved out.</li>
+                <li>On a byte, <b>rotating by 4</b> swaps the two hex digits (26H &rarr; 62H), and rotating by 8 gives the original back.</li>
+                <li>OF after a shift or rotate is defined only when the count is 1. For larger counts the 8086 leaves it undefined (shown as ? in traces).</li>
+              </ul>
+              <div class="callout callout--check"><span class="callout__icon"><i data-icon="search-check"></i></span><p class="callout__title">Check this: shift counts on the original 8086</p><div class="callout__body">
+                <p>Your past paper writes <code>SHL BL, 2</code> and <code>ROL BL, 4</code>. On the original 8086 the count must be either 1 or the CL register; an immediate count bigger than 1 was added with the 80186 and works on every later x86 (and in emulators such as emu8086). The result is the same either way. In the exam, answer the question as written. In your own 8086 code, write:</p>
+                <p><code>MOV CL, 2</code> then <code>SHL BL, CL</code>.</p>
+                <p>The paper also writes binary with a space, <code>1111 1101b</code>. That spacing is only for reading; an assembler needs <code>11111101b</code>.</p></div></div>
+              <div class="callout callout--notes"><span class="callout__icon"><i data-icon="file-text"></i></span><p class="callout__title">From your notes and past papers</p><div class="callout__body">
+                <p>Your notes say NOT gives the 1's complement and NEG the 2's complement, and that SHL, SHR and ROL manipulate bits. All correct. The answers in your past-year sheet for 2007 Sem2 Q9 (02H, E3H, 0CH, 62H) and for the 2020 Sem1 Q3 5-bit register (rotate right 4 times: 10011; shift left 3 times: 01000; shift right 2 times: 00110) are also correct. Anchor on them.</p></div></div>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Status flags: what each means and which instructions set it<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p>A <b>status flag</b> is one bit in the FLAGS register that records something about the <b>last result</b> that changed it. Conditional jumps read the flags, so the flags are how a program makes decisions.</p>
+              <figure class="diagram diagram--mid">
+                <svg class="dg" viewBox="0 0 400 160" role="img" aria-label="The 16-bit 8086 FLAGS register drawn as two rows of 8 bits: OF is bit 11, DF bit 10, IF bit 9, TF bit 8, SF bit 7, ZF bit 6, AF bit 4, PF bit 2, CF bit 0; the other bits are unused">
+<text class="dg-small" x="46" y="20" text-anchor="middle">15</text><rect class="dg-part dg-part--soft" x="24" y="28" width="44" height="40"/><text class="dg-small" x="90" y="20" text-anchor="middle">14</text><rect class="dg-part dg-part--soft" x="68" y="28" width="44" height="40"/><text class="dg-small" x="134" y="20" text-anchor="middle">13</text><rect class="dg-part dg-part--soft" x="112" y="28" width="44" height="40"/><text class="dg-small" x="178" y="20" text-anchor="middle">12</text><rect class="dg-part dg-part--soft" x="156" y="28" width="44" height="40"/><text class="dg-small" x="222" y="20" text-anchor="middle">11</text><rect class="dg-part dg-part--accent" x="200" y="28" width="44" height="40"/><text class="dg-small dg-ink" x="222" y="53" text-anchor="middle">OF</text><text class="dg-small" x="266" y="20" text-anchor="middle">10</text><rect class="dg-part" x="244" y="28" width="44" height="40"/><text class="dg-small" x="266" y="53" text-anchor="middle">DF</text><text class="dg-small" x="310" y="20" text-anchor="middle">9</text><rect class="dg-part" x="288" y="28" width="44" height="40"/><text class="dg-small" x="310" y="53" text-anchor="middle">IF</text><text class="dg-small" x="354" y="20" text-anchor="middle">8</text><rect class="dg-part" x="332" y="28" width="44" height="40"/><text class="dg-small" x="354" y="53" text-anchor="middle">TF</text>
+<text class="dg-small" x="46" y="100" text-anchor="middle">7</text><rect class="dg-part dg-part--accent" x="24" y="108" width="44" height="40"/><text class="dg-small dg-ink" x="46" y="133" text-anchor="middle">SF</text><text class="dg-small" x="90" y="100" text-anchor="middle">6</text><rect class="dg-part dg-part--accent" x="68" y="108" width="44" height="40"/><text class="dg-small dg-ink" x="90" y="133" text-anchor="middle">ZF</text><text class="dg-small" x="134" y="100" text-anchor="middle">5</text><rect class="dg-part dg-part--soft" x="112" y="108" width="44" height="40"/><text class="dg-small" x="178" y="100" text-anchor="middle">4</text><rect class="dg-part dg-part--accent" x="156" y="108" width="44" height="40"/><text class="dg-small dg-ink" x="178" y="133" text-anchor="middle">AF</text><text class="dg-small" x="222" y="100" text-anchor="middle">3</text><rect class="dg-part dg-part--soft" x="200" y="108" width="44" height="40"/><text class="dg-small" x="266" y="100" text-anchor="middle">2</text><rect class="dg-part dg-part--accent" x="244" y="108" width="44" height="40"/><text class="dg-small dg-ink" x="266" y="133" text-anchor="middle">PF</text><text class="dg-small" x="310" y="100" text-anchor="middle">1</text><rect class="dg-part dg-part--soft" x="288" y="108" width="44" height="40"/><text class="dg-small" x="354" y="100" text-anchor="middle">0</text><rect class="dg-part dg-part--accent" x="332" y="108" width="44" height="40"/><text class="dg-small dg-ink" x="354" y="133" text-anchor="middle">CF</text>
+</svg>
+                <figcaption>Top row: bits 15 to 8; bottom row: bits 7 to 0. Yellow: the six status flags. White: control flags (direction, interrupt, trap). Grey: unused.</figcaption>
+              </figure>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="The six status flags"><table class="table table--compare"><thead><tr><th scope="col">Flag</th><th scope="col">Set to 1 when</th><th scope="col">Read the result as</th><th scope="col">8-bit example</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">CF carry</th><td>An addition carries out of the MSB, or a subtraction needs a borrow (destination &lt; source as unsigned numbers). Shifts and rotates put the bit moved out here.</td><td>Unsigned</td><td>FFH + 01H = 1|00H: CF = 1</td></tr>
+                  <tr><th scope="row">ZF zero</th><td>The result is exactly 0</td><td>Either</td><td>05H &minus; 05H = 00H: ZF = 1</td></tr>
+                  <tr><th scope="row">SF sign</th><td>The MSB of the result is 1 (SF is a copy of bit 7, or bit 15)</td><td>Signed</td><td>12H &minus; 13H = FFH: SF = 1</td></tr>
+                  <tr><th scope="row">OF overflow</th><td>The signed result does not fit: two operands of the same sign give a result of the other sign (ADD); or operands of different signs give a result whose sign differs from the destination's (SUB, CMP)</td><td>Signed</td><td>7FH + 01H = 80H: +127 + 1 came out as &minus;128, OF = 1</td></tr>
+                  <tr><th scope="row">PF parity</th><td>The low byte of the result has an even number of 1 bits</td><td>Bit count</td><td>Result 03H = 0000 0011, two 1s: PF = 1</td></tr>
+                  <tr><th scope="row">AF auxiliary carry</th><td>A carry out of bit 3 into bit 4 (or a borrow into bit 3)</td><td>BCD arithmetic</td><td>08H + 08H = 10H: AF = 1</td></tr>
+                </tbody></table></div>
+              <h3>Carry and overflow are different questions</h3>
+              <p>The CPU does the same binary addition whether you mean the bits as unsigned or signed. It sets <b>both</b> flags, and you read the one that matches your numbers: <b>CF</b> answers "did the unsigned result fit?", <b>OF</b> answers "did the signed result fit?" (Module 2, overflow).</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Four additions showing every combination of carry and overflow"><table class="table table--compare"><thead><tr><th scope="col">Addition (8-bit)</th><th scope="col">Unsigned reading</th><th scope="col">Signed reading</th><th scope="col">CF</th><th scope="col">OF</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">34H + 12H = 46H</th><td>52 + 18 = 70, fits</td><td>+52 + 18 = +70, fits</td><td>0</td><td>0</td></tr>
+                  <tr><th scope="row">FFH + 01H = 00H</th><td>255 + 1 = 256, too big</td><td>&minus;1 + 1 = 0, fits</td><td>1</td><td>0</td></tr>
+                  <tr><th scope="row">7FH + 01H = 80H</th><td>127 + 1 = 128, fits</td><td>+127 + 1 = &minus;128, wrong sign</td><td>0</td><td>1</td></tr>
+                  <tr><th scope="row">80H + 80H = 00H</th><td>128 + 128 = 256, too big</td><td>&minus;128 + &minus;128 = 0, wrong sign</td><td>1</td><td>1</td></tr>
+                </tbody></table></div>
+              <div class="formula"><span class="formula__label">Overflow test, addition</span><span class="formula__expr">OF = 1 &hArr; sign(a) = sign(b) and sign(result) &ne; sign(a)</span><span class="formula__where">Equivalently, OF = carry into the MSB XOR carry out of the MSB.</span></div>
+              <div class="formula"><span class="formula__label">Overflow test, subtraction a &minus; b</span><span class="formula__expr">OF = 1 &hArr; sign(a) &ne; sign(b) and sign(result) &ne; sign(a)</span><span class="formula__where">Same-sign operands can never overflow when subtracted.</span></div>
+              <h3>Which instructions change which flags</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Flags changed by each instruction group"><table class="table table--compare"><thead><tr><th scope="col">Instructions</th><th scope="col">CF</th><th scope="col">ZF, SF, PF</th><th scope="col">OF</th><th scope="col">AF</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>MOV</code>, <code>XCHG</code>, <code>LEA</code>, <code>NOT</code>, <code>JMP</code>, all Jcc, <code>LOOP</code></th><td>Unchanged</td><td>Unchanged</td><td>Unchanged</td><td>Unchanged</td></tr>
+                  <tr><th scope="row"><code>ADD</code>, <code>ADC</code>, <code>SUB</code>, <code>SBB</code>, <code>CMP</code></th><td>Set</td><td>Set</td><td>Set</td><td>Set</td></tr>
+                  <tr><th scope="row"><code>NEG</code></th><td>1 unless the operand was 0</td><td>Set</td><td>1 only for 80H or 8000H</td><td>Set</td></tr>
+                  <tr><th scope="row"><code>INC</code>, <code>DEC</code></th><td><b>Unchanged</b></td><td>Set</td><td>Set</td><td>Set</td></tr>
+                  <tr><th scope="row"><code>AND</code>, <code>OR</code>, <code>XOR</code>, <code>TEST</code></th><td>Cleared to 0</td><td>Set</td><td>Cleared to 0</td><td>Undefined</td></tr>
+                  <tr><th scope="row"><code>SHL</code>, <code>SHR</code>, <code>SAR</code></th><td>Last bit out</td><td>Set</td><td>Count 1 only</td><td>Undefined</td></tr>
+                  <tr><th scope="row"><code>ROL</code>, <code>ROR</code>, <code>RCL</code>, <code>RCR</code></th><td>Last bit out</td><td><b>Unchanged</b></td><td>Count 1 only</td><td>Unchanged</td></tr>
+                  <tr><th scope="row"><code>CLC</code> / <code>STC</code> / <code>CMC</code></th><td>0 / 1 / inverted</td><td>Unchanged</td><td>Unchanged</td><td>Unchanged</td></tr>
+                </tbody></table></div>
+              <p>"Set" means set or cleared to match the result. "Unchanged" means the flag keeps whatever value the last flag-changing instruction left there, which is why traces must carry flags forward.</p>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Compare, then jump: unconditional and conditional jumps<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p>A decision in assembly takes two instructions: one that <b>sets flags</b> (usually <code>CMP</code>) and one that <b>reads them</b> (a conditional jump).</p>
+              <ul>
+                <li><code>CMP a, b</code> does a &minus; b exactly like <code>SUB</code>, sets all six status flags, and <b>throws the result away</b>: a and b are unchanged.</li>
+                <li>An <b>unconditional jump</b>, <code>JMP label</code>, always loads IP with the label's address.</li>
+                <li>A <b>conditional jump</b>, <code>Jcc label</code>, loads IP with the label's address only if its condition on the flags is true. If not, nothing happens and IP simply points at the next instruction (falling through).</li>
+              </ul>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="8086 conditional jumps after CMP a, b"><table class="table table--compare"><thead><tr><th scope="col">Jump</th><th scope="col">Meaning after <code>CMP a, b</code></th><th scope="col">Flag condition</th><th scope="col">Use for</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>JE</code> = <code>JZ</code></th><td>a = b (result zero)</td><td>ZF = 1</td><td>Both</td></tr>
+                  <tr><th scope="row"><code>JNE</code> = <code>JNZ</code></th><td>a &ne; b</td><td>ZF = 0</td><td>Both</td></tr>
+                  <tr><th scope="row"><code>JA</code> = <code>JNBE</code></th><td>a &gt; b, above</td><td>CF = 0 and ZF = 0</td><td>Unsigned</td></tr>
+                  <tr><th scope="row"><code>JAE</code> = <code>JNB</code> = <code>JNC</code></th><td>a &ge; b</td><td>CF = 0</td><td>Unsigned</td></tr>
+                  <tr><th scope="row"><code>JB</code> = <code>JNAE</code> = <code>JC</code></th><td>a &lt; b, below</td><td>CF = 1</td><td>Unsigned</td></tr>
+                  <tr><th scope="row"><code>JBE</code> = <code>JNA</code></th><td>a &le; b</td><td>CF = 1 or ZF = 1</td><td>Unsigned</td></tr>
+                  <tr><th scope="row"><code>JG</code> = <code>JNLE</code></th><td>a &gt; b, greater</td><td>ZF = 0 and SF = OF</td><td>Signed</td></tr>
+                  <tr><th scope="row"><code>JGE</code> = <code>JNL</code></th><td>a &ge; b</td><td>SF = OF</td><td>Signed</td></tr>
+                  <tr><th scope="row"><code>JL</code> = <code>JNGE</code></th><td>a &lt; b, less</td><td>SF &ne; OF</td><td>Signed</td></tr>
+                  <tr><th scope="row"><code>JLE</code> = <code>JNG</code></th><td>a &le; b</td><td>ZF = 1 or SF &ne; OF</td><td>Signed</td></tr>
+                  <tr><th scope="row"><code>JS</code> / <code>JNS</code></th><td>result negative / not negative</td><td>SF = 1 / SF = 0</td><td>Signed</td></tr>
+                  <tr><th scope="row"><code>JO</code> / <code>JNO</code></th><td>signed overflow / none</td><td>OF = 1 / OF = 0</td><td>Signed</td></tr>
+                  <tr><th scope="row"><code>JP</code> / <code>JNP</code></th><td>parity even / odd</td><td>PF = 1 / PF = 0</td><td>Bit counts</td></tr>
+                  <tr><th scope="row"><code>JCXZ</code></th><td>CX = 0 (no CMP needed)</td><td>CX register, not a flag</td><td>Guarding a LOOP</td></tr>
+                </tbody></table></div>
+              <h3>Why signed "less" is SF &ne; OF</h3>
+              <p>After a &minus; b, a negative result (SF = 1) means a &lt; b, unless the subtraction overflowed, in which case the sign bit is wrong and the truth is the opposite. So "a &lt; b" is "SF = 1 without overflow, or SF = 0 with overflow", which is SF &ne; OF. For unsigned numbers a borrow (CF = 1) means a &lt; b directly.</p>
+              <div class="callout callout--insight"><span class="callout__icon"><i data-icon="gem"></i></span><p class="callout__title">Above and below, greater and less</p><div class="callout__body"><p><b>A</b>bove and <b>B</b>elow are for unsigned numbers (they read CF). <b>G</b>reater and <b>L</b>ess are for signed numbers (they read SF and OF). Equal (JE/JNE) works for both. The same bits can give opposite answers: F0H against 10H is <b>above</b> (240 &gt; 16) but <b>less</b> (&minus;16 &lt; 16). Example 7 shows every jump for that case.</p></div></div>
+              <h3>Jump range and the displacement</h3>
+              <p>On the 8086 a conditional jump stores a signed 8-bit <b>displacement</b>: the distance from the next instruction to the target, so it can reach &minus;128 to +127 bytes (relative addressing, Module 7). <code>JMP</code> can also use a 16-bit displacement to reach anywhere in the code segment. If a conditional target is too far, flip the condition and jump over a <code>JMP</code>.</p>
+              <div class="formula"><span class="formula__label">Displacement</span><span class="formula__expr">displacement = target address &minus; address of the next instruction</span><span class="formula__where">When taken: IP &larr; IP(next) + displacement. A JZ at 010AH (2 bytes) to 010EH: 010EH &minus; 010CH = 02H, so it is coded 74 02.</span></div>
+              <h3>Patterns: if, if-else and loops</h3>
+<pre class="code code--asm"><span class="code__title">If AL = BL then DL = 1 (jump over the "then" part with the opposite condition)</span><span class="ln">1</span>      <span class="asm-op">CMP</span>   <span class="asm-reg">AL</span>, <span class="asm-reg">BL</span>
+<span class="ln">2</span>      <span class="asm-op">JNE</span>   <span class="asm-label">skip</span>            <span class="asm-cmt">; condition false: jump over</span>
+<span class="ln">3</span>      <span class="asm-op">MOV</span>   <span class="asm-reg">DL</span>, <span class="asm-num">1</span>           <span class="asm-cmt">; the "then" part</span>
+<span class="ln">4</span><span class="asm-label">skip:</span> <span class="asm-op">HLT</span></pre>
+<pre class="code code--asm"><span class="code__title">If AL > BL (signed) then DL = AL else DL = BL</span><span class="ln">1</span>       <span class="asm-op">CMP</span>   <span class="asm-reg">AL</span>, <span class="asm-reg">BL</span>
+<span class="ln">2</span>       <span class="asm-op">JLE</span>   <span class="asm-label">other</span>           <span class="asm-cmt">; not greater: go to else</span>
+<span class="ln">3</span>       <span class="asm-op">MOV</span>   <span class="asm-reg">DL</span>, <span class="asm-reg">AL</span>          <span class="asm-cmt">; then</span>
+<span class="ln">4</span>       <span class="asm-op">JMP</span>   <span class="asm-label">done</span>            <span class="asm-cmt">; skip the else part</span>
+<span class="ln">5</span><span class="asm-label">other:</span> <span class="asm-op">MOV</span>   <span class="asm-reg">DL</span>, <span class="asm-reg">BL</span>          <span class="asm-cmt">; else</span>
+<span class="ln">6</span><span class="asm-label">done:</span>  <span class="asm-op">HLT</span></pre>
+              <p>The trick for an if: jump <b>around</b> the "then" block using the <b>opposite</b> condition. An if-else also needs an unconditional <code>JMP</code> at the end of the "then" block, or the CPU runs straight into the "else" block.</p>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Loops with CX and LOOP<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <div class="formula"><span class="formula__label">LOOP label</span><span class="formula__expr">CX &larr; CX &minus; 1; if CX &ne; 0 then IP &larr; label</span><span class="formula__where">Decrement first, then test. Changes no flags.</span></div>
+              <ul>
+                <li>Load CX with n before the loop and the body runs <b>n times</b>; CX goes n, n &minus; 1, ..., 1, and the loop exits when CX reaches 0.</li>
+                <li>If CX = 0 at the start, the first LOOP makes it FFFFH, not zero, so the body runs <b>65,536 times</b>. Guard with <code>JCXZ</code> if CX might be 0.</li>
+                <li><code>DEC CX</code> then <code>JNZ label</code> does the same counting, but DEC changes ZF, SF, OF, PF and AF (not CF). LOOP changes no flags, which matters if the body uses them.</li>
+                <li>A loop can also be built with any compare: <code>CMP SI, 0204H</code> then <code>JB again</code>.</li>
+              </ul>
+<pre class="code code--asm"><span class="code__title">Counting loop: add 4 + 3 + 2 + 1 into AX (traced in Example 9)</span><span class="ln">1</span>       <span class="asm-op">MOV</span>   <span class="asm-reg">AX</span>, <span class="asm-num">0</span>           <span class="asm-cmt">; running total</span>
+<span class="ln">2</span>       <span class="asm-op">MOV</span>   <span class="asm-reg">CX</span>, <span class="asm-num">4</span>           <span class="asm-cmt">; loop count</span>
+<span class="ln">3</span><span class="asm-label">again:</span> <span class="asm-op">ADD</span>   <span class="asm-reg">AX</span>, <span class="asm-reg">CX</span>          <span class="asm-cmt">; add the current count</span>
+<span class="ln">4</span>       <span class="asm-op">LOOP</span>  <span class="asm-label">again</span>           <span class="asm-cmt">; CX - 1, repeat while CX is not 0</span>
+<span class="ln">5</span>       <span class="asm-op">HLT</span>                   <span class="asm-cmt">; AX = 000AH = 10</span></pre>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Tracing a program: registers, flags, IP and memory<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p>To <b>trace</b> a program is to run it by hand and record the state after every instruction. A trace table has one row per executed instruction (a loop body appears once per pass) and one column for each register, memory location and flag the program uses, plus IP.</p>
+              <ol>
+                <li>Write the starting state. If the question gives none, say "assume all registers and flags are 0".</li>
+                <li>For each instruction, change <b>only the destination</b> (and CX for LOOP, and memory for a store). Copy every other column down unchanged.</li>
+                <li>Update the flags by the instruction's group (table above). For MOV, XCHG, NOT, jumps and LOOP, copy the flags down. For INC and DEC, copy CF down.</li>
+                <li>IP after an instruction = address of the next instruction, unless a jump is taken (then IP = the target).</li>
+                <li>Work in hex and keep to the register width: 8-bit results wrap at 100H, 16-bit at 10000H.</li>
+              </ol>
+              <h3>Trace it: register operations</h3>
+              <p class="muted">Assume every register and flag starts at 0. Bold values changed on that row. The IP column is IP after the instruction.</p>
+<pre class="code code--asm"><span class="code__title">Register operations (addresses on the left)</span><span class="ln">1</span>0100H  <span class="asm-op">MOV</span>   <span class="asm-reg">AX</span>, <span class="asm-num">1234H</span>
+<span class="ln">2</span>0103H  <span class="asm-op">MOV</span>   <span class="asm-reg">BL</span>, <span class="asm-reg">AH</span>
+<span class="ln">3</span>0105H  <span class="asm-op">ADD</span>   <span class="asm-reg">AL</span>, <span class="asm-reg">BL</span>
+<span class="ln">4</span>0107H  <span class="asm-op">XCHG</span>  <span class="asm-reg">AH</span>, <span class="asm-reg">AL</span>
+<span class="ln">5</span>0109H  <span class="asm-op">SUB</span>   <span class="asm-reg">AL</span>, <span class="asm-num">13H</span>
+<span class="ln">6</span>010BH  <span class="asm-op">MOV</span>   [<span class="asm-num">0200H</span>], <span class="asm-reg">AL</span>
+<span class="ln">7</span>010EH  <span class="asm-op">HLT</span></pre>
+<div class="dg" id="tr-notes"><div class="table-wrap" tabindex="0" role="region" aria-label="Trace of the register operations program"><table class="table table--state"><thead><tr><th scope="col">Instruction</th><th scope="col">AX</th><th scope="col">BL</th><th scope="col">M[0200H]</th><th scope="col" class="sep">CF</th><th scope="col">ZF</th><th scope="col">SF</th><th scope="col">OF</th><th scope="col" class="sep">IP</th></tr></thead><tbody>
+<tr data-part="r0"><th scope="row">Start</th><td>0000H</td><td>00H</td><td>00H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0100H</td></tr>
+<tr data-part="r1"><th scope="row">MOV AX, 1234H</th><td><b>1234H</b></td><td>00H</td><td>00H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0103H</td></tr>
+<tr data-part="r2"><th scope="row">MOV BL, AH</th><td>1234H</td><td><b>12H</b></td><td>00H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0105H</td></tr>
+<tr data-part="r3"><th scope="row">ADD AL, BL</th><td><b>1246H</b></td><td>12H</td><td>00H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0107H</td></tr>
+<tr data-part="r4"><th scope="row">XCHG AH, AL</th><td><b>4612H</b></td><td>12H</td><td>00H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0109H</td></tr>
+<tr data-part="r5"><th scope="row">SUB AL, 13H</th><td><b>46FFH</b></td><td>12H</td><td>00H</td><td class="sep"><b>1</b></td><td>0</td><td><b>1</b></td><td>0</td><td class="sep">010BH</td></tr>
+<tr data-part="r6"><th scope="row">MOV [0200H], AL</th><td>46FFH</td><td>12H</td><td><b>FFH</b></td><td class="sep">1</td><td>0</td><td>1</td><td>0</td><td class="sep">010EH</td></tr>
+</tbody></table></div></div>
+              <div class="stepper" data-stepper data-target="tr-notes">
+                <ol class="stepper__steps">
+                  <li class="stepper__step" data-on="r0" data-why="A trace needs a known starting point; with none given, assume zeros and say so.">Start: everything is 0 and IP = 0100H, the address of the first instruction.</li>
+                  <li class="stepper__step" data-on="r1" data-why="MOV copies and changes no flags. A 16-bit immediate makes this a 3-byte instruction, so IP moves on by 3.">MOV AX, 1234H: AX = 1234H, so AH = 12H and AL = 34H. IP = 0103H.</li>
+                  <li class="stepper__step" data-on="r2" data-why="The source AH is only read, never changed. Both operands are 8-bit, so the sizes match.">MOV BL, AH: BL = 12H. AX is unchanged. IP = 0105H.</li>
+                  <li class="stepper__step" data-on="r3" data-why="34H + 12H = 46H has no carry out of bit 7 (CF = 0), bit 7 of 46H is 0 (SF = 0), it is not zero, and two positive numbers gave a positive result (OF = 0).">ADD AL, BL: AL = 34H + 12H = 46H, so AX = 1246H. CF = 0, ZF = 0, SF = 0, OF = 0.</li>
+                  <li class="stepper__step" data-on="r4" data-why="XCHG is a data transfer: it swaps and leaves every flag alone.">XCHG AH, AL: the halves swap, AH = 46H and AL = 12H, so AX = 4612H. Flags unchanged.</li>
+                  <li class="stepper__step" data-on="r5" data-why="12H is less than 13H as unsigned numbers, so a borrow is needed: CF = 1. The result FFH has bit 7 set: SF = 1. Signed, 18 minus 19 = minus 1 fits in a byte: OF = 0.">SUB AL, 13H: 12H &minus; 13H = FFH (that is &minus;1), so AX = 46FFH. CF = 1, ZF = 0, SF = 1, OF = 0.</li>
+                  <li class="stepper__step" data-on="r6" data-why="A store writes memory and changes no flags, so CF = 1 and SF = 1 are carried down. MOV [addr], AL is 3 bytes (opcode plus a 2-byte address).">MOV [0200H], AL: memory 0200H &larr; FFH. Flags unchanged. IP = 010EH, where HLT stops the CPU.</li>
+                </ol>
+                <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Writing small programs: sum, loop, maximum and minimum, conditional<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p>Plan in words first, choose registers, then write. Each program below was run on a model of the 8086 to check it.</p>
+<pre class="code code--asm"><span class="code__title">Sum of 4 bytes at 0200H into AL (data 05H, 10H, 20H, 08H gives AL = 3DH)</span><span class="ln">1</span>      <span class="asm-op">MOV</span>   <span class="asm-reg">SI</span>, <span class="asm-num">0200H</span>       <span class="asm-cmt">; SI points at the first byte</span>
+<span class="ln">2</span>      <span class="asm-op">MOV</span>   <span class="asm-reg">CX</span>, <span class="asm-num">4</span>           <span class="asm-cmt">; 4 bytes to add</span>
+<span class="ln">3</span>      <span class="asm-op">MOV</span>   <span class="asm-reg">AL</span>, <span class="asm-num">0</span>           <span class="asm-cmt">; total = 0</span>
+<span class="ln">4</span><span class="asm-label">next:</span> <span class="asm-op">ADD</span>   <span class="asm-reg">AL</span>, [<span class="asm-reg">SI</span>]        <span class="asm-cmt">; total = total + byte</span>
+<span class="ln">5</span>      <span class="asm-op">INC</span>   <span class="asm-reg">SI</span>              <span class="asm-cmt">; point at the next byte</span>
+<span class="ln">6</span>      <span class="asm-op">LOOP</span>  <span class="asm-label">next</span>
+<span class="ln">7</span>      <span class="asm-op">HLT</span></pre>
+<pre class="code code--asm"><span class="code__title">Smallest of 4 unsigned bytes at 0200H into AL (data 05H, 0F0H, 7AH, 30H gives AL = 05H)</span><span class="ln">1</span>      <span class="asm-op">MOV</span>   <span class="asm-reg">SI</span>, <span class="asm-num">0200H</span>
+<span class="ln">2</span>      <span class="asm-op">MOV</span>   <span class="asm-reg">AL</span>, [<span class="asm-reg">SI</span>]        <span class="asm-cmt">; smallest so far = first byte</span>
+<span class="ln">3</span>      <span class="asm-op">MOV</span>   <span class="asm-reg">CX</span>, <span class="asm-num">3</span>           <span class="asm-cmt">; 3 more bytes to check</span>
+<span class="ln">4</span><span class="asm-label">next:</span> <span class="asm-op">INC</span>   <span class="asm-reg">SI</span>
+<span class="ln">5</span>      <span class="asm-op">CMP</span>   <span class="asm-reg">AL</span>, [<span class="asm-reg">SI</span>]
+<span class="ln">6</span>      <span class="asm-op">JBE</span>   <span class="asm-label">keep</span>            <span class="asm-cmt">; AL &lt;= byte: keep AL (unsigned)</span>
+<span class="ln">7</span>      <span class="asm-op">MOV</span>   <span class="asm-reg">AL</span>, [<span class="asm-reg">SI</span>]        <span class="asm-cmt">; found a smaller one</span>
+<span class="ln">8</span><span class="asm-label">keep:</span> <span class="asm-op">LOOP</span>  <span class="asm-label">next</span>
+<span class="ln">9</span>      <span class="asm-op">HLT</span></pre>
+<pre class="code code--asm"><span class="code__title">Count the negative bytes among 4 at 0200H into DL (data 05H, 0F0H, 7AH, 90H gives DL = 2)</span><span class="ln">1</span>        <span class="asm-op">MOV</span>   <span class="asm-reg">SI</span>, <span class="asm-num">0200H</span>
+<span class="ln">2</span>        <span class="asm-op">MOV</span>   <span class="asm-reg">CX</span>, <span class="asm-num">4</span>
+<span class="ln">3</span>        <span class="asm-op">MOV</span>   <span class="asm-reg">DL</span>, <span class="asm-num">0</span>           <span class="asm-cmt">; count = 0</span>
+<span class="ln">4</span><span class="asm-label">next:</span>   <span class="asm-op">MOV</span>   <span class="asm-reg">AL</span>, [<span class="asm-reg">SI</span>]
+<span class="ln">5</span>        <span class="asm-op">CMP</span>   <span class="asm-reg">AL</span>, <span class="asm-num">0</span>
+<span class="ln">6</span>        <span class="asm-op">JGE</span>   <span class="asm-label">notneg</span>          <span class="asm-cmt">; AL &gt;= 0 (signed): skip</span>
+<span class="ln">7</span>        <span class="asm-op">INC</span>   <span class="asm-reg">DL</span>              <span class="asm-cmt">; negative: count it</span>
+<span class="ln">8</span><span class="asm-label">notneg:</span> <span class="asm-op">INC</span>   <span class="asm-reg">SI</span>
+<span class="ln">9</span>        <span class="asm-op">LOOP</span>  <span class="asm-label">next</span>
+<span class="ln">10</span>        <span class="asm-op">HLT</span></pre>
+              <ul>
+                <li><b>Maximum or minimum:</b> keep the best so far in a register, compare with each element, and jump over the "replace" line when the current best should stay. Unsigned: <code>JAE</code> (max) or <code>JBE</code> (min). Signed: <code>JGE</code> or <code>JLE</code>.</li>
+                <li><b>Sum:</b> a total register cleared first, a pointer register (SI) moved on with <code>INC SI</code> for bytes (or <code>ADD SI, 2</code> for words), and CX as the counter.</li>
+                <li><b>Conditional:</b> compare, then jump around the code that should not run.</li>
+              </ul>
+            </div>
+          </details>
+
+          <h3 class="h3">Formula and rule sheet</h3>
+          <div class="rules">
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Fetch</span><span class="rule__expr">MAR &larr; PC; MDR &larr; M[MAR]; IR &larr; MDR; PC &larr; PC + 1</span><span class="rule__when">When it applies: every instruction; on the 8086, IP moves by the instruction length</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Execute a memory operand</span><span class="rule__expr">MAR &larr; IR(address); MDR &larr; M[MAR]; then operate</span><span class="rule__when">When it applies: LOAD, ADD, SUB with a direct address</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Opcode bits</span><span class="rule__expr">k = &lceil;log<sub>2</sub> N&rceil;; k bits give 2<sup>k</sup> operations</span><span class="rule__when">When it applies: instruction format questions</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Address-format program length</span><span class="rule__expr">(A+B)(C+D): 3, 6, 7, 8 instructions for 3, 2, 1, 0 addresses</span><span class="rule__when">When it applies: fewer addresses, shorter instructions, longer programs</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>0-address code</span><span class="rule__expr">postfix form: operand &rarr; PUSH, operator &rarr; op, end with POP</span><span class="rule__when">When it applies: stack machines; SUB and DIV use lower &minus; top, lower &divide; top</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>NEG and NOT</span><span class="rule__expr">NEG x = NOT x + 1 = 100H &minus; x; NOT x = FFH &minus; x</span><span class="rule__when">When it applies: 8-bit; use 10000H and FFFFH for 16-bit</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Shift arithmetic</span><span class="rule__expr">SHL n: &times; 2<sup>n</sup>; SHR n: unsigned &divide; 2<sup>n</sup>; SAR n: signed &divide; 2<sup>n</sup> rounding down</span><span class="rule__when">When it applies: no significant bit falls off the end</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Rotate a byte by 4</span><span class="rule__expr">swap the two hex digits</span><span class="rule__when">When it applies: ROL or ROR of an 8-bit register by 4</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>CF</span><span class="rule__expr">ADD: unsigned sum &gt; FFH; SUB/CMP: unsigned a &lt; b</span><span class="rule__when">When it applies: unsigned fit; INC and DEC never change it</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>OF</span><span class="rule__expr">ADD: same signs in, other sign out; SUB a &minus; b: different signs in, sign of a lost</span><span class="rule__when">When it applies: signed fit; AND, OR, XOR, TEST clear it</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>No-flag instructions</span><span class="rule__expr">MOV, XCHG, LEA, NOT, JMP, Jcc, LOOP</span><span class="rule__when">When it applies: carry the flags down in a trace</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Unsigned jumps</span><span class="rule__expr">JA: CF = 0 and ZF = 0; JAE: CF = 0; JB: CF = 1; JBE: CF = 1 or ZF = 1</span><span class="rule__when">When it applies: after CMP of unsigned values (addresses, counts, bytes 0 to 255)</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Signed jumps</span><span class="rule__expr">JG: ZF = 0 and SF = OF; JGE: SF = OF; JL: SF &ne; OF; JLE: ZF = 1 or SF &ne; OF</span><span class="rule__when">When it applies: after CMP of signed values (&minus;128 to +127)</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>LOOP</span><span class="rule__expr">CX &larr; CX &minus; 1; jump if CX &ne; 0; body runs CX times</span><span class="rule__when">When it applies: CX &ne; 0 at the start; CX = 0 gives 65,536 passes</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Jump displacement</span><span class="rule__expr">target &minus; address of next instruction</span><span class="rule__when">When it applies: short jumps, &minus;128 to +127 bytes</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Worked examples -->
+      <section class="section section--examples" id="examples" data-section="examples">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="wrench"></i></span><h2 class="section__title">Worked examples</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <h3 class="h3">Try it: one byte, two readings</h3>
+          <p class="muted">Flip the bits. CF and the unsigned jumps (JA, JB) read the byte as unsigned; OF, SF and the signed jumps (JG, JL) read it as 2's complement. It starts at F0H, the byte used in Examples 7 and 10.</p>
+          <div data-bits="8" data-value="240" data-signed></div>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--easy">Basic</span><h3 class="example__title">Example 1: NOT and NEG on BL (past paper 2007 Sem2 Q9 a, b)</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">Give the final value of BL in hexadecimal. (a) <code>MOV BL, 11111101b</code> then <code>NOT BL</code>. (b) <code>MOV BL, 00011101b</code> then <code>NEG BL</code>.</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="Each group of 4 bits is one hex digit: 1111 = F and 1101 = D.">(a) <code>MOV BL, 11111101b</code>: BL = 1111 1101 = <b>FDH</b>.</li>
+                <li class="stepper__step" data-why="NOT is the 1's complement: every 1 becomes 0 and every 0 becomes 1. It is a logic instruction that changes no flags.">(a) <code>NOT BL</code>: 1111 1101 &rarr; 0000 0010, so BL = <b>02H</b>.</li>
+                <li class="stepper__step" data-why="0001 = 1 and 1101 = D.">(b) <code>MOV BL, 00011101b</code>: BL = 0001 1101 = <b>1DH</b> (29).</li>
+                <li class="stepper__step" data-why="NEG is the 2's complement: invert every bit, then add 1.">(b) <code>NEG BL</code>: invert to 1110 0010 (E2H), add 1 to get 1110 0011, so BL = <b>E3H</b>.</li>
+                <li class="stepper__step" data-why="NEG sets the flags as if it did 0 - BL. Any non-zero operand needs a borrow, so CF = 1. Bit 7 of E3H is 1, so SF = 1. Only 80H can overflow.">Flags after NEG: CF = 1, ZF = 0, SF = 1, OF = 0. E3H is &minus;29 as a signed byte, the negative of 29.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> by subtraction. NOT x = FFH &minus; x: FFH &minus; FDH = 02H. NEG x = 100H &minus; x: 256 &minus; 29 = 227 = E3H. And E3H + 1DH = 100H, which is 00H in 8 bits, as a number plus its negative should be.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--easy">Basic</span><h3 class="example__title">Example 2: SHL and ROL on BL (past paper 2007 Sem2 Q9 c, d)</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">Give the final value of BL in hexadecimal, and CF. (c) <code>MOV BL, 43H</code> then <code>SHL BL, 2</code>. (d) <code>MOV BL, 26H</code> then <code>ROL BL, 4</code>.</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="Shifts and rotates work on bits, so write the hex value in binary first.">(c) BL = 43H = 0100 0011.</li>
+                <li class="stepper__step" data-why="SHL moves every bit one place left. The old bit 7 (0) drops into CF and a 0 enters at bit 0.">First shift: 1000 0110 (86H), CF = 0.</li>
+                <li class="stepper__step" data-why="The old bit 7 of 86H is 1, so this time CF = 1. CF always holds the last bit shifted out.">Second shift: 0000 1100, so BL = <b>0CH</b> and CF = <b>1</b>.</li>
+                <li class="stepper__step" data-why="Write 26H in binary before rotating.">(d) BL = 26H = 0010 0110.</li>
+                <li class="stepper__step" data-why="ROL moves every bit left and feeds the bit that leaves bit 7 back into bit 0, so no bit is lost. Four rotates move the high 4 bits round to the bottom.">Rotate left 4 times: 0100 1100, 1001 1000, 0011 0001, 0110 0010. BL = <b>62H</b>.</li>
+                <li class="stepper__step" data-why="After ROL, CF is a copy of the bit that just wrapped round, which is now bit 0 of the result. Rotates leave ZF, SF and PF alone.">CF = bit 0 of 62H = <b>0</b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> (c) shifting left twice multiplies by 4: 43H &times; 4 = 67 &times; 4 = 268 = 10CH. A byte keeps the low two digits, 0CH, and the 1 that fell off is the carry. (d) rotating a byte by 4 swaps its two hex digits: 26H becomes 62H. On the original 8086 write the counts with CL (<code>MOV CL, 2</code>, <code>SHL BL, CL</code>); the results are the same.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--easy">Basic</span><h3 class="example__title">Example 3: fetch-decode-execute, register by register</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">An accumulator CPU (one instruction per word, so PC &larr; PC + 1) has PC = 0300H and AC = 0010H. Memory holds <code>SUB 0402H</code> at 0300H, <code>STORE 0403H</code> at 0301H, and 0004H at 0402H. Give the register transfers for both instructions, the final AC, PC and M[0403H], and the number of memory accesses.</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="Every instruction starts with the same fetch: the address goes to MAR, the word comes back into MDR, moves to IR, and the PC moves on.">Fetch 1: MAR &larr; PC = 0300H; MDR &larr; M[0300H] = <code>SUB 0402H</code>; IR &larr; MDR; PC &larr; 0301H. (Memory access 1.)</li>
+                <li class="stepper__step" data-why="The control unit decodes SUB with a direct address, so it knows the operand is in memory at 0402H.">Decode: subtract the word at 0402H from AC.</li>
+                <li class="stepper__step" data-why="A memory operand needs its own read, through MAR and MDR again.">Execute: MAR &larr; IR(address) = 0402H; MDR &larr; M[0402H] = 0004H (access 2); AC &larr; AC &minus; MDR = 0010H &minus; 0004H = <b>000CH</b>.</li>
+                <li class="stepper__step" data-why="The PC already points at the next instruction, so the next fetch needs no extra work.">Fetch 2: MAR &larr; 0301H; MDR &larr; <code>STORE 0403H</code> (access 3); IR &larr; MDR; PC &larr; <b>0302H</b>.</li>
+                <li class="stepper__step" data-why="A store is a memory write: the address goes in MAR, the data goes in MDR, then Memory Write is signalled.">Execute: MAR &larr; 0403H; MDR &larr; AC = 000CH; M[0403H] &larr; MDR (access 4, a write). So M[0403H] = <b>000CH</b>.</li>
+                <li class="stepper__step" data-why="Each instruction with a direct memory operand costs one fetch plus one operand access.">Totals: AC = 000CH, PC = 0302H, M[0403H] = 000CH, <b>4 memory accesses</b> (2 fetches, 1 read, 1 write).</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> in decimal, 16 &minus; 4 = 12 = 0CH. Count accesses by rule: 2 instructions &times; (1 fetch + 1 operand access) = 4. The PC moved once per instruction: 0300H + 2 = 0302H.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--medium">Medium</span><h3 class="example__title">Example 4: one expression in 3, 2, 1 and 0-address code</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">Write programs for Y = (A &minus; B) &divide; (C + D &times; E) using 3-address, 2-address, 1-address and 0-address instructions (generic notation, destination first). Count the instructions in each.</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="The program has to follow normal precedence: multiply before add, brackets first.">Order of work: D &times; E, then C + (D &times; E), then A &minus; B, then divide.</li>
+                <li class="stepper__step" data-why="Three addresses let every result go straight to a new place, so one instruction per operator.">3-address: <code>SUB R1, A, B</code>; <code>MUL R2, D, E</code>; <code>ADD R2, C, R2</code>; <code>DIV Y, R1, R2</code>. <b>4 instructions</b>.</li>
+                <li class="stepper__step" data-why="With two addresses the destination is also a source, so each value is first copied into a register that may be overwritten.">2-address: <code>MOV R1, A</code>; <code>SUB R1, B</code>; <code>MOV R2, D</code>; <code>MUL R2, E</code>; <code>ADD R2, C</code>; <code>DIV R1, R2</code>; <code>MOV Y, R1</code>. <b>7 instructions</b>.</li>
+                <li class="stepper__step" data-why="DIV T means AC = AC / T, so the left operand (A - B) must be in AC and the right operand (the denominator) must already be in memory. So the denominator is worked out first and parked in T.">1-address: <code>LOAD D</code>; <code>MUL E</code>; <code>ADD C</code>; <code>STORE T</code>; <code>LOAD A</code>; <code>SUB B</code>; <code>DIV T</code>; <code>STORE Y</code>. <b>8 instructions</b>.</li>
+                <li class="stepper__step" data-why="Postfix writes each operator after its two operands, which is exactly the order a stack machine needs.">Postfix form: A B &minus; C D E &times; + &divide;.</li>
+                <li class="stepper__step" data-why="One PUSH per variable (5), one instruction per operator (4), and one POP to store the answer.">0-address: <code>PUSH A</code>; <code>PUSH B</code>; <code>SUB</code>; <code>PUSH C</code>; <code>PUSH D</code>; <code>PUSH E</code>; <code>MUL</code>; <code>ADD</code>; <code>DIV</code>; <code>POP Y</code>. <b>10 instructions</b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> plug in A = 20, B = 2, C = 1, D = 2, E = 4. Directly: 18 &divide; (1 + 8) = 2. Stack run: [20], [20, 2], [18], [18, 1], [18, 1, 2], [18, 1, 2, 4], [18, 1, 8], [18, 9], [2], then POP Y = 2. The 1-address run gives AC = 8, 9, T = 9, AC = 20, 18, 2: also Y = 2.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--medium">Medium</span><h3 class="example__title">Example 5: designing instruction fields</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">A CPU has 32-bit instructions, 100 different operations and 16 general-purpose registers. (a) Format R has an opcode and three register fields: how many bits are unused? (b) Format I has an opcode, one register field and a signed immediate using all remaining bits: what range can the immediate hold? (c) How many more operations fit without lengthening the opcode?</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="k bits give 2^k patterns. 2^6 = 64 is too few for 100 operations; 2^7 = 128 is enough.">Opcode: <b>7 bits</b>.</li>
+                <li class="stepper__step" data-why="One pattern per register: 16 = 2^4.">Each register field: <b>4 bits</b>.</li>
+                <li class="stepper__step" data-why="Add the fields, then subtract from the instruction length.">(a) 7 + 3 &times; 4 = 19 bits used, so 32 &minus; 19 = <b>13 bits unused</b>.</li>
+                <li class="stepper__step" data-why="Everything that is not opcode or register is immediate.">(b) Immediate width = 32 &minus; 7 &minus; 4 = <b>21 bits</b>.</li>
+                <li class="stepper__step" data-why="An n-bit 2's complement field holds -2^(n-1) to 2^(n-1) - 1 (Module 2).">Range = &minus;2<sup>20</sup> to 2<sup>20</sup> &minus; 1 = <b>&minus;1,048,576 to +1,048,575</b>.</li>
+                <li class="stepper__step" data-why="7 opcode bits give 128 patterns and only 100 are used.">(c) 128 &minus; 100 = <b>28</b> more operations.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> add the fields back to 32: Format R 7 + 4 + 4 + 4 + 13 = 32; Format I 7 + 4 + 21 = 32. Count the immediate's values: 1,048,576 negative + 1,048,576 non-negative = 2,097,152 = 2<sup>21</sup>.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--medium">Medium</span><h3 class="example__title">Example 6: carry and overflow after ADD</h3></div>
+            <div class="example__body stepper" data-stepper data-target="ex6-tab">
+              <p class="example__q">For each case, AL is loaded fresh. Find AL, CF, ZF, SF and OF after: (i) AL = 7FH, <code>ADD AL, 01H</code>; (ii) AL = 0FFH, <code>ADD AL, 01H</code>; (iii) AL = 80H, <code>ADD AL, 80H</code>.</p>
+              <div class="dg" id="ex6-tab"><div class="table-wrap" tabindex="0" role="region" aria-label="Results and flags of three 8-bit additions"><table class="table table--state"><thead><tr><th scope="col">Addition</th><th scope="col">AL</th><th scope="col" class="sep">CF</th><th scope="col">ZF</th><th scope="col">SF</th><th scope="col">OF</th></tr></thead><tbody>
+                <tr data-part="a1"><th scope="row">7FH + 01H</th><td>80H</td><td class="sep">0</td><td>0</td><td>1</td><td>1</td></tr>
+                <tr data-part="a2"><th scope="row">FFH + 01H</th><td>00H</td><td class="sep">1</td><td>1</td><td>0</td><td>0</td></tr>
+                <tr data-part="a3"><th scope="row">80H + 80H</th><td>00H</td><td class="sep">1</td><td>1</td><td>0</td><td>1</td></tr>
+              </tbody></table></div></div>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-on="a1" data-why="Add in binary column by column; the carries ripple all the way up to bit 7 but not out of it.">(i) 0111 1111 + 0000 0001 = 1000 0000 = <b>80H</b>, no carry out of bit 7.</li>
+                <li class="stepper__step" data-on="a1" data-why="Unsigned 127 + 1 = 128 fits in a byte, so CF = 0. Signed +127 + 1 should be +128, which does not fit: two positives gave a negative, so OF = 1.">(i) CF = 0, ZF = 0, SF = 1, <b>OF = 1</b>.</li>
+                <li class="stepper__step" data-on="a2" data-why="Every column carries, and the last carry leaves the byte.">(ii) 1111 1111 + 0000 0001 = 1 0000 0000: AL = <b>00H</b> with a carry out.</li>
+                <li class="stepper__step" data-on="a2" data-why="Unsigned 255 + 1 = 256 does not fit, so CF = 1. Signed -1 + 1 = 0 is correct, and adding numbers of different signs can never overflow, so OF = 0.">(ii) <b>CF = 1</b>, ZF = 1, SF = 0, OF = 0.</li>
+                <li class="stepper__step" data-on="a3" data-why="Only bit 7 is set in each operand, so only the bit 7 column adds, and its carry leaves the byte.">(iii) 1000 0000 + 1000 0000 = 1 0000 0000: AL = <b>00H</b> with a carry out.</li>
+                <li class="stepper__step" data-on="a3" data-why="Unsigned 128 + 128 = 256 does not fit (CF = 1). Signed -128 + -128 = -256 does not fit either: two negatives gave a non-negative result (OF = 1).">(iii) <b>CF = 1</b>, ZF = 1, SF = 0, <b>OF = 1</b>: both at once.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> OF = carry into bit 7 XOR carry out of bit 7. (i) in 1, out 0: OF = 1. (ii) in 1, out 1: OF = 0. (iii) in 0, out 1: OF = 1. All three match.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--medium">Medium</span><h3 class="example__title">Example 7: one CMP, every jump (branch visualiser)</h3></div>
+            <div class="example__body stepper" data-stepper data-target="ex7-tab">
+              <p class="example__q">AL = F0H and BL = 10H. After <code>CMP AL, BL</code>, which of these jumps are taken: JE, JNE, JA, JAE, JB, JBE, JG, JGE, JL, JLE?</p>
+              <div class="dg" id="ex7-tab"><div class="table-wrap" tabindex="0" role="region" aria-label="Conditional jumps after CMP of F0H with 10H"><table class="table table--state"><thead><tr><th scope="col">Jump</th><th scope="col">Condition</th><th scope="col" class="sep">Taken?</th></tr></thead><tbody>
+                <tr data-part="eq"><th scope="row">JE / JZ</th><td>ZF = 1</td><td class="sep">No</td></tr>
+                <tr data-part="eq"><th scope="row">JNE / JNZ</th><td>ZF = 0</td><td class="sep"><b>Yes</b></td></tr>
+                <tr data-part="uns"><th scope="row">JA</th><td>CF = 0 and ZF = 0</td><td class="sep"><b>Yes</b></td></tr>
+                <tr data-part="uns"><th scope="row">JAE / JNC</th><td>CF = 0</td><td class="sep"><b>Yes</b></td></tr>
+                <tr data-part="uns"><th scope="row">JB / JC</th><td>CF = 1</td><td class="sep">No</td></tr>
+                <tr data-part="uns"><th scope="row">JBE</th><td>CF = 1 or ZF = 1</td><td class="sep">No</td></tr>
+                <tr data-part="sgn"><th scope="row">JG</th><td>ZF = 0 and SF = OF</td><td class="sep">No</td></tr>
+                <tr data-part="sgn"><th scope="row">JGE</th><td>SF = OF</td><td class="sep">No</td></tr>
+                <tr data-part="sgn"><th scope="row">JL</th><td>SF &ne; OF</td><td class="sep"><b>Yes</b></td></tr>
+                <tr data-part="sgn"><th scope="row">JLE</th><td>ZF = 1 or SF &ne; OF</td><td class="sep"><b>Yes</b></td></tr>
+              </tbody></table></div></div>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="CMP does the subtraction AL - BL only to set flags; AL keeps F0H.">CMP works out F0H &minus; 10H = <b>E0H</b> (1110 0000) and throws it away.</li>
+                <li class="stepper__step" data-why="No borrow: F0H is not below 10H as unsigned (CF = 0). E0H is not zero (ZF = 0). Bit 7 is 1 (SF = 1). Signed -16 - 16 = -32 fits, so no overflow (OF = 0).">Flags: CF = 0, ZF = 0, SF = 1, OF = 0.</li>
+                <li class="stepper__step" data-on="eq" data-why="Equal and not-equal only look at ZF, so they work the same for signed and unsigned numbers.">ZF = 0, so the values differ: JNE taken, JE not.</li>
+                <li class="stepper__step" data-on="uns" data-why="As unsigned numbers, 240 is above 16. The unsigned jumps read CF (and ZF): CF = 0 and ZF = 0.">Unsigned view, 240 against 16: <b>JA and JAE taken</b>; JB and JBE not.</li>
+                <li class="stepper__step" data-on="sgn" data-why="As signed numbers F0H is -16, which is less than +16. The signed jumps read SF and OF: SF = 1, OF = 0, so SF is not equal to OF, which means less.">Signed view, &minus;16 against +16: <b>JL and JLE taken</b>; JG and JGE not.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> skip the flags and compare in decimal. Unsigned 240 &gt; 16, so "above" and "above or equal" are true. Signed &minus;16 &lt; 16, so "less" and "less or equal" are true. Not equal either way. Same five jumps taken.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--medium">Medium</span><h3 class="example__title">Example 8: trace registers, flags and IP</h3></div>
+            <div class="example__body stepper" data-stepper data-target="tr-ex8">
+              <p class="example__q">Trace this program, giving AL, BL, CF, ZF, SF, OF and IP after each instruction. Assume all registers and flags start at 0. Which line is skipped, and what is the final AL?</p>
+<pre class="code code--asm"><span class="code__title">Program (address on the left)</span><span class="ln">1</span>0100H        <span class="asm-op">MOV</span>   <span class="asm-reg">AL</span>, <span class="asm-num">5AH</span>
+<span class="ln">2</span>0102H        <span class="asm-op">MOV</span>   <span class="asm-reg">BL</span>, <span class="asm-num">0C3H</span>
+<span class="ln">3</span>0104H        <span class="asm-op">ADD</span>   <span class="asm-reg">AL</span>, <span class="asm-reg">BL</span>
+<span class="ln">4</span>0106H        <span class="asm-op">INC</span>   <span class="asm-reg">AL</span>
+<span class="ln">5</span>0108H        <span class="asm-op">SUB</span>   <span class="asm-reg">AL</span>, <span class="asm-num">1EH</span>
+<span class="ln">6</span>010AH        <span class="asm-op">JZ</span>    <span class="asm-label">done</span>
+<span class="ln">7</span>010CH        <span class="asm-op">MOV</span>   <span class="asm-reg">AL</span>, <span class="asm-num">0FFH</span>
+<span class="ln">8</span>010EH  <span class="asm-label">done:</span> <span class="asm-op">HLT</span></pre>
+<div class="dg" id="tr-ex8"><div class="table-wrap" tabindex="0" role="region" aria-label="Trace of the Example 8 program"><table class="table table--state"><thead><tr><th scope="col">Instruction</th><th scope="col">AL</th><th scope="col">BL</th><th scope="col" class="sep">CF</th><th scope="col">ZF</th><th scope="col">SF</th><th scope="col">OF</th><th scope="col" class="sep">IP</th></tr></thead><tbody>
+<tr data-part="r0"><th scope="row">Start</th><td>00H</td><td>00H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0100H</td></tr>
+<tr data-part="r1"><th scope="row">MOV AL, 5AH</th><td><b>5AH</b></td><td>00H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0102H</td></tr>
+<tr data-part="r2"><th scope="row">MOV BL, 0C3H</th><td>5AH</td><td><b>C3H</b></td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0104H</td></tr>
+<tr data-part="r3"><th scope="row">ADD AL, BL</th><td><b>1DH</b></td><td>C3H</td><td class="sep"><b>1</b></td><td>0</td><td>0</td><td>0</td><td class="sep">0106H</td></tr>
+<tr data-part="r4"><th scope="row">INC AL</th><td><b>1EH</b></td><td>C3H</td><td class="sep">1</td><td>0</td><td>0</td><td>0</td><td class="sep">0108H</td></tr>
+<tr data-part="r5"><th scope="row">SUB AL, 1EH</th><td><b>00H</b></td><td>C3H</td><td class="sep"><b>0</b></td><td><b>1</b></td><td>0</td><td>0</td><td class="sep">010AH</td></tr>
+<tr data-part="r6"><th scope="row">JZ done</th><td>00H</td><td>C3H</td><td class="sep">0</td><td>1</td><td>0</td><td>0</td><td class="sep">010EH</td></tr>
+</tbody></table></div></div>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-on="r0" data-why="IP holds the address of the first instruction before anything runs.">Start: all zeros, IP = 0100H.</li>
+                <li class="stepper__step" data-on="r1" data-why="MOV changes no flags. MOV with an 8-bit immediate is 2 bytes, so IP goes up by 2.">MOV AL, 5AH: AL = 5AH. IP = 0102H.</li>
+                <li class="stepper__step" data-on="r2" data-why="The leading 0 in 0C3H only tells the assembler this is a number; the value is C3H.">MOV BL, 0C3H: BL = C3H. IP = 0104H.</li>
+                <li class="stepper__step" data-on="r3" data-why="0101 1010 + 1100 0011 = 1 0001 1101. The ninth bit is the carry (CF = 1). Signed, +90 plus -61 = +29 fits (different signs never overflow), so OF = 0. Bit 7 of 1DH is 0, so SF = 0.">ADD AL, BL: 5AH + C3H = 11DH, so AL = <b>1DH</b>, <b>CF = 1</b>, ZF = 0, SF = 0, OF = 0.</li>
+                <li class="stepper__step" data-on="r4" data-why="INC sets ZF, SF and OF from the result but never touches CF, so the carry from the ADD survives.">INC AL: AL = 1EH. <b>CF stays 1</b>; ZF = 0, SF = 0, OF = 0.</li>
+                <li class="stepper__step" data-on="r5" data-why="1EH - 1EH = 0, so ZF = 1. 1EH is not below 1EH, so there is no borrow and CF becomes 0.">SUB AL, 1EH: AL = <b>00H</b>, <b>ZF = 1</b>, CF = 0, SF = 0, OF = 0.</li>
+                <li class="stepper__step" data-on="r6" data-why="JZ tests ZF only. ZF = 1, so IP is loaded with the address of done instead of moving on to 010CH.">JZ done: ZF = 1, so the jump is <b>taken</b>: IP = 010EH. <code>MOV AL, 0FFH</code> at 010CH is skipped, and HLT at 010EH stops the CPU with <b>AL = 00H</b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> in decimal, 90 + 195 = 285 = 256 + 29: the 256 is the carry and 29 = 1DH. Then 29 + 1 = 30 = 1EH, and 30 &minus; 30 = 0, so ZF must be 1 and JZ must jump. The jump's displacement is 010EH &minus; 010CH = 2, so its machine code is 74 02.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--hard">Hard</span><h3 class="example__title">Example 9: a LOOP that sums (write it, then trace it)</h3></div>
+            <div class="example__body stepper" data-stepper data-target="tr-ex9">
+              <p class="example__q">Write a program that puts 4 + 3 + 2 + 1 into AX using CX and LOOP, then trace AX, CX, the flags and IP through every pass.</p>
+<pre class="code code--asm"><span class="code__title">Program (address on the left)</span><span class="ln">1</span>0100H         <span class="asm-op">MOV</span>   <span class="asm-reg">AX</span>, <span class="asm-num">0</span>
+<span class="ln">2</span>0103H         <span class="asm-op">MOV</span>   <span class="asm-reg">CX</span>, <span class="asm-num">4</span>
+<span class="ln">3</span>0106H  <span class="asm-label">again:</span> <span class="asm-op">ADD</span>   <span class="asm-reg">AX</span>, <span class="asm-reg">CX</span>
+<span class="ln">4</span>0108H         <span class="asm-op">LOOP</span>  <span class="asm-label">again</span>
+<span class="ln">5</span>010AH         <span class="asm-op">HLT</span></pre>
+<div class="dg" id="tr-ex9"><div class="table-wrap" tabindex="0" role="region" aria-label="Trace of the LOOP sum program"><table class="table table--state"><thead><tr><th scope="col">Instruction</th><th scope="col">AX</th><th scope="col">CX</th><th scope="col" class="sep">CF</th><th scope="col">ZF</th><th scope="col">SF</th><th scope="col">OF</th><th scope="col" class="sep">IP</th></tr></thead><tbody>
+<tr data-part="r0"><th scope="row">Start</th><td>0000H</td><td>0000H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0100H</td></tr>
+<tr data-part="r1"><th scope="row">MOV AX, 0</th><td>0000H</td><td>0000H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0103H</td></tr>
+<tr data-part="r2"><th scope="row">MOV CX, 4</th><td>0000H</td><td><b>0004H</b></td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0106H</td></tr>
+<tr data-part="r3"><th scope="row">ADD AX, CX</th><td><b>0004H</b></td><td>0004H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0108H</td></tr>
+<tr data-part="r4"><th scope="row">LOOP again</th><td>0004H</td><td><b>0003H</b></td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0106H</td></tr>
+<tr data-part="r5"><th scope="row">ADD AX, CX</th><td><b>0007H</b></td><td>0003H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0108H</td></tr>
+<tr data-part="r6"><th scope="row">LOOP again</th><td>0007H</td><td><b>0002H</b></td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0106H</td></tr>
+<tr data-part="r7"><th scope="row">ADD AX, CX</th><td><b>0009H</b></td><td>0002H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0108H</td></tr>
+<tr data-part="r8"><th scope="row">LOOP again</th><td>0009H</td><td><b>0001H</b></td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0106H</td></tr>
+<tr data-part="r9"><th scope="row">ADD AX, CX</th><td><b>000AH</b></td><td>0001H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0108H</td></tr>
+<tr data-part="r10"><th scope="row">LOOP again</th><td>000AH</td><td><b>0000H</b></td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">010AH</td></tr>
+</tbody></table></div></div>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-on="r0" data-why="The plan: a running total in AX, the counter in CX, and add the counter itself on each pass, since it takes the values 4, 3, 2, 1.">Plan: AX = total, CX = 4 down to 1. Start: all zeros, IP = 0100H.</li>
+                <li class="stepper__step" data-on="r1 r2" data-why="A 16-bit immediate makes each of these MOVs 3 bytes long, so IP goes 0100H, 0103H, 0106H.">Set-up: AX = 0000H, CX = 0004H. IP = 0106H, the label again.</li>
+                <li class="stepper__step" data-on="r3 r4" data-why="LOOP first decrements CX to 3. CX is not 0, so it loads IP with the address of again (0106H) instead of going on to 010AH.">Pass 1: ADD gives AX = 0004H. LOOP: CX = 3, not 0, so jump back: IP = 0106H.</li>
+                <li class="stepper__step" data-on="r5 r6" data-why="Same two instructions again; only the values change. LOOP changes no flags, so the flags are the ones from the ADD.">Pass 2: AX = 0004H + 0003H = 0007H. LOOP: CX = 2, jump back.</li>
+                <li class="stepper__step" data-on="r7 r8" data-why="Nothing here carries or overflows, and no result is zero, so CF, ZF, SF and OF all stay 0.">Pass 3: AX = 0007H + 0002H = 0009H. LOOP: CX = 1, jump back.</li>
+                <li class="stepper__step" data-on="r9 r10" data-why="LOOP decrements CX to 0 and, because it is now 0, does not jump. IP just moves on to the next instruction, HLT at 010AH.">Pass 4: AX = 0009H + 0001H = <b>000AH</b>. LOOP: CX = 0, so it falls through: IP = 010AH, HLT.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> the formula n(n + 1) &divide; 2 with n = 4 gives 10 = 000AH. And the body ran exactly 4 times, the starting value of CX, as the LOOP rule says.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--hard">Hard</span><h3 class="example__title">Example 10: largest of four bytes, unsigned and signed</h3></div>
+            <div class="example__body stepper" data-stepper data-target="tr-ex10">
+              <p class="example__q">Memory holds 05H, F0H, 7AH, 30H at 0200H to 0203H. Trace the program to find the largest byte as an unsigned number. Then say what AL ends with if <code>JAE</code> is changed to <code>JGE</code>.</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Memory contents for Example 10" style="max-width:420px"><table class="table memtable"><thead><tr><th scope="col">Address</th><th scope="col">Contents</th><th scope="col">Signed value</th></tr></thead>
+                <tbody><tr><td>0200H</td><td>05H</td><td>+5</td></tr><tr><td>0201H</td><td>F0H</td><td>&minus;16</td></tr><tr><td>0202H</td><td>7AH</td><td>+122</td></tr><tr><td>0203H</td><td>30H</td><td>+48</td></tr></tbody></table></div>
+<pre class="code code--asm"><span class="code__title">Program (address on the left)</span><span class="ln">1</span>0100H        <span class="asm-op">MOV</span>   <span class="asm-reg">SI</span>, <span class="asm-num">0200H</span>
+<span class="ln">2</span>0103H        <span class="asm-op">MOV</span>   <span class="asm-reg">AL</span>, [<span class="asm-reg">SI</span>]
+<span class="ln">3</span>0105H        <span class="asm-op">MOV</span>   <span class="asm-reg">CX</span>, <span class="asm-num">3</span>
+<span class="ln">4</span>0108H  <span class="asm-label">next:</span> <span class="asm-op">INC</span>   <span class="asm-reg">SI</span>
+<span class="ln">5</span>0109H        <span class="asm-op">CMP</span>   <span class="asm-reg">AL</span>, [<span class="asm-reg">SI</span>]
+<span class="ln">6</span>010BH        <span class="asm-op">JAE</span>   <span class="asm-label">skip</span>
+<span class="ln">7</span>010DH        <span class="asm-op">MOV</span>   <span class="asm-reg">AL</span>, [<span class="asm-reg">SI</span>]
+<span class="ln">8</span>010FH  <span class="asm-label">skip:</span> <span class="asm-op">LOOP</span>  <span class="asm-label">next</span>
+<span class="ln">9</span>0111H        <span class="asm-op">HLT</span></pre>
+<div class="dg" id="tr-ex10"><div class="table-wrap" tabindex="0" role="region" aria-label="Trace of the unsigned maximum program"><table class="table table--state"><thead><tr><th scope="col">Instruction</th><th scope="col">SI</th><th scope="col">AL</th><th scope="col">CX</th><th scope="col" class="sep">CF</th><th scope="col">ZF</th><th scope="col">SF</th><th scope="col">OF</th><th scope="col" class="sep">IP</th></tr></thead><tbody>
+<tr data-part="r0"><th scope="row">Start</th><td>0000H</td><td>00H</td><td>0000H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0100H</td></tr>
+<tr data-part="r1"><th scope="row">MOV SI, 0200H</th><td><b>0200H</b></td><td>00H</td><td>0000H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0103H</td></tr>
+<tr data-part="r2"><th scope="row">MOV AL, [SI]</th><td>0200H</td><td><b>05H</b></td><td>0000H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0105H</td></tr>
+<tr data-part="r3"><th scope="row">MOV CX, 3</th><td>0200H</td><td>05H</td><td><b>0003H</b></td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0108H</td></tr>
+<tr data-part="r4"><th scope="row">INC SI</th><td><b>0201H</b></td><td>05H</td><td>0003H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0109H</td></tr>
+<tr data-part="r5"><th scope="row">CMP AL, [SI]</th><td>0201H</td><td>05H</td><td>0003H</td><td class="sep"><b>1</b></td><td>0</td><td>0</td><td>0</td><td class="sep">010BH</td></tr>
+<tr data-part="r6"><th scope="row">JAE skip</th><td>0201H</td><td>05H</td><td>0003H</td><td class="sep">1</td><td>0</td><td>0</td><td>0</td><td class="sep">010DH</td></tr>
+<tr data-part="r7"><th scope="row">MOV AL, [SI]</th><td>0201H</td><td><b>F0H</b></td><td>0003H</td><td class="sep">1</td><td>0</td><td>0</td><td>0</td><td class="sep">010FH</td></tr>
+<tr data-part="r8"><th scope="row">LOOP next</th><td>0201H</td><td>F0H</td><td><b>0002H</b></td><td class="sep">1</td><td>0</td><td>0</td><td>0</td><td class="sep">0108H</td></tr>
+<tr data-part="r9"><th scope="row">INC SI</th><td><b>0202H</b></td><td>F0H</td><td>0002H</td><td class="sep">1</td><td>0</td><td>0</td><td>0</td><td class="sep">0109H</td></tr>
+<tr data-part="r10"><th scope="row">CMP AL, [SI]</th><td>0202H</td><td>F0H</td><td>0002H</td><td class="sep"><b>0</b></td><td>0</td><td>0</td><td><b>1</b></td><td class="sep">010BH</td></tr>
+<tr data-part="r11"><th scope="row">JAE skip</th><td>0202H</td><td>F0H</td><td>0002H</td><td class="sep">0</td><td>0</td><td>0</td><td>1</td><td class="sep">010FH</td></tr>
+<tr data-part="r12"><th scope="row">LOOP next</th><td>0202H</td><td>F0H</td><td><b>0001H</b></td><td class="sep">0</td><td>0</td><td>0</td><td>1</td><td class="sep">0108H</td></tr>
+<tr data-part="r13"><th scope="row">INC SI</th><td><b>0203H</b></td><td>F0H</td><td>0001H</td><td class="sep">0</td><td>0</td><td>0</td><td><b>0</b></td><td class="sep">0109H</td></tr>
+<tr data-part="r14"><th scope="row">CMP AL, [SI]</th><td>0203H</td><td>F0H</td><td>0001H</td><td class="sep">0</td><td>0</td><td><b>1</b></td><td>0</td><td class="sep">010BH</td></tr>
+<tr data-part="r15"><th scope="row">JAE skip</th><td>0203H</td><td>F0H</td><td>0001H</td><td class="sep">0</td><td>0</td><td>1</td><td>0</td><td class="sep">010FH</td></tr>
+<tr data-part="r16"><th scope="row">LOOP next</th><td>0203H</td><td>F0H</td><td><b>0000H</b></td><td class="sep">0</td><td>0</td><td>1</td><td>0</td><td class="sep">0111H</td></tr>
+</tbody></table></div></div>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-on="r0 r1 r2 r3" data-why="The first byte is the best so far. Only 3 bytes are left to compare, so CX = 3, not 4.">Set-up: SI = 0200H, AL = first byte = 05H, CX = 3. IP = 0108H (label next).</li>
+                <li class="stepper__step" data-on="r4 r5 r6 r7 r8" data-why="05H - F0H needs a borrow (5 is below 240), so CF = 1. JAE needs CF = 0, so it falls through to the MOV, which replaces AL.">Pass 1: SI = 0201H. CMP 05H, F0H: CF = 1, so JAE is <b>not taken</b>; MOV gives AL = <b>F0H</b>. LOOP: CX = 2, back to 0108H.</li>
+                <li class="stepper__step" data-on="r9 r10 r11 r12" data-why="240 is not below 122, so no borrow: CF = 0 and JAE jumps over the MOV. OF = 1 here because, read as signed, -16 - 122 does not fit; JAE ignores OF.">Pass 2: SI = 0202H. CMP F0H, 7AH: CF = 0, so JAE is <b>taken</b> to skip (010FH); AL stays F0H. LOOP: CX = 1, back.</li>
+                <li class="stepper__step" data-on="r13 r14 r15 r16" data-why="240 is not below 48, so CF = 0 and the MOV is skipped again. LOOP takes CX to 0 and falls through to HLT at 0111H.">Pass 3: SI = 0203H. CMP F0H, 30H: CF = 0, JAE taken. LOOP: CX = 0, fall through. Final <b>AL = F0H</b> (240).</li>
+                <li class="stepper__step" data-why="JGE reads SF = OF, the signed view. Pass 1: 5 - (-16) = 21, SF = 0, OF = 0, so JGE jumps and AL keeps 05H. Pass 2: 5 - 122 is negative, SF = 1, OF = 0, so no jump and AL = 7AH. Pass 3: 7AH - 30H is positive, so JGE jumps and AL keeps 7AH.">With JGE instead: F0H counts as &minus;16, so it never wins. AL ends as <b>7AH</b> (+122).</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> sort the values. Unsigned: 5, 48, 122, 240, so the largest is 240 = F0H. Signed: &minus;16, 5, 48, 122, so the largest is 122 = 7AH. Both match the traces.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--hard">Hard</span><h3 class="example__title">Example 11: absolute value, and the jump that breaks it</h3></div>
+            <div class="example__body stepper" data-stepper data-target="tr-ex11">
+              <p class="example__q">Write a program that replaces the signed byte in AL by its absolute value, and trace it for AL = F6H. Then: what happens for AL = 25H and for AL = 80H, and what goes wrong if <code>JGE</code> is replaced by <code>JAE</code>?</p>
+<pre class="code code--asm"><span class="code__title">Program (address on the left)</span><span class="ln">1</span>0100H        <span class="asm-op">MOV</span>   <span class="asm-reg">AL</span>, <span class="asm-num">0F6H</span>
+<span class="ln">2</span>0102H        <span class="asm-op">CMP</span>   <span class="asm-reg">AL</span>, <span class="asm-num">0</span>
+<span class="ln">3</span>0104H        <span class="asm-op">JGE</span>   <span class="asm-label">done</span>
+<span class="ln">4</span>0106H        <span class="asm-op">NEG</span>   <span class="asm-reg">AL</span>
+<span class="ln">5</span>0108H  <span class="asm-label">done:</span> <span class="asm-op">HLT</span></pre>
+<div class="dg" id="tr-ex11"><div class="table-wrap" tabindex="0" role="region" aria-label="Trace of the absolute value program"><table class="table table--state"><thead><tr><th scope="col">Instruction</th><th scope="col">AL</th><th scope="col" class="sep">CF</th><th scope="col">ZF</th><th scope="col">SF</th><th scope="col">OF</th><th scope="col" class="sep">IP</th></tr></thead><tbody>
+<tr data-part="r0"><th scope="row">Start</th><td>00H</td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0100H</td></tr>
+<tr data-part="r1"><th scope="row">MOV AL, 0F6H</th><td><b>F6H</b></td><td class="sep">0</td><td>0</td><td>0</td><td>0</td><td class="sep">0102H</td></tr>
+<tr data-part="r2"><th scope="row">CMP AL, 0</th><td>F6H</td><td class="sep">0</td><td>0</td><td><b>1</b></td><td>0</td><td class="sep">0104H</td></tr>
+<tr data-part="r3"><th scope="row">JGE done</th><td>F6H</td><td class="sep">0</td><td>0</td><td>1</td><td>0</td><td class="sep">0106H</td></tr>
+<tr data-part="r4"><th scope="row">NEG AL</th><td><b>0AH</b></td><td class="sep"><b>1</b></td><td>0</td><td><b>0</b></td><td>0</td><td class="sep">0108H</td></tr>
+</tbody></table></div></div>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-on="r0" data-why="Absolute value: leave a value that is 0 or more alone; negate a negative one. That is a compare, a jump around NEG, and NEG.">Plan: compare AL with 0; if AL &ge; 0 (signed) jump to done; otherwise NEG AL.</li>
+                <li class="stepper__step" data-on="r1" data-why="F6H starts with a letter, so the assembler needs 0F6H.">MOV AL, 0F6H: AL = F6H, which is &minus;10 as a signed byte.</li>
+                <li class="stepper__step" data-on="r2" data-why="F6H - 00H = F6H. Bit 7 is 1, so SF = 1. Nothing is below 0 as unsigned, so CF = 0. No overflow is possible when subtracting 0.">CMP AL, 0: result F6H, so SF = 1, OF = 0, CF = 0, ZF = 0.</li>
+                <li class="stepper__step" data-on="r3" data-why="JGE jumps when SF = OF. Here SF = 1 and OF = 0, so AL is less than 0 and the jump is not taken: IP moves on to NEG.">JGE done: SF &ne; OF, so <b>not taken</b>. IP = 0106H.</li>
+                <li class="stepper__step" data-on="r4" data-why="NEG works out 0 - F6H = 0AH. The operand was not zero, so CF = 1. The result is positive, so SF = 0.">NEG AL: AL = <b>0AH</b> (+10). CF = 1, SF = 0, OF = 0.</li>
+                <li class="stepper__step" data-why="For 25H, CMP gives SF = 0 = OF, so JGE jumps over NEG. For 80H (-128), NEG gives 100H - 80H = 80H again, and sets OF = 1 because +128 does not fit in a signed byte.">AL = 25H: JGE is taken and AL stays 25H. AL = 80H: NEG leaves <b>80H</b> with OF = 1, because +128 cannot be stored in a signed byte.</li>
+                <li class="stepper__step" data-why="JAE reads CF only. CMP AL, 0 can never borrow (no unsigned byte is below 0), so CF = 0 every time and JAE always jumps.">With JAE: CF is always 0 after <code>CMP AL, 0</code>, so the jump is always taken and NEG never runs. AL = F6H would stay F6H: wrong.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> F6H = 246 &minus; 256 = &minus;10, and |&minus;10| = 10 = 0AH. By the NEG formula, 100H &minus; F6H = 0AH. For 80H: 100H &minus; 80H = 80H, so the value really cannot change.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4 Pitfalls -->
+      <section class="section section--pitfalls" id="pitfalls" data-section="pitfalls">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="triangle-alert"></i></span><h2 class="section__title">Pitfalls and exam traps</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Which operand changes</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"<code>MOV AL, BL</code> copies AL into BL."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>Intel syntax is destination first: AL &larr; BL. Read the comma as "gets": AL gets BL. BL is unchanged.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> English reads left to right ("move AL to BL"), and some other assemblers really do put the source first.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>INC and DEC do not touch CF</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"AL = FFH; <code>INC AL</code> wraps to 00H, so CF = 1 and <code>JC</code> will catch it."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>AL = 00H and ZF = 1, but CF keeps its old value. Test the wrap with <code>JZ</code>, or use <code>ADD AL, 1</code> if you need the carry.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> INC is "just ADD 1", so it feels as if it should carry. It sets every other arithmetic flag, which hides the exception.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Signed and unsigned jumps mixed up</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"AL = F0H, BL = 10H. F0H is bigger, so after <code>CMP AL, BL</code> the <code>JG</code> jumps."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>JG is signed: F0H is &minus;16, which is less than 16, so JG does not jump (JL does). For unsigned "bigger" use <code>JA</code>, which does jump.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> in hex F0H looks bigger. The CPU does not know which reading you meant; the jump you choose decides it.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>CMP order</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"<code>CMP AL, BL</code> then <code>JB</code> jumps when BL is below AL." Or: "CMP leaves AL &minus; BL in AL."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>CMP works out AL &minus; BL and keeps only the flags. JB jumps when <b>AL</b> is below BL. AL and BL are unchanged.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> "compare" sounds symmetric, but it is a subtraction with a fixed order: first operand minus second.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>No carry does not mean a correct signed answer</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"7FH + 01H = 80H with CF = 0, so nothing went wrong."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>For signed numbers check OF: +127 + 1 came out as &minus;128, so OF = 1. CF only judges unsigned results.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> "carry" and "overflow" both sound like "too big". They answer different questions and are set independently.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>NEG is not NOT</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"BL = 1DH; <code>NEG BL</code> inverts the bits, so BL = E2H."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>Inverting is NOT (1's complement). NEG is the 2's complement: invert, then add 1, so BL = E3H.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> both "make it negative" in some sense, and the two answers differ by only 1, so both appear among the options.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Shift loses bits, rotate keeps them</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"BL = 26H; <code>ROL BL, 4</code> pushes the 2 out and fills with zeros: BL = 60H."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>That is SHL. ROL feeds every bit that leaves the top back in at the bottom: BL = 62H.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> both move bits left by the same count; only the bit entering at the right differs.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>MOV does not set flags</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"<code>MOV AL, 0</code> then <code>JZ done</code>: AL is zero, so it always jumps."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>JZ reads ZF, which still holds the result of the last flag-setting instruction before the MOV. To test AL, use <code>CMP AL, 0</code> (or <code>OR AL, AL</code>) first.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> the flags feel like a description of the registers. They describe the last arithmetic or logic result, nothing else.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Writing a half changes the whole</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"AX = 1234H; <code>MOV AL, 0FFH</code> gives AX = 00FFH." Or: "AL and AX are separate registers."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>AL is the low byte of AX, so only that byte changes: AX = 12FFH.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> AH, AL and AX look like three names for three registers. They are two views of the same 16 bits.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>LOOP with CX = 0</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"<code>MOV CX, 0</code> before a loop means the body runs zero times."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>The body runs once before LOOP is reached; LOOP then decrements CX to FFFFH, which is not 0, so it repeats: 65,536 passes in all. Guard with <code>JCXZ</code>.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> LOOP decrements first and tests after, and the test is at the bottom of the loop, not the top.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Hex that starts with a letter</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"<code>MOV BL, C3H</code> loads C3H."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>The assembler reads C3H as a name (a label or variable). Write <code>0C3H</code>. The leading 0 does not change the value.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> on paper the H already says "hex". The assembler decides "number or name" from the first character only.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>IP is not always PC + 1</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"<code>MOV CX, 4</code> is at 0103H, so after it IP = 0104H."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>On the 8086 IP moves by the instruction's length: MOV CX with a 16-bit immediate is 3 bytes, so IP = 0106H. Use PC + 1 only in the one-word textbook model.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> the fetch cycle is taught as PC &larr; PC + 1, and that habit sticks when a real address listing is given.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 MCQ speed hacks -->
+      <section class="section section--hacks" id="hacks" data-section="hacks">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="zap"></i></span><h2 class="section__title">MCQ speed hacks</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="grid-cards">
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>CF in five seconds</button>
+              <div class="reveal__a"><p>ADD: CF = 1 if the unsigned sum is 100H or more (two hex digits overflow into a third). SUB and CMP: CF = 1 if the first operand is smaller than the second as unsigned numbers (a borrow).</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: the instruction is INC or DEC (CF unchanged), a logic instruction (CF = 0), or a shift or rotate (CF = the bit moved out).</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>OF from the sign bits only</button>
+              <div class="reveal__a"><p>For ADD, look only at the top hex digit: 0 to 7 is positive, 8 to F negative. OF = 1 only if both operands have the same sign and the result has the other sign. Different signs: OF = 0, done.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: it is a subtraction. There OF needs different signs going in (and the result's sign differs from the first operand).</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>Pick the jump by its letter</button>
+              <div class="reveal__a"><p>A and B (above, below) are unsigned. G and L (greater, less) are signed. E (equal) is both. "Values 0 to 255, addresses, counts" means A/B. "Temperatures, negative numbers, &minus;128 to 127" means G/L.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: the jump is named by its flag (JC, JNC, JS, JO). JC is JB and JNC is JAE, but JS and JO test one flag only.</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>NEG without adding</button>
+              <div class="reveal__a"><p>Keep every bit up to and including the lowest 1, invert all the bits to its left. 1DH = 0001 1101: the lowest 1 is bit 0, invert the rest, 1110 0011 = E3H. Or work out 100H &minus; x.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: x is 00H or 80H. NEG 00H = 00H with CF = 0; NEG 80H = 80H with OF = 1.</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>Rotate a byte by 4: swap the digits</button>
+              <div class="reveal__a"><p>ROL or ROR by 4 on an 8-bit register swaps the two hex digits: 26H &rarr; 62H, 0A5H &rarr; 5AH. Also ROL by n = ROR by 8 &minus; n, and a rotate never changes how many 1 bits there are.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: the register is 16-bit (ROL AX, 4 moves one digit round: 1234H &rarr; 2341H) or the rotate goes through carry (RCL, RCR are 9-bit rotates).</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>SHL as multiplication</button>
+              <div class="reveal__a"><p>SHL by n = multiply by 2<sup>n</sup> and keep the low byte; CF = original bit (8 &minus; n). 43H &times; 4 = 10CH, keep 0CH; CF = bit 6 of 43H = 1. SHR by n = unsigned divide by 2<sup>n</sup>, dropping the remainder.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: the value is signed and negative and you shift right. Use SAR for signed division; SHR fills with 0 and turns it positive.</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>Count 0-address and 3-address instructions</button>
+              <div class="reveal__a"><p>3-address: one instruction per operator. 0-address: one PUSH per operand + one instruction per operator + one POP. (A + B) &times; (C + D): 3 operators, so 3; 4 + 3 + 1 = 8.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: the question asks for 1 or 2-address counts. Those depend on how many temporaries the expression's shape forces, so write the program out.</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>Carry the flags down</button>
+              <div class="reveal__a"><p>In a trace, MOV, XCHG, LEA, NOT, every jump and LOOP leave all flags as they were; rotates leave ZF and SF. Copy those columns down without thinking and spend the time on ADD, SUB, CMP and NEG.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: the trace includes instructions that load the flags directly (POPF, SAHF). They are not in this course, but they would overwrite the flags.</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>LOOP passes = starting CX</button>
+              <div class="reveal__a"><p>With <code>MOV CX, n</code> before the loop, the body runs n times and CX = 0 afterwards. A sum of the counter gives n(n + 1) &divide; 2.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: CX starts at 0 (65,536 passes) or the body itself changes CX.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 Relations map -->
+      <section class="section section--relations" id="relations" data-section="relations">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="network"></i></span><h2 class="section__title">Relations map</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div data-relmap><script type="application/json">
+{"viewBox":"0 0 780 450","nodes":[
+ {"id":"vn","label":"Registers and buses","x":140,"y":45,"color":"lilac","later":true},
+ {"id":"fde","label":"Fetch-decode-execute","x":410,"y":45,"color":"cyan","note":"MAR gets PC, MDR gets M[MAR], IR gets MDR, PC moves on; then decode and execute."},
+ {"id":"am","label":"Addressing modes","x":662,"y":45,"color":"lilac","later":true},
+ {"id":"fmt","label":"Instruction format","x":135,"y":165,"color":"yellow","note":"Opcode plus operand fields; k opcode bits give 2^k operations."},
+ {"id":"addr","label":"Address formats","x":400,"y":165,"color":"orange","note":"3, 2, 1 and 0-address code: fewer addresses, shorter instructions, longer programs."},
+ {"id":"shift","label":"Shift and rotate","x":650,"y":165,"color":"magenta","note":"SHL, SHR, SAR lose a bit into CF; ROL, ROR, RCL, RCR wrap it round."},
+ {"id":"tc","label":"2's complement","x":115,"y":285,"color":"lilac","later":true},
+ {"id":"flags","label":"Status flags","x":330,"y":285,"color":"tomato","note":"CF, ZF, SF, OF (and PF, AF) describe the last arithmetic or logic result."},
+ {"id":"cmpj","label":"CMP and jumps","x":560,"y":285,"color":"mint","note":"CMP sets flags; a conditional jump reads them. A/B unsigned, G/L signed."},
+ {"id":"add","label":"Adder-subtractor","x":135,"y":405,"color":"lilac","later":true},
+ {"id":"loop","label":"LOOP and CX","x":390,"y":405,"color":"cobalt","note":"CX decremented, jump back while CX is not 0; the body runs CX times."},
+ {"id":"shreg","label":"Shift registers","x":640,"y":405,"color":"lilac","later":true}],
+"links":[
+ {"a":"fde","b":"vn","text":"Fetch-decode-execute is just the stored-program idea of Module 1 run one instruction at a time through PC, MAR, MDR and IR."},
+ {"a":"fde","b":"fmt","text":"Decoding is just splitting the instruction in IR into its opcode and operand fields."},
+ {"a":"fmt","b":"addr","text":"0, 1, 2 and 3-address code is just the instruction format with fewer or more operand fields."},
+ {"a":"fmt","b":"am","text":"The mode field is just the addressing mode of Module 7 written into the instruction."},
+ {"a":"fde","b":"am","text":"Each extra memory access an addressing mode needs is just one more MAR and MDR round trip in the execute phase."},
+ {"a":"flags","b":"vn","text":"The flag register is just one more CPU register from Module 1, one bit per condition."},
+ {"a":"flags","b":"tc","text":"SF and OF are just the 2's complement sign and overflow rules of Module 2 stored as bits; CF is the unsigned version."},
+ {"a":"flags","b":"add","text":"CF is just the carry out of the adder's last full adder, and OF is the XOR of the carries into and out of the MSB (Module 6A)."},
+ {"a":"cmpj","b":"flags","text":"CMP is just SUB that keeps the flags and throws the result away."},
+ {"a":"cmpj","b":"fde","text":"A taken jump is just a new address written into IP before the next fetch."},
+ {"a":"cmpj","b":"am","text":"A short jump is just relative addressing: IP of the next instruction plus a signed displacement."},
+ {"a":"loop","b":"cmpj","text":"LOOP is just DEC CX and JNZ in one instruction, without touching the flags."},
+ {"a":"shift","b":"shreg","text":"SHL, SHR, ROL and ROR are just the shift register moves of Module 6B done on a CPU register."},
+ {"a":"shift","b":"tc","text":"SAR is just a right shift that copies the sign bit, so a negative 2's complement number stays negative."},
+ {"a":"shift","b":"flags","text":"After a shift, CF is just the bit that fell off the end."}]}
+          </script></div>
+        </div>
+      </section>
+
+      <!-- 7 Memory toolkit -->
+      <section class="section section--memory" id="memory" data-section="memory">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="brain"></i></span><h2 class="section__title">Memory toolkit</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="grid-cards">
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">The comma says "gets"</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span><code>MOV AL, BL</code> reads "AL gets BL", like AL = BL in code. <b>If you remember only one thing:</b> the left operand is the only one that changes.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Above and Below are Bare; Greater and Less carry a sign</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>JA, JB, JAE, JBE: unsigned (bare numbers), they read CF. JG, JL, JGE, JLE: signed, they read SF and OF. JE and JNE: both.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">INC and DEC are carry-blind</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>They set ZF, SF, OF, PF and AF like ADD 1 and SUB 1, but CF stays exactly as it was. FFH + INC gives 00H with ZF = 1 and the old CF.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Movers, NOT and jumpers leave the flags alone</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>MOV, XCHG, LEA (movers), NOT, JMP, every Jcc and LOOP (jumpers) change no flags. In a trace, copy the flag columns straight down.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Carry counts, Overflow has a sign</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>CF: did the unsigned (counting) result fit in 0 to 255? OF: did the signed result fit in &minus;128 to +127? Both can be 0, 1, or one of each.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Point, Pull, Park, Push on</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>The fetch: Point (MAR &larr; PC), Pull (MDR &larr; M[MAR]), Park (IR &larr; MDR), Push on (PC &larr; PC + 1). Then decode, then execute.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">NEG = flip, then add one</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>NOT flips (1's complement). NEG flips and adds 1 (2's complement), the same as 100H &minus; x. 1DH: NOT gives E2H, NEG gives E3H.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Shift drops it, rotate wraps it</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>26H by 4: SHL gives 60H (the 2 fell off), ROL gives 62H (the 2 came round). Either way CF holds the last bit that left.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">3, 6, 7, 8</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>Instructions for X = (A + B) &times; (C + D) with 3, 2, 1 and 0 addresses. Fewer addresses per instruction means more instructions per program.</span></span></span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 High-value insights -->
+      <section class="section section--insights" id="insights" data-section="insights">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="gem"></i></span><h2 class="section__title">High-value insights</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <ul class="insight-list">
+            <li><b>The jump decides signed or unsigned, not the data.</b> The same CMP gives opposite answers: F0H against 10H is above (JA) but less (JL). Read the question for "signed" or a range like &minus;128 to 127 before choosing.</li>
+            <li><b>INC and DEC leave CF unchanged; MOV, XCHG, LEA, NOT, jumps and LOOP leave every flag unchanged.</b> In a trace these are where most flag marks are lost.</li>
+            <li><b>CMP is SUB without the answer.</b> It sets all six status flags exactly like SUB and changes neither operand. The order is first minus second.</li>
+            <li><b>Carry and overflow are independent.</b> All four combinations happen: 34H + 12H (neither), FFH + 01H (CF only), 7FH + 01H (OF only), 80H + 80H (both).</li>
+            <li><b>Logic instructions clear CF and OF; rotates touch only CF and OF.</b> After AND, OR, XOR or TEST, CF = OF = 0. After ROL or ROR, ZF and SF still describe an older result.</li>
+            <li><b>State your IP model.</b> Textbook fetch: PC &larr; PC + 1. 8086 trace: IP moves by the instruction length in bytes, or to the target when a jump is taken.</li>
+            <li><b>LOOP decrements first, then tests.</b> The body runs CX times; CX = 0 at the start gives 65,536 passes.</li>
+            <li><b>80H is the one byte NEG cannot fix.</b> NEG 80H = 80H with OF = 1, because +128 does not exist in a signed byte. Any "absolute value" answer should mention it.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 9 Out-of-the-box -->
+      <section class="section section--outbox" id="outbox" data-section="outbox">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="lightbulb"></i></span><h2 class="section__title">Out-of-the-box thinking</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="callout callout--tip"><span class="callout__icon"><i data-icon="lightbulb"></i></span><p class="callout__title">Get all four flags from decimal</p><div class="callout__body"><p>Instead of adding in binary, read both operands twice: unsigned (0 to 255) and signed (&minus;128 to 127). Do the sum both ways in decimal. CF = 1 if the unsigned answer is outside 0 to 255; OF = 1 if the signed answer is outside &minus;128 to 127; ZF = 1 if the byte result is 0; SF = 1 if the byte result is 80H or more. 5AH + C3H: unsigned 90 + 195 = 285 (CF = 1), signed 90 + (&minus;61) = 29 (OF = 0), byte 29 = 1DH (ZF = 0, SF = 0). <b>Faster than the standard method when:</b> the hex values convert easily in your head and the options only ask about flags. For PF or AF you still need the bits.</p></div></div>
+          <div class="callout callout--tip"><span class="callout__icon"><i data-icon="lightbulb"></i></span><p class="callout__title">Trace a loop by its invariant</p><div class="callout__body"><p>Find what is true at the end of every pass, then jump straight to the last one. In Example 9, after each pass AX = sum of the counts used so far and CX = passes left. With <code>MOV CX, 100</code> the answer is AX = 100 &times; 101 &divide; 2 = 5050 = 13BAH and CX = 0, with no 200-row table. Trace only the first and last pass in full to check the pattern. <b>Faster than the standard method when:</b> the loop runs many times with the same action each pass. Not safe when a conditional jump inside the loop changes what happens on different passes, as in the maximum search.</p></div></div>
+          <div class="callout callout--tip"><span class="callout__icon"><i data-icon="lightbulb"></i></span><p class="callout__title">Kill options with invariants</p><div class="callout__body"><p>Some properties survive an instruction, so an option that breaks them is wrong without any working. A rotate keeps the number of 1 bits: 26H has three 1s, so ROL 26H cannot be 60H (two 1s). AND can only clear bits: AL AND 0FH cannot be above 0FH. An 8-bit answer has two hex digits: 10CH is never a value of BL. NEG of a value is always NOT of it plus 1, so a NEG option that is not one more than the NOT option is wrong. <b>Faster than the standard method when:</b> the options are close (62H, 60H, 26H, 02H) and one or two checks remove all but one.</p></div></div>
+        </div>
+      </section>
+
+      <!-- 10 MCQ bank -->
+      <section class="section section--quiz" id="quiz" data-section="quiz">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="shuffle"></i></span><h2 class="section__title">MCQ bank and practice</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <p class="muted">32 questions across every topic in this module, with the past-paper register questions included. Each round also mixes in 3 retrieval questions from Modules 1 to 7.</p>
+          <div data-quiz="m8" data-retrieval="m1,m2,m3,m4,m5,m6a,m6b,m7"></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+<footer data-shell="footer"></footer>
+</body>
+</html>

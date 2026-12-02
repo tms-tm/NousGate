@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module template: NousGate</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js"></script>
+<script src="../labs.js"></script>
+<script src="../lesson.js"></script>
+<!-- Real modules load every earlier bank and their own: <script src="banks/m1.js"></script> ... <script src="banks/mN.js"></script>
+     and their lesson data: <script src="lessons/mN-1.js"></script> ... <script src="lessons/mN-examples.js"></script> -->
+<script>
+/* Template only: a one-concept lesson so the page previews. Real lesson data lives in modules/lessons/mN-*.js.
+   Format and voice rules: DESIGN.md, "Teacher-led lessons". Reference: modules/lessons/m6a-1.js. */
+NG.lesson('template',{order:1,concepts:[
+{id:'sample',title:'Sample concept',
+ panels:{
+  idea:{label:'Board label',html:'<p class="bd-eq">Y = A ⊕ B</p><ul class="bd-list"><li data-hl="r1">0 ⊕ 1 = 1</li><li data-hl="r2">1 ⊕ 1 = 0</li></ul>'},
+  lab:{label:'Live circuit',lab:{model:'ha',in:[{id:'A'},{id:'B'}],read:['S = {A} ⊕ {B} = {S}']}}
+ },
+ rule:[['Rule name','the formula or condition, 12 words or fewer']],
+ more:[['Extra detail','anything left over, for multiple choice']],
+ alt:['Placeholder: the same idea with a second analogy.'],
+ react:[{when:{S:1},say:'Placeholder: the inputs differ, so S = {S}. Bit comments on exactly what the learner changed.'},{say:'Placeholder: the inputs match, so S = 0.'}],
+ steps:[
+  {kind:'hook',show:['idea'],say:'Placeholder: start with a real-world picture or problem, in one to three full sentences.'},
+  {kind:'idea',hl:['r1'],say:'Placeholder: the idea, with a tiny concrete example before the general rule.'},
+  {kind:'try',show:['lab'],say:'Placeholder: ask the learner to change the inputs and watch the board.'},
+  {kind:'cases',show:['idea'],hl:['r2'],say:'Placeholder: one step for each case, edge case and exception.'},
+  {kind:'tip',tip:{tag:'trap',note:'Placeholder sticky note tied to a board piece.',for:'r2'},say:'Placeholder: one short spoken line for the aside.'},
+  {kind:'rule',show:['rule'],say:'Placeholder: here is every rule on one card.'},
+  {kind:'check',ask:{opts:['Option one','Option two'],a:0,why:['Placeholder: why this is right.','Placeholder: why this is tempting, then why it is wrong.']},say:'Placeholder: a quick check question.'},
+  {kind:'more',show:['more'],say:'Placeholder: the leftovers are on the board.'}
+ ]}]});
+</script>
+</head>
+<!-- Copy this file to modules/mN.html, set data-module to the id in NG.MODULES (app.js), and set ready:true and layout:4 on that entry.
+     The page has four sections (Lesson, Worked examples, Practice, Review), each shown as one page with Previous / Next.
+     The Lesson and Worked examples are rendered by lesson.js from data; the sidebar lists the lesson's concepts automatically. -->
+<body data-module="template">
+<a class="skip" href="#main">Skip to content</a>
+<header data-shell="header"></header>
+
+<main id="main" class="page">
+  <div class="module-hero">
+    <div class="stage-banner">
+      <div data-scene="banner"></div>
+      <p class="module-hero__kicker">Stage N of 9</p>
+      <h1 class="print-title">Module title goes here</h1>
+      <span class="module-hero__bit" data-bit="explaining"></span>
+    </div>
+    <div class="module-hero__card">
+      <p class="module-hero__lede">Bit teaches this module at the whiteboard, one small step at a time. Use Next or the arrow keys to move, and change the switches on the board whenever Bit asks.</p>
+      <div class="module-hero__progress"><span>This module</span><span class="meter" data-module-progress="template"></span><b data-module-pct="template">0%</b></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <nav data-module-nav></nav>
+    <div class="module-main" data-scope>
+
+      <!-- 1 Lesson: data in lessons/mN-*.js, registered as NG.lesson('mN', ...) -->
+      <section class="section section--lesson" id="lesson" data-section="lesson" data-label="Lesson" data-lesson="template">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="book-open"></i></span><h2 class="section__title">Lesson</h2></header>
+          <div data-lesson-stage></div>
+        </div>
+      </section>
+
+      <!-- 2 Worked examples: data in lessons/mN-examples.js, registered as NG.lesson('mN-ex', ...). One concept per example:
+           a fixed calc panel with walk steps (reveal 1..n), then a turn step with an editable copy. -->
+      <section class="section section--examples" id="examples" data-section="examples" data-label="Worked examples" data-lesson="template-ex" data-nosubs data-unit="Example">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="wrench"></i></span><h2 class="section__title">Worked examples</h2></header>
+          <div data-lesson-stage></div>
+          <p class="muted">Placeholder: this template has no worked examples. A real module registers them in lessons/mN-examples.js.</p>
+        </div>
+      </section>
+
+      <!-- 3 Practice: the battle quiz. data-retrieval names earlier banks; data-mixed adds the "Mixed with earlier modules" round. -->
+      <section class="section section--practice" id="practice" data-section="practice" data-label="Practice">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="shuffle"></i></span><h2 class="section__title">Practice</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div data-quiz="template" data-mixed><script type="application/json">
+[{"id":"t1","topic":"Sample","diff":"Easy","q":"Placeholder question?","options":["Right answer","Tempting wrong answer"],"answer":0,"hint":"Placeholder hint.","explain":"Placeholder explanation.","why":["Placeholder: why this is right.","Placeholder: why this is tempting, then why it is wrong."]}]
+          </script></div>
+        </div>
+      </section>
+
+      <!-- 4 Review: rule cards, tip collector and notes are generated from the lesson data -->
+      <section class="section section--review" id="review" data-section="review" data-label="Review">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="brain"></i></span><h2 class="section__title">Review</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="tabs" data-tabs>
+            <div class="tabs__list" role="tablist" aria-label="Review">
+              <button class="tabs__tab" role="tab" type="button">Rule cards</button>
+              <button class="tabs__tab" role="tab" type="button">Tips</button>
+              <button class="tabs__tab" role="tab" type="button">Notes view</button>
+              <button class="tabs__tab" role="tab" type="button">Source fixes</button>
+            </div>
+            <div class="tabs__panel" role="tabpanel"><div data-lesson-review="template" data-show="rules"></div></div>
+            <div class="tabs__panel" role="tabpanel"><div data-lesson-review="template" data-show="tips"></div></div>
+            <div class="tabs__panel" role="tabpanel"><div data-lesson-review="template" data-show="notes"></div></div>
+            <div class="tabs__panel" role="tabpanel"><p>Placeholder: list anything in the notes or past papers that looks wrong, and what the lesson teaches instead.</p></div>
+          </div>
+          <h3 class="review__h">Relations map</h3>
+          <div data-relmap><script type="application/json">
+{"viewBox":"0 0 400 200","nodes":[{"id":"a","label":"This idea","x":100,"y":100,"color":"yellow","note":"Placeholder note."},{"id":"b","label":"Earlier idea","x":300,"y":100,"color":"lilac","later":true}],
+"links":[{"a":"a","b":"b","text":"This idea is just the earlier idea with one change."}]}
+          </script></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+<footer data-shell="footer"></footer>
+</body>
+</html>

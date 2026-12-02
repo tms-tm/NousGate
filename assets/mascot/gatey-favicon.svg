@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">Gatey</title>
+  <style>
+    .bg{fill:#1B1445}
+    .body{fill:#FFC93C} .body-shade{fill:#E0A100}
+    .accent{fill:#1FC8B5} .accent-shade{fill:#129E8F}
+    .coral{fill:#FF5C5C} .ink{fill:#2B1B3D} .paper{fill:#FFF6E0}
+    .line{fill:none;stroke:#2B1B3D;stroke-width:11;stroke-linejoin:round;stroke-linecap:round}
+    .line-thin{fill:none;stroke:#2B1B3D;stroke-width:8.25;stroke-linejoin:round;stroke-linecap:round}
+    .feature{fill:none;stroke:#2B1B3D;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+    .cut{fill:#FFF6E0;stroke:#FFF6E0;stroke-width:34;stroke-linejoin:round;stroke-linecap:round}
+    .edge-tint{fill:#2B1B3D;stroke:#2B1B3D;stroke-width:34;stroke-linejoin:round;opacity:.3}
+    .cast{fill:#000;stroke:#000;stroke-width:34;stroke-linejoin:round;opacity:.32}
+    .grain{fill:#000;stroke:#000;stroke-width:34;stroke-linejoin:round;opacity:.16}
+    .crease{fill:none;stroke:#E0A100;stroke-width:2.5;stroke-linecap:round}
+    .crease-hi{fill:none;stroke:#FFF6E0;stroke-width:2;stroke-linecap:round;opacity:.55}
+    .glyph-ink{fill:none;stroke:#2B1B3D;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+    .glyph-paper{fill:none;stroke:#FFF6E0;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+    .label{fill:#FFF6E0;font:600 26px system-ui,'Segoe UI',sans-serif;letter-spacing:.04em;opacity:.75}
+  </style>
+  <defs>
+    <path id="s-body" d="M197 175 H290 A130 130 0 0 1 290 435 H197 Q175 435 175 413 V197 Q175 175 197 175 Z"/>
+    <clipPath id="clip-s-body"><use href="#s-body"/></clipPath>
+    <path id="s-leg-l" d="M200 400 L246 400 L246 452 L238 462 L238 476 L262 476 L262 502 L208 502 L208 462 L200 452 Z"/>
+    <clipPath id="clip-s-leg-l"><use href="#s-leg-l"/></clipPath>
+    <path id="s-leg-r" d="M300 400 L346 400 L346 452 L338 462 L338 476 L342 476 L362 496 L362 502 L308 502 L308 462 L300 452 Z"/>
+    <clipPath id="clip-s-leg-r"><use href="#s-leg-r"/></clipPath>
+    <path id="s-switch-base" d="M238 134 H302 Q314 134 314 146 V186 H226 V146 Q226 134 238 134 Z"/>
+    <clipPath id="clip-s-switch-base"><use href="#s-switch-base"/></clipPath>
+    <path id="s-lever" d="M255 146 V91 A15 15 0 0 1 285 91 V146 Z" transform="rotate(10 270 146)"/>
+    <clipPath id="clip-s-lever"><use href="#s-lever"/></clipPath>
+    <path id="s-arm-back-down" d="M196 296 C170 296 148 310 138 336 C132 352 124 368 124 384 C124 404 140 414 156 410 C172 406 176 390 178 376 C180 364 188 356 196 354 Z"/>
+    <clipPath id="clip-s-arm-back-down"><use href="#s-arm-back-down"/></clipPath>
+    <path id="s-arm-front-down" d="M396 316 C426 314 450 330 462 356 C470 372 478 390 470 404 C462 418 440 416 432 402 C426 390 420 378 412 370 C406 364 400 360 396 360 Z"/>
+    <clipPath id="clip-s-arm-front-down"><use href="#s-arm-front-down"/></clipPath>
+    <g id="silhouette"><use href="#s-leg-l"/><use href="#s-leg-r"/><use href="#s-arm-back-down"/><use href="#s-switch-base"/><use href="#s-lever"/><use href="#s-body"/><use href="#s-arm-front-down"/></g>
+  </defs>
+  <rect id="background" class="bg" width="64" height="64" rx="14"/>
+  <g id="gatey" transform="translate(-6.05 -4.54) scale(0.126)">
+    <g id="paper-edge" transform="translate(9 10)"><use href="#silhouette" class="cut"/><use href="#silhouette" class="edge-tint"/></g>
+    <g id="diecut"><use href="#silhouette" class="cut"/></g>
+    <g id="legs"><g clip-path="url(#clip-s-leg-l)"><use href="#s-leg-l" class="accent-shade"/><use href="#s-leg-l" class="accent" transform="translate(-10 -8)"/></g><use href="#s-leg-l" class="line"/><g clip-path="url(#clip-s-leg-r)"><use href="#s-leg-r" class="accent-shade"/><use href="#s-leg-r" class="accent" transform="translate(-10 -8)"/></g><use href="#s-leg-r" class="line"/></g>
+    <g id="arm-back"><g clip-path="url(#clip-s-arm-back-down)"><use href="#s-arm-back-down" class="body-shade"/><use href="#s-arm-back-down" class="body" transform="translate(-10 -8)"/></g><use href="#s-arm-back-down" class="line"/></g>
+    <g id="switch"><g clip-path="url(#clip-s-switch-base)"><use href="#s-switch-base" class="accent-shade"/><use href="#s-switch-base" class="accent" transform="translate(-8 -6)"/></g><use href="#s-switch-base" class="line"/><use href="#s-lever" class="coral"/><use href="#s-lever" class="line"/></g>
+    <g id="body"><g clip-path="url(#clip-s-body)"><use href="#s-body" class="body-shade"/><use href="#s-body" class="body" transform="translate(-22 -20)"/></g><use href="#s-body" class="line"/></g>
+    <g id="face"><ellipse class="ink" cx="303" cy="262" rx="19" ry="27"/><ellipse class="ink" cx="370" cy="254" rx="23" ry="33"/>
+      <path class="ink" d="M312 312 L372 304 Q378 356 344 358 Q308 360 312 312 Z"/></g>
+    <g id="arm-front"><g clip-path="url(#clip-s-arm-front-down)"><use href="#s-arm-front-down" class="body-shade"/><use href="#s-arm-front-down" class="body" transform="translate(-10 -8)"/></g><use href="#s-arm-front-down" class="line"/></g>
+  </g>
+</svg>

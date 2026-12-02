@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style guide: NousGate</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</head>
+<body data-module="styleguide">
+<a class="skip" href="#main">Skip to content</a>
+<header data-shell="header"></header>
+
+<main id="main" class="page">
+  <div class="module-hero">
+    <div class="stage-banner">
+      <div data-scene="banner"></div>
+      <p class="module-hero__kicker">Design system</p>
+      <h1 class="print-title">The NousGate style guide</h1>
+      <span class="module-hero__bit" data-bit="celebrating"></span>
+    </div>
+    <div class="module-hero__card">
+      <p class="module-hero__lede">Every token, component and state the modules use. A paper theatre turned circuit lab: every piece is a die-cut card with an ink outline and a white rim, on a stage with violet velvet curtains, logic gates hung as props, chip-shaped flats and planks with glowing seams. Text always sits on flat paper, never on the scenery.</p>
+      <div class="btn-row"><button class="btn" type="button" data-theme-toggle></button><button class="btn" type="button" data-calm-toggle><i data-icon="wind"></i>Calm motion</button></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <nav data-module-nav></nav>
+    <div class="module-main" data-scope>
+
+<!-- ===================== COLOUR ===================== -->
+<section class="section" id="sg-colour" data-section="colour" data-label="Colour" data-icon="palette" style="--sec:var(--p-yellow)">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="palette"></i></span><h2 class="section__title">Colour tokens</h2></header>
+  <div class="prose"><p>Poster paints on card stock, lit by a deep indigo and violet lab. Accents are identical in both themes; surfaces, text and lines switch between the night lab (default) and the day lab. Text on every accent is ink <code>#1b1d3a</code>, except royal blue (cobalt), which takes white. All pairs pass WCAG AA for body text.</p></div>
+  <h3 class="h3">Semantic accents</h3>
+  <div class="sg-grid">
+    <div class="swatch"><i style="background:var(--c-concept)"></i><span><b>Concept</b><br><code>--c-concept #4fb3f2</code></span></div>
+    <div class="swatch"><i style="background:var(--c-method)"></i><span><b>Method</b><br><code>--c-method #3f5fe6</code></span></div>
+    <div class="swatch"><i style="background:var(--c-trap)"></i><span><b>Trap</b><br><code>--c-trap #f05a45</code></span></div>
+    <div class="swatch"><i style="background:var(--c-hack)"></i><span><b>Hack</b><br><code>--c-hack #ffcf3a</code></span></div>
+    <div class="swatch"><i style="background:var(--c-insight)"></i><span><b>Insight</b><br><code>--c-insight #ef6aa8</code></span></div>
+    <div class="swatch"><i style="background:var(--c-success)"></i><span><b>Success</b><br><code>--c-success #3aa845</code></span></div>
+    <div class="swatch"><i style="background:var(--c-warning)"></i><span><b>Warning</b><br><code>--c-warning #ffb020</code></span></div>
+    <div class="swatch"><i style="background:var(--c-error)"></i><span><b>Error</b><br><code>--c-error #e5383b</code></span></div>
+  </div>
+  <h3 class="h3">Theme surfaces (switch with the theme button)</h3>
+  <div class="sg-grid">
+    <div class="swatch"><i style="background:var(--c-bg);background-image:var(--tex-check);background-size:32px 32px"></i><span><b>Circuit grid wall</b><br><code>--c-bg</code></span></div>
+    <div class="swatch"><i style="background:var(--c-surface)"></i><span><b>Sheet</b><br><code>--c-surface</code></span></div>
+    <div class="swatch"><i style="background:var(--c-surface-2)"></i><span><b>Inset</b><br><code>--c-surface-2</code></span></div>
+    <div class="swatch"><i style="background:var(--c-surface-3)"></i><span><b>Card stock</b><br><code>--c-surface-3</code></span></div>
+    <div class="swatch"><i style="background:var(--curtain-folds)"></i><span><b>Violet curtain</b><br><code>--p-curtain</code></span></div>
+    <div class="swatch"><i style="background:var(--c-text)"></i><span><b>Text</b><br><code>--c-text</code></span></div>
+    <div class="swatch"><i style="background:var(--c-text-muted)"></i><span><b>Muted text</b><br><code>--c-text-muted</code></span></div>
+    <div class="swatch"><i style="background:var(--c-signal)"></i><span><b>Live signal</b><br><code>--c-signal</code></span></div>
+  </div>
+  <h3 class="h3">Section colours</h3>
+  <div class="sg-grid">
+    <div class="swatch"><i style="background:var(--sec-concept)"></i><span>Concept first<br><code>--sec-concept</code></span></div>
+    <div class="swatch"><i style="background:var(--sec-notes)"></i><span>Full notes<br><code>--sec-notes</code></span></div>
+    <div class="swatch"><i style="background:var(--sec-examples)"></i><span>Worked examples<br><code>--sec-examples</code></span></div>
+    <div class="swatch"><i style="background:var(--sec-pitfalls)"></i><span>Pitfalls<br><code>--sec-pitfalls</code></span></div>
+    <div class="swatch"><i style="background:var(--sec-hacks)"></i><span>Speed hacks<br><code>--sec-hacks</code></span></div>
+    <div class="swatch"><i style="background:var(--sec-relations)"></i><span>Relations map<br><code>--sec-relations</code></span></div>
+    <div class="swatch"><i style="background:var(--sec-memory)"></i><span>Memory toolkit<br><code>--sec-memory</code></span></div>
+    <div class="swatch"><i style="background:var(--sec-insights)"></i><span>Insights<br><code>--sec-insights</code></span></div>
+    <div class="swatch"><i style="background:var(--sec-outbox)"></i><span>Out-of-the-box<br><code>--sec-outbox</code></span></div>
+    <div class="swatch"><i style="background:var(--sec-quiz)"></i><span>MCQ bank<br><code>--sec-quiz</code></span></div>
+  </div>
+  <h3 class="h3">Bus colours (diagrams)</h3>
+  <div class="sg-grid">
+    <div class="swatch"><i style="background:var(--bus-addr)"></i><span>Address bus<br><code>--bus-addr</code></span></div>
+    <div class="swatch"><i style="background:var(--bus-data)"></i><span>Data bus<br><code>--bus-data</code></span></div>
+    <div class="swatch"><i style="background:var(--bus-ctrl)"></i><span>Control bus<br><code>--bus-ctrl</code></span></div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== TYPE ===================== -->
+<section class="section" id="sg-type" data-section="type" data-label="Typography" data-icon="file-text" style="--sec:var(--p-cyan)">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="file-text"></i></span><h2 class="section__title">Typography</h2></header>
+  <div class="tabs" data-tabs>
+    <div class="tabs__list"><button class="tabs__tab" type="button">Families</button><button class="tabs__tab" type="button">Scale</button></div>
+    <div class="tabs__panel">
+      <div style="max-width:420px;margin:.4rem 0 1rem"><span data-logo-word="Paper cut"></span></div>
+      <p class="muted" style="margin:0 0 1rem">Logo lettering: <code>NG.logoWord(text)</code> or <code>&lt;span data-logo-word="..."&gt;</code>. Each letter is a different paper colour, tilted, with an ink outline and a white die-cut rim. Use it for the site name and the home stage only.</p>
+      <p><span class="print-title print-title--md" style="animation:none">Cut-out title</span></p>
+      <p class="muted" style="margin:0 0 1rem">Display: Arial Rounded MT Bold, then Varela Round, Nunito, Segoe UI Black. Round, chunky and friendly. Page titles get the same cut treatment through <code>--cut-text</code>. <code>--f-display</code></p>
+      <p><span class="caption-inline caption-inline--click">CLICK!</span> <span class="muted">Captions use the display face too, on a paper pill or starburst. <code>--f-caption</code></span></p>
+      <p style="font-family:var(--f-body);font-size:1.0625rem;max-width:62ch">Body: Segoe UI Variable Text and the system sans. A plain, open sans with a 1.62 line height and a 70-character measure keeps long notes calm next to the playful titles. <code>--f-body</code></p>
+      <p style="font-family:var(--f-mono)">Mono: Cascadia Code, Consolas. 1011 0110 = B6H. MOV AL, 43H <code>--f-mono</code></p>
+    </div>
+    <div class="tabs__panel">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Type scale"><table class="table"><thead><tr><th scope="col">Token</th><th scope="col">Size</th><th scope="col">Sample</th></tr></thead><tbody>
+        <tr><td><code>--fs-hero</code></td><td>clamp(2.4rem, 6vw, 4.4rem)</td><td style="font-family:var(--f-display);font-weight:700;font-size:var(--fs-2xl);line-height:1">Hero</td></tr>
+        <tr><td><code>--fs-2xl</code></td><td>2.5rem</td><td style="font-family:var(--f-display);font-weight:700;font-size:var(--fs-2xl);line-height:1">Module title</td></tr>
+        <tr><td><code>--fs-xl</code></td><td>2rem</td><td style="font-family:var(--f-display);font-weight:700;font-size:var(--fs-xl)">Section title</td></tr>
+        <tr><td><code>--fs-lg</code></td><td>1.55rem</td><td style="font-family:var(--f-display);font-weight:700;font-size:var(--fs-lg)">Note heading</td></tr>
+        <tr><td><code>--fs-md</code></td><td>1.3rem</td><td style="font-size:var(--fs-md)">Lead text</td></tr>
+        <tr><td><code>--fs-base</code></td><td>1.0625rem (17px)</td><td>Body text</td></tr>
+        <tr><td><code>--fs-sm</code></td><td>0.92rem</td><td style="font-size:var(--fs-sm);font-family:var(--f-ui)">Controls and captions</td></tr>
+        <tr><td><code>--fs-xs</code></td><td>0.82rem</td><td style="font-size:var(--fs-xs);font-family:var(--f-ui)">Tags only (smallest allowed)</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== SPACE, LINES, SHADOWS ===================== -->
+<section class="section" id="sg-space" data-section="space" data-label="Space and paper" data-icon="layers" style="--sec:var(--p-mint)">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="layers"></i></span><h2 class="section__title">Space, borders, radii, shadows, layers</h2></header>
+  <h3 class="h3">Spacing scale</h3>
+  <div class="stack" style="font-family:var(--f-ui);font-size:var(--fs-sm)">
+    <div class="cluster"><code style="width:4rem">--sp-1</code><span style="display:block;height:14px;width:var(--sp-1);background:var(--p-cyan);border:2px solid var(--c-line)"></span>0.25rem</div>
+    <div class="cluster"><code style="width:4rem">--sp-2</code><span style="display:block;height:14px;width:var(--sp-2);background:var(--p-cyan);border:2px solid var(--c-line)"></span>0.5rem</div>
+    <div class="cluster"><code style="width:4rem">--sp-3</code><span style="display:block;height:14px;width:var(--sp-3);background:var(--p-cyan);border:2px solid var(--c-line)"></span>0.75rem</div>
+    <div class="cluster"><code style="width:4rem">--sp-4</code><span style="display:block;height:14px;width:var(--sp-4);background:var(--p-cyan);border:2px solid var(--c-line)"></span>1rem</div>
+    <div class="cluster"><code style="width:4rem">--sp-5</code><span style="display:block;height:14px;width:var(--sp-5);background:var(--p-cyan);border:2px solid var(--c-line)"></span>1.5rem</div>
+    <div class="cluster"><code style="width:4rem">--sp-6</code><span style="display:block;height:14px;width:var(--sp-6);background:var(--p-cyan);border:2px solid var(--c-line)"></span>2rem</div>
+    <div class="cluster"><code style="width:4rem">--sp-7</code><span style="display:block;height:14px;width:var(--sp-7);background:var(--p-cyan);border:2px solid var(--c-line)"></span>3rem</div>
+    <div class="cluster"><code style="width:4rem">--sp-8</code><span style="display:block;height:14px;width:var(--sp-8);background:var(--p-cyan);border:2px solid var(--c-line)"></span>4.5rem</div>
+  </div>
+  <h3 class="h3">Borders and paper-cut radii</h3>
+  <div class="sg-grid">
+    <div class="swatch" style="border-width:var(--bw-1)"><i style="background:var(--c-surface-2);border-bottom-width:var(--bw-1)"></i><span><code>--bw-1</code> 1.5px, inner rules</span></div>
+    <div class="swatch"><i style="background:var(--c-surface-2)"></i><span><code>--bw-2</code> 2.5px, components</span></div>
+    <div class="swatch" style="border-width:var(--bw-3)"><i style="background:var(--c-surface-2);border-bottom-width:var(--bw-3)"></i><span><code>--bw-3</code> 3px, sheets</span></div>
+    <div class="swatch" style="border-radius:var(--r-btn)"><i style="background:var(--p-yellow)"></i><span><code>--r-btn</code></span></div>
+    <div class="swatch" style="border-radius:var(--r-card)"><i style="background:var(--p-lilac)"></i><span><code>--r-card</code> 16px</span></div>
+    <div class="swatch" style="border-radius:var(--r-sheet)"><i style="background:var(--p-orange)"></i><span><code>--r-sheet</code> 24px</span></div>
+  </div>
+  <h3 class="h3">Paper: die-cut rims for pieces on the stage, card thickness for pieces inside paper</h3>
+  <div class="sg-grid" style="gap:var(--sp-6);padding:var(--sp-4);border-radius:var(--r-card);background:var(--c-bg);background-image:var(--tex-check);background-size:var(--tex-check-size)">
+    <div class="rule" style="box-shadow:var(--sh-cut-sm)"><span class="rule__name"><code>--sh-cut-sm</code></span><span class="muted">Speech bubbles, small stickers</span></div>
+    <div class="rule" style="box-shadow:var(--sh-cut)"><span class="rule__name"><code>--sh-cut</code></span><span class="muted">Sheets, stops, menus</span></div>
+    <div class="rule" style="box-shadow:var(--sh-cut-lift)"><span class="rule__name"><code>--sh-cut-lift</code></span><span class="muted">Hover lift</span></div>
+  </div>
+  <div class="sg-grid" style="gap:var(--sp-6);margin-top:var(--sp-5)">
+    <div class="rule" style="box-shadow:var(--sh-1)"><span class="rule__name"><code>--sh-1</code></span><span class="muted">Chips, small cards inside a sheet</span></div>
+    <div class="rule" style="box-shadow:var(--sh-2)"><span class="rule__name"><code>--sh-2</code></span><span class="muted">Cards, tables</span></div>
+    <div class="rule" style="box-shadow:var(--sh-3)"><span class="rule__name"><code>--sh-3</code></span><span class="muted">Examples, battle</span></div>
+  </div>
+  <h3 class="h3">Z layers</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Z layers"><table class="table"><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Used by</th></tr></thead><tbody>
+    <tr><td><code>--z-raised</code></td><td>2</td><td>Badges above section heads</td></tr>
+    <tr><td><code>--z-sticky</code></td><td>100</td><td>Module page bar on phones</td></tr>
+    <tr><td><code>--z-header</code></td><td>200</td><td>Site header</td></tr>
+    <tr><td><code>--z-menu</code></td><td>300</td><td>Module map menu</td></tr>
+    <tr><td><code>--z-overlay</code></td><td>400</td><td>Reserved for dialogs</td></tr>
+    <tr><td><code>--z-caption</code></td><td>500</td><td>Action captions</td></tr>
+    <tr><td><code>--z-toast</code></td><td>600</td><td>Toasts, skip link</td></tr>
+  </tbody></table></div>
+</div>
+</section>
+
+<!-- ===================== MOTION ===================== -->
+<section class="section" id="sg-motion" data-section="motion" data-label="Motion" data-icon="play" style="--sec:var(--p-orange)">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="play"></i></span><h2 class="section__title">Motion tokens</h2></header>
+  <div class="prose">
+    <p>Everything moves like card on a stage: smooth, with a little spring when it answers a tap. Moves use <code>--ease-paper</code> (a long, soft settle); presses, pops and hovers use <code>--ease-spring</code> (a small overshoot). The one big moment is the violet curtains opening on the home page. Calm motion turns all of it off and shows the end state.</p>
+  </div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Motion tokens"><table class="table"><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead><tbody>
+    <tr><td><code>--dur-1</code></td><td>120ms</td><td>Colour changes</td></tr>
+    <tr><td><code>--dur-2</code></td><td>220ms</td><td>Button lift and press, menu hover</td></tr>
+    <tr><td><code>--dur-3</code></td><td>380ms</td><td>Unfold, chevron turn, glove glide, step pop</td></tr>
+    <tr><td><code>--dur-4</code></td><td>620ms</td><td>Page fold, flip card, wobble, panel slide</td></tr>
+    <tr><td><code>--dur-5</code></td><td>950ms</td><td>Title pop, pop-up card, caption</td></tr>
+    <tr><td><code>--ease-paper</code></td><td>cubic-bezier(.22,1,.36,1)</td><td>Moves and reveals: a soft settle</td></tr>
+    <tr><td><code>--ease-spring</code></td><td>cubic-bezier(.34,1.56,.64,1)</td><td>Anything that answers a tap: a small overshoot</td></tr>
+    <tr><td><code>--ease-out</code></td><td>cubic-bezier(.2,.8,.2,1)</td><td>Shakes and fades</td></tr>
+    <tr><td><code>--tempo</code></td><td>1 (Slow-mo: 2.5)</td><td>Multiplies storybook durations</td></tr>
+  </tbody></table></div>
+</div>
+</section>
+
+<!-- ===================== ICONS ===================== -->
+<section class="section" id="sg-icons" data-section="icons" data-label="Icons" data-icon="star" style="--sec:var(--p-lilac)">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="star"></i></span><h2 class="section__title">Icon set</h2></header>
+  <div class="prose"><p>Line icons drawn on a 24px grid with a 2.1 stroke and round joins. Write <code>&lt;i data-icon="name"&gt;&lt;/i&gt;</code> in HTML or call <code>NG.icon('name')</code> in JavaScript. No emoji anywhere.</p></div>
+  <div class="sg-grid" id="icon-grid" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))"></div>
+  <script>document.addEventListener('DOMContentLoaded',function(){var g=document.getElementById('icon-grid');g.innerHTML=NG.ICON_NAMES.map(function(n){return '<div class="icon-tile">'+NG.icon(n)+'<span>'+n+'</span></div>';}).join('');});</script>
+</div>
+</section>
+
+<!-- ===================== BIT ===================== -->
+<section class="section" id="sg-bit" data-section="bit" data-label="Bit and dialogue" data-icon="heart" style="--sec:var(--p-tomato)">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="heart"></i></span><h2 class="section__title">Bit, the guide</h2></header>
+  <div class="prose"><p>Bit is a gold chip cut from card: side pins, an orientation notch, etched traces, round white gloves and violet shoes. The face is a dark screen with glowing cyan pixel eyes and mouth, faint scanlines and pixel blush. The antenna is a status LED that shows the mood: cyan when idle, lilac when thinking, magenta when celebrating and grey when confused. Bit is drawn like a hand-inked cutout: a hand-cut body outline, one hard shade with pen hatching, heavier ink on the shadow side and a light wobble filter on every line. Like every figure, Bit is drawn once and stacked as a soft drop, a white die-cut rim and the art (<code>NG.cut()</code>). Use <code>&lt;span data-bit="pose"&gt;</code>. Idle bobs gently unless calm motion is on. On the home stage, press Bit to see the next pose.</p></div>
+  <div class="sg-grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
+    <figure class="icon-tile" style="margin:0"><span data-bit="idle" style="width:120px"></span><figcaption>idle</figcaption></figure>
+    <figure class="icon-tile" style="margin:0"><span data-bit="thinking" style="width:120px"></span><figcaption>thinking</figcaption></figure>
+    <figure class="icon-tile" style="margin:0"><span data-bit="celebrating" style="width:120px"></span><figcaption>celebrating</figcaption></figure>
+    <figure class="icon-tile" style="margin:0"><span data-bit="confused" style="width:120px"></span><figcaption>confused</figcaption></figure>
+  </div>
+  <h3 class="h3">Storybook dialogue box</h3>
+  <div class="dialogue">
+    <span class="dialogue__bit" data-bit="idle"></span>
+    <div class="dialogue__box"><span class="dialogue__name">Bit</span><p class="dialogue__text">Sample line. Bit speaks in short, friendly sentences and only says things that help: what is coming next, or where people usually slip.</p><span class="dialogue__next" aria-hidden="true"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== SHELL ===================== -->
+<section class="section" id="sg-shell" data-section="shell" data-label="Site shell" data-icon="home" style="--sec:var(--p-kraft)">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="home"></i></span><h2 class="section__title">Site shell and progress</h2></header>
+  <div class="prose">
+    <p>The header at the top of this page is the live shell: brand, <b>Module map</b> menu (locked stages cannot be opened), overall progress, theme and calm motion. Module content is paged: each section is one page, with Previous and Next at its foot, and the address bar keeps the page (#notes), so Back works and pages can be linked. Moving between pages closes the stage curtains and opens them on the new page; with calm motion on, the page simply changes. The numbered list on the left shows every page, ticks pages marked done, and holds Expand all, Collapse all and Print notes (printing still includes every page). On phones the list folds into one sticky bar under the header that shows the current page and opens the full list.</p>
+  </div>
+  <h3 class="h3">Progress meters</h3>
+  <div class="stack" style="font-family:var(--f-ui)">
+    <div class="cluster" style="--meter-w:220px"><span class="meter" style="--val:0" data-val="0" role="img" aria-label="0 percent"></span>0% (empty)</div>
+    <div class="cluster" style="--meter-w:220px"><span class="meter" style="--val:40" role="img" aria-label="40 percent"></span>40% (module)</div>
+    <div class="cluster" style="--meter-w:220px"><span class="meter meter--mint" style="--val:100" role="img" aria-label="100 percent"></span>100% (overall, mint variant)</div>
+  </div>
+  <h3 class="h3">Section done toggle</h3>
+  <div class="btn-row"><button class="btn btn--small" type="button" aria-pressed="false"><i data-icon="star"></i>Mark done</button><button class="btn btn--small" type="button" aria-pressed="true"><i data-icon="check"></i>Done</button></div>
+  <h3 class="h3">Buttons and tags</h3>
+  <div class="btn-row">
+    <button class="btn btn--primary" type="button"><i data-icon="play"></i>Primary</button>
+    <button class="btn" type="button">Default</button>
+    <button class="btn btn--go" type="button"><i data-icon="check"></i>Go</button>
+    <button class="btn btn--danger" type="button"><i data-icon="cross"></i>Danger</button>
+    <button class="btn" type="button" disabled>Disabled</button>
+    <button class="btn btn--small" type="button">Small</button>
+  </div>
+  <div class="btn-row"><span class="tag tag--easy">Easy</span><span class="tag tag--medium">Medium</span><span class="tag tag--hard">Hard</span><span class="tag tag--trap">Trap</span><span class="tag tag--topic">Topic: buses</span><span class="tag tag--retrieval">Retrieval</span></div>
+</div>
+</section>
+
+<!-- ===================== SECTION HEADS ===================== -->
+<section class="section" id="sg-sections" data-section="sections" data-label="Module sections" data-icon="book-open" style="--sec:var(--p-cobalt);--on-sec:#fff">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="book-open"></i></span><h2 class="section__title">The 10 module sections</h2></header>
+  <div class="prose"><p>Every module page has these ten sections in this order, each with its own icon and paper colour. The full page skeleton is in <a href="modules/_template.html">modules/_template.html</a>.</p></div>
+  <div class="grid-cards" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+    <div class="section section--concept" style="margin:0"><div class="sheet" style="padding-bottom:1rem"><header class="section__head" style="margin-bottom:.6rem"><span class="section__badge"><i data-icon="book-open"></i></span><h3 class="section__title" style="font-size:1.4rem">Concept first</h3></header><p class="muted" style="margin:0">What, analogy, why. <code>.section--concept</code></p></div></div>
+    <div class="section section--notes" style="margin:0"><div class="sheet" style="padding-bottom:1rem"><header class="section__head" style="margin-bottom:.6rem"><span class="section__badge"><i data-icon="file-text"></i></span><h3 class="section__title" style="font-size:1.4rem">Full notes and formulas</h3></header><p class="muted" style="margin:0">Complete notes, always readable. <code>.section--notes</code></p></div></div>
+    <div class="section section--examples" style="margin:0"><div class="sheet" style="padding-bottom:1rem"><header class="section__head" style="margin-bottom:.6rem"><span class="section__badge"><i data-icon="wrench"></i></span><h3 class="section__title" style="font-size:1.4rem">Worked examples</h3></header><p class="muted" style="margin:0">8+ graded steppers. <code>.section--examples</code></p></div></div>
+    <div class="section section--pitfalls" style="margin:0"><div class="sheet" style="padding-bottom:1rem"><header class="section__head" style="margin-bottom:.6rem"><span class="section__badge"><i data-icon="triangle-alert"></i></span><h3 class="section__title" style="font-size:1.4rem">Pitfalls and exam traps</h3></header><p class="muted" style="margin:0">Wrong way vs right way. <code>.section--pitfalls</code></p></div></div>
+    <div class="section section--hacks" style="margin:0"><div class="sheet" style="padding-bottom:1rem"><header class="section__head" style="margin-bottom:.6rem"><span class="section__badge"><i data-icon="zap"></i></span><h3 class="section__title" style="font-size:1.4rem">MCQ speed hacks</h3></header><p class="muted" style="margin:0">Tap-to-reveal rules. <code>.section--hacks</code></p></div></div>
+    <div class="section section--relations" style="margin:0"><div class="sheet" style="padding-bottom:1rem"><header class="section__head" style="margin-bottom:.6rem"><span class="section__badge"><i data-icon="network"></i></span><h3 class="section__title" style="font-size:1.4rem">Relations map</h3></header><p class="muted" style="margin:0">Clickable node graph. <code>.section--relations</code></p></div></div>
+    <div class="section section--memory" style="margin:0"><div class="sheet" style="padding-bottom:1rem"><header class="section__head" style="margin-bottom:.6rem"><span class="section__badge"><i data-icon="brain"></i></span><h3 class="section__title" style="font-size:1.4rem">Memory toolkit</h3></header><p class="muted" style="margin:0">Flip cards. <code>.section--memory</code></p></div></div>
+    <div class="section section--insights" style="margin:0"><div class="sheet" style="padding-bottom:1rem"><header class="section__head" style="margin-bottom:.6rem"><span class="section__badge"><i data-icon="gem"></i></span><h3 class="section__title" style="font-size:1.4rem">High-value insights</h3></header><p class="muted" style="margin:0">Mark-deciding facts. <code>.section--insights</code></p></div></div>
+    <div class="section section--outbox" style="margin:0"><div class="sheet" style="padding-bottom:1rem"><header class="section__head" style="margin-bottom:.6rem"><span class="section__badge"><i data-icon="lightbulb"></i></span><h3 class="section__title" style="font-size:1.4rem">Out-of-the-box thinking</h3></header><p class="muted" style="margin:0">Alternative tricks. <code>.section--outbox</code></p></div></div>
+    <div class="section section--quiz" style="margin:0"><div class="sheet" style="padding-bottom:1rem"><header class="section__head" style="margin-bottom:.6rem"><span class="section__badge"><i data-icon="shuffle"></i></span><h3 class="section__title" style="font-size:1.4rem">MCQ bank and practice</h3></header><p class="muted" style="margin:0">Battle quiz. <code>.section--quiz</code></p></div></div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== NOTES ===================== -->
+<section class="section section--notes" id="sg-notes" data-section="notesdemo" data-label="Notes typography" data-icon="file-text">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="file-text"></i></span><h2 class="section__title">Full notes typography</h2></header>
+  <div class="btn-row no-print"><button class="btn btn--small" type="button" data-expand-all><i data-icon="expand"></i>Expand all</button><button class="btn btn--small" type="button" data-collapse-all><i data-icon="collapse"></i>Collapse all</button><button class="btn btn--small" type="button" data-print="notes"><i data-icon="printer"></i>Printable view</button></div>
+  <details class="note" open>
+    <summary><span>Headings, paragraphs and lists</span><i data-icon="chevron-down" class="chev"></i></summary>
+    <div class="note__body prose">
+      <h3>Note heading (h3)</h3>
+      <p>Sample body paragraph. Notes use the serif body face at 18px with a 1.65 line height and lines kept under about 68 characters, so a long session of reading stays comfortable. <strong>Bold</strong> marks a key term at first use; <mark>highlight</mark> marks the one thing to remember.</p>
+      <h4>Sub-heading (h4)</h4>
+      <ul><li>Unordered list item with a square ink marker.</li><li>Second item, with <code>inline code</code> and <kbd>Ctrl</kbd> + <kbd>P</kbd>.</li></ul>
+      <ol><li>Ordered list, used only for real sequences.</li><li>Second step.</li></ol>
+    </div>
+  </details>
+  <details class="note">
+    <summary><span>Definition, formula and rule boxes</span><i data-icon="chevron-down" class="chev"></i></summary>
+    <div class="note__body prose">
+      <dl class="def"><dt>Term</dt><dd>Sample definition in one or two sentences.</dd><dt>Second term</dt><dd>Definitions can stack in one box.</dd></dl>
+      <div class="formula"><span class="formula__label">Sample formula</span><span class="formula__expr">locations = 2<sup>n</sup></span><span class="formula__where">where n is the number of lines</span></div>
+      <div class="rules">
+        <div class="rule"><span class="rule__name"><span class="pip"></span>Sample rule</span><span class="rule__expr">A + A' = 1</span><span class="rule__when">When it applies: always</span></div>
+        <div class="rule"><span class="rule__name"><span class="pip"></span>Another rule</span><span class="rule__expr">A . A' = 0</span><span class="rule__when">When it applies: always</span></div>
+      </div>
+    </div>
+  </details>
+  <details class="note">
+    <summary><span>Tables that scroll inside their own frame</span><i data-icon="chevron-down" class="chev"></i></summary>
+    <div class="note__body">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Sample truth table"><table class="table table--truth"><caption>Truth table</caption>
+        <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col" class="sep">Y</th></tr></thead>
+        <tbody><tr><td>0</td><td>0</td><td class="sep">0</td></tr><tr><td>0</td><td>1</td><td class="sep is-1">1</td></tr><tr><td>1</td><td>0</td><td class="sep is-1">1</td></tr><tr><td>1</td><td>1</td><td class="sep">0</td></tr></tbody></table></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Sample state table"><table class="table table--state"><caption>State table</caption>
+        <thead><tr><th scope="col">Q</th><th scope="col">J</th><th scope="col">K</th><th scope="col" class="sep">Q+</th><th scope="col">Action</th></tr></thead>
+        <tbody><tr><td>0</td><td>0</td><td>0</td><td class="sep">0</td><td>Hold</td></tr><tr><td>0</td><td>1</td><td>0</td><td class="sep">1</td><td>Set</td></tr><tr><td>1</td><td>0</td><td>1</td><td class="sep">0</td><td>Reset</td></tr><tr><td>1</td><td>1</td><td>1</td><td class="sep">0</td><td>Toggle</td></tr></tbody></table></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Sample comparison table"><table class="table table--compare"><caption>Comparison table (wide: scrolls on phones)</caption>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Option A</th><th scope="col">Option B</th><th scope="col">Option C</th><th scope="col">Option D</th></tr></thead>
+        <tbody><tr><th scope="row">Speed</th><td>Fastest</td><td>Fast</td><td>Slow</td><td>Slowest</td></tr><tr><th scope="row">Cost per bit</th><td>Highest</td><td>High</td><td>Low</td><td>Lowest</td></tr><tr><th scope="row">Volatile</th><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr></tbody></table></div>
+    </div>
+  </details>
+</div>
+</section>
+
+<!-- ===================== CALLOUTS ===================== -->
+<section class="section section--pitfalls" id="sg-callouts" data-section="callouts" data-label="Callouts" data-icon="triangle-alert">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="triangle-alert"></i></span><h2 class="section__title">Callouts</h2></header>
+  <div class="callout callout--tip"><span class="callout__icon"><i data-icon="lightbulb"></i></span><p class="callout__title">Tip</p><div class="callout__body"><p>A shortcut or habit that saves time. Sample text.</p></div></div>
+  <div class="callout callout--insight"><span class="callout__icon"><i data-icon="gem"></i></span><p class="callout__title">Insight</p><div class="callout__body"><p>A small fact that decides marks and is easy to miss. Sample text.</p></div></div>
+  <div class="callout callout--check"><span class="callout__icon"><i data-icon="search-check"></i></span><p class="callout__title">Check this</p><div class="callout__body"><p>Your notes or a past-year answer disagree with the textbook. This box says which version is correct and which to use in the exam. Sample text.</p></div></div>
+  <div class="callout callout--hook"><span class="callout__icon"><i data-icon="brain"></i></span><p class="callout__title">Memory hook</p><div class="callout__body"><p>A mnemonic or picture that makes a rule stick. Sample text.</p></div></div>
+  <div class="callout callout--notes"><span class="callout__icon"><i data-icon="file-text"></i></span><p class="callout__title">From your notes</p><div class="callout__body"><p>Marks material taken from your own course notes. Sample text.</p></div></div>
+  <div class="trap">
+    <p class="trap__title"><i data-icon="triangle-alert"></i>Trap: sample trap name</p>
+    <div class="trap__grid">
+      <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p><span class="struck">The tempting mistake</span>, written out the way students write it.</p></div>
+      <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>The correct working, side by side so the difference is obvious.</p></div>
+    </div>
+    <p class="trap__why"><b>Why it catches people:</b> one line on the cause. Sample text.</p>
+  </div>
+</div>
+</section>
+
+<!-- ===================== CARDS & TABS ===================== -->
+<section class="section section--memory" id="sg-cards" data-section="cards" data-label="Cards and tabs" data-icon="brain">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="brain"></i></span><h2 class="section__title">Flip cards, reveal cards, tabs</h2></header>
+  <h3 class="h3">Flip cards (memory toolkit)</h3>
+  <div class="grid-cards">
+    <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Sample mnemonic</span><span class="flip__hint">Tap to flip</span></span><span class="flip__face flip__back"><span><b>Back face.</b> The meaning, in one or two lines.</span></span></span></button>
+    <button class="flip" type="button" data-flip aria-pressed="true"><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Flipped state</span><span class="flip__hint">Tap to flip</span></span><span class="flip__face flip__back"><span><b>This card starts flipped</b> to show the back face style.</span></span></span></button>
+  </div>
+  <h3 class="h3">Tap-to-reveal cards (speed hacks)</h3>
+  <div class="grid-cards">
+    <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>Sample 5-second rule</button><div class="reveal__a"><p>The scanning rule, stated so it works in under ten seconds.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: the case where the shortcut fails.</p></div></div>
+    <div class="reveal"><button class="reveal__q" type="button" aria-expanded="true"><i data-icon="zap"></i>Opened state</button><div class="reveal__a"><p>This card starts open.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: sample.</p></div></div>
+  </div>
+  <h3 class="h3">Tabs (paper index tabs, arrow keys move between them)</h3>
+  <div class="tabs" data-tabs>
+    <div class="tabs__list"><button class="tabs__tab" type="button">SOP</button><button class="tabs__tab" type="button">POS</button><button class="tabs__tab" type="button">Both</button></div>
+    <div class="tabs__panel"><p>First tab panel. Sample content.</p></div>
+    <div class="tabs__panel"><p>Second tab panel. Sample content.</p></div>
+    <div class="tabs__panel"><p>Third tab panel. Sample content.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== STEPPER ===================== -->
+<section class="section section--examples" id="sg-stepper" data-section="stepper" data-label="Worked-example stepper" data-icon="wrench">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="wrench"></i></span><h2 class="section__title">Worked-example stepper</h2></header>
+  <article class="example">
+    <div class="example__head"><span class="tag tag--medium">Medium</span><h3 class="example__title">Sample example: four placeholder steps</h3></div>
+    <div class="example__body stepper" data-stepper>
+      <p class="example__q">Sample question text. Use Next, Auto-play or Slow-mo.</p>
+      <ol class="stepper__steps">
+        <li class="stepper__step" data-why="Step 1's reason appears here, so each move is justified.">Write down what is given.</li>
+        <li class="stepper__step" data-why="Naming the rule first prevents using the wrong formula.">Choose the rule that applies.</li>
+        <li class="stepper__step" data-why="Showing every line of arithmetic makes mistakes easy to spot.">Apply it, one line of working at a time.</li>
+        <li class="stepper__step" data-why="A second method catches slips the first method hides.">State the answer with its unit.</li>
+      </ol>
+      <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+      <p class="example__check"><b>Check by a second method:</b> sample verification line.</p>
+    </div>
+  </article>
+</div>
+</section>
+
+<!-- ===================== CODE ===================== -->
+<section class="section" id="sg-code" data-section="code" data-label="Code and registers" data-icon="cpu" style="--sec:var(--p-cyan)">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="cpu"></i></span><h2 class="section__title">Code, assembly, registers, memory</h2></header>
+  <pre class="code code--asm"><span class="code__title">Assembly block (x86 syntax sample)</span><span class="ln">1</span><span class="asm-label">start:</span>  <span class="asm-op">MOV</span>  <span class="asm-reg">AL</span>, <span class="asm-num">43H</span>     <span class="asm-cmt">; sample comment</span>
+<span class="ln">2</span><span class="hl">        <span class="asm-op">ADD</span>  <span class="asm-reg">AL</span>, <span class="asm-reg">BL</span>      <span class="asm-cmt">; highlighted line = current instruction</span></span>
+<span class="ln">3</span>        <span class="asm-op">JZ</span>   <span class="asm-label">done</span>        <span class="asm-cmt">; label reference</span>
+<span class="ln">4</span><span class="asm-label">done:</span>   <span class="asm-op">HLT</span></pre>
+  <pre class="code"><span class="code__title">Plain code / working</span>  0110 1011
++ 0011 0110
+-----------
+  1010 0001</pre>
+  <h3 class="h3">Register file and flags</h3>
+  <div class="regfile">
+    <div class="reg"><span class="reg__name">AX</span><span class="reg__val">0043H</span></div>
+    <div class="reg is-changed"><span class="reg__name">BX (changed)</span><span class="reg__val">00A1H</span></div>
+    <div class="reg"><span class="reg__name">IP</span><span class="reg__val">0102H</span></div>
+    <div class="reg"><span class="reg__name">MAR</span><span class="reg__val">0500H</span></div>
+  </div>
+  <div class="flags" aria-label="Flags"><span class="flag is-set" title="Zero flag set">ZF</span><span class="flag">CF</span><span class="flag is-set" title="Sign flag set">SF</span><span class="flag">OF</span></div>
+  <h3 class="h3">Memory table</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Sample memory table" style="max-width:420px"><table class="table memtable"><thead><tr><th scope="col">Address</th><th scope="col">Contents</th><th scope="col">Note</th></tr></thead>
+    <tbody><tr><td>0100H</td><td>B0 43</td><td></td></tr><tr class="is-hot"><td>0102H</td><td>02 C3</td><td><span class="ptr">PC</span></td></tr><tr><td>0104H</td><td>74 01</td><td></td></tr><tr><td>0106H</td><td>F4</td><td></td></tr></tbody></table></div>
+</div>
+</section>
+
+<!-- ===================== DIAGRAMS ===================== -->
+<section class="section" id="sg-diagrams" data-section="diagrams" data-label="Diagrams" data-icon="zap" style="--sec:var(--p-yellow)">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="zap"></i></span><h2 class="section__title">Diagram styling</h2></header>
+  <div class="prose"><p>One line weight for parts (<code>--dg-stroke</code>), one for wires (<code>--dg-wire</code>), thick bands for buses (<code>--dg-bus</code>). Idle wires are muted; a wire carrying 1 gets <code>.is-live</code>: signal yellow with a glow and a stepped current flow. Click the input pins.</p></div>
+  <figure class="diagram" data-gate="and">
+    <svg class="dg" viewBox="0 0 430 170" role="group" aria-label="AND gate with two switchable inputs">
+      <path class="dg-wire" data-sig="a" d="M46 55H150"/>
+      <path class="dg-wire" data-sig="b" d="M46 115H150"/>
+      <circle class="dg-node" data-sig="a" cx="150" cy="55" r="5"/>
+      <circle class="dg-node" data-sig="b" cx="150" cy="115" r="5"/>
+      <path class="dg-part" d="M150 30H200A55 55 0 0 1 200 140H150Z"/>
+      <text x="186" y="91" text-anchor="middle">AND</text>
+      <path class="dg-wire" data-sig="y" d="M255 85H350"/>
+      <circle class="dg-node dg-lamp" data-sig="y" cx="370" cy="85" r="15" stroke="var(--c-line)" stroke-width="3"/>
+      <text x="370" y="128" text-anchor="middle">Y = <tspan data-out>0</tspan></text>
+      <g class="dg-pin" data-in="a"><circle cx="30" cy="55" r="16"/><text x="30" y="60" text-anchor="middle">0</text></g>
+      <g class="dg-pin" data-in="b"><circle cx="30" cy="115" r="16"/><text x="30" y="120" text-anchor="middle">0</text></g>
+      <text x="74" y="45">A</text><text x="74" y="105">B</text>
+    </svg>
+    <figcaption data-gate-readout aria-live="polite"></figcaption>
+  </figure>
+  <figure class="diagram">
+    <svg class="dg" viewBox="0 0 620 230" role="img" aria-label="Sample bus diagram: CPU and memory joined by address, data and control buses">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="dg-part dg-part--accent" x="20" y="20" width="150" height="70" rx="8"/><text x="95" y="61" text-anchor="middle" style="fill:#1b1d3a">CPU</text>
+      <rect class="dg-part" x="450" y="20" width="150" height="70" rx="8"/><text x="525" y="61" text-anchor="middle">Memory</text>
+      <path class="dg-bus-outline" d="M20 140H600"/><path class="dg-bus dg-bus--addr" d="M20 140H600"/>
+      <path class="dg-bus-outline" d="M20 175H600"/><path class="dg-bus dg-bus--data" d="M20 175H600"/>
+      <path class="dg-bus-outline" d="M20 210H600"/><path class="dg-bus dg-bus--ctrl" d="M20 210H600"/>
+      <path class="dg-wire" d="M95 90V131" marker-end="url(#arr)"/><path class="dg-wire" d="M525 131V96" marker-end="url(#arr)"/>
+      <path class="dg-wire is-live" d="M120 96V166" marker-start="url(#arr)" marker-end="url(#arr)"/><path class="dg-wire is-live" d="M550 166V96" marker-start="url(#arr)" marker-end="url(#arr)"/>
+      <circle class="dg-node" cx="95" cy="140" r="5"/><circle class="dg-node" cx="525" cy="140" r="5"/><circle class="dg-node is-live" cx="120" cy="175" r="5"/><circle class="dg-node is-live" cx="550" cy="175" r="5"/>
+      <text x="250" y="132">address (one way)</text><text x="250" y="167">data (both ways, live)</text><text x="250" y="203">control</text>
+    </svg>
+    <div class="dg-legend"><span><i style="background:var(--bus-addr)"></i>Address bus</span><span><i style="background:var(--bus-data)"></i>Data bus</span><span><i style="background:var(--bus-ctrl)"></i>Control bus</span><span><i style="background:var(--c-signal)"></i>Live signal</span></div>
+  </figure>
+</div>
+</section>
+
+<!-- ===================== LOGIC CELLS ===================== -->
+<section class="section" id="sg-logic" data-section="logic" data-label="K-map and truth table" data-icon="network" style="--sec:var(--p-mint)">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="network"></i></span><h2 class="section__title">K-map and truth-table cells</h2></header>
+  <h3 class="h3">Cell states</h3>
+  <div class="cell-legend" aria-hidden="true">
+    <span><span class="kcell is-0">0</span>Off</span><span><span class="kcell is-1">1</span>On</span><span><span class="kcell is-x">X</span>Don't care</span>
+    <span><span class="kcell is-1 is-grouped" style="--g:var(--p-tomato)">1</span>Grouped</span><span><span class="kcell is-1 is-grouped g2" style="--g:var(--p-tomato);--g2:var(--p-cobalt)">1</span>In two groups</span>
+    <span><span class="kcell is-1 is-grouped is-wrap" style="--g:var(--p-tomato)">1</span>Wrap-around group</span>
+  </div>
+  <h3 class="h3">Interactive 4-variable K-map (click a cell: 0, 1, X)</h3>
+  <p class="muted" style="font-family:var(--f-ui);font-size:var(--fs-sm)">Gray-code axes (00, 01, 11, 10). The sample groups clear when you edit a cell. Minterm numbers sit in each corner.</p>
+  <div data-kmap data-vars="4" data-names="ABCD" data-ones="0,2,5,7,8,10,13,15" data-groups="[[0,2,8,10],[5,7,13,15]]" data-output="kmap-out"></div>
+  <p class="formula" style="display:inline-flex"><span class="formula__expr" id="kmap-out"></span></p>
+  <h3 class="h3">Editable truth table (click an output cell)</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Editable truth table" style="max-width:360px"><table class="table table--truth" data-editable>
+    <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col" class="sep">F</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td><td>0</td><td class="sep tt__out">0</td></tr><tr><td>0</td><td>0</td><td>1</td><td class="sep tt__out">1</td></tr>
+      <tr><td>0</td><td>1</td><td>0</td><td class="sep tt__out">0</td></tr><tr><td>0</td><td>1</td><td>1</td><td class="sep tt__out">X</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td class="sep tt__out">1</td></tr><tr><td>1</td><td>0</td><td>1</td><td class="sep tt__out">0</td></tr>
+      <tr><td>1</td><td>1</td><td>0</td><td class="sep tt__out">1</td></tr><tr><td>1</td><td>1</td><td>1</td><td class="sep tt__out">1</td></tr>
+    </tbody></table></div>
+</div>
+</section>
+
+<!-- ===================== BITS ===================== -->
+<section class="section" id="sg-bits" data-section="bits" data-label="Bit switches" data-icon="cpu" style="--sec:var(--p-orange)">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="cpu"></i></span><h2 class="section__title">Bit-toggle switches</h2></header>
+  <div class="prose"><p>A row of paper switches with place values above. Add <code>data-signed</code> to show the MSB as negative and add a 2's complement readout.</p></div>
+  <div data-bits="8" data-value="181" data-signed></div>
+</div>
+</section>
+
+<!-- ===================== RELATIONS ===================== -->
+<section class="section section--relations" id="sg-rel" data-section="relmap" data-label="Relations map" data-icon="network">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="network"></i></span><h2 class="section__title">Relations map</h2></header>
+  <div class="prose"><p>Nodes are paper tags; select one to light its links and dim the rest. Dashed nodes are modules not reached yet. Keyboard: Tab to a node, Enter to select.</p></div>
+  <div data-relmap><script type="application/json">
+{"viewBox":"0 0 680 330","nodes":[
+ {"id":"a","label":"Sample idea","x":340,"y":60,"color":"yellow","note":"The node you select shows its note here."},
+ {"id":"b","label":"Neighbour one","x":130,"y":170,"color":"cyan"},
+ {"id":"c","label":"Neighbour two","x":550,"y":170,"color":"mint"},
+ {"id":"d","label":"Shared idea","x":340,"y":270,"color":"cobalt"},
+ {"id":"e","label":"Later module","x":580,"y":290,"color":"lilac","later":true}],
+"links":[
+ {"a":"a","b":"b","text":"Sample idea is just neighbour one with one change."},
+ {"a":"a","b":"c","text":"Sample link sentence."},
+ {"a":"b","b":"d","text":"Sample link sentence."},
+ {"a":"c","b":"d","text":"Sample link sentence."},
+ {"a":"d","b":"e","text":"Connects forward to a later module."}]}
+  </script></div>
+</div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="section section--quiz" id="sg-quiz" data-section="quizdemo" data-label="Battle quiz" data-icon="sword">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="shuffle"></i></span><h2 class="section__title">Battle-menu quiz</h2></header>
+  <div class="prose"><p>Attack opens the four options, Item shows a hint, Flee reveals the answer without scoring. Static's health falls with each correct answer; the diamonds show your streak. Keys 1 to 4 pick an option once Attack is open. These sample questions are about the site itself.</p></div>
+  <div data-quiz="styleguide-sample"><script type="application/json">
+[{"id":"s1","topic":"Using the site","diff":"Easy","q":"Which battle command shows a hint?","options":["Attack","Item","Flee","Next question"],"answer":1,"hint":"Think of a potion in an RPG.","explain":"Item spends your hint for this question. It does not cost points.","why":["Attack opens the answer options.","","Flee reveals the answer without scoring.","Next only appears after you answer."]},
+ {"id":"s2","topic":"Using the site","diff":"Medium","q":"Which colour marks a trap across every module?","options":["Cyan","Cobalt","Tomato","Mint"],"answer":2,"hint":"Traps are the warning colour.","explain":"Tomato is the trap colour: pitfall sections, trap boxes and wrong-way panels.","why":["Cyan marks concepts.","Cobalt marks methods and worked examples.","","Mint marks the memory toolkit."]},
+ {"id":"s3","topic":"Using the site","diff":"Trap","q":"What does Calm motion do?","options":["Hides the notes","Switches to light mode","Turns animations off and shows end states","Slows the quiz timer"],"answer":2,"hint":"It is about motion, not colour.","explain":"Calm motion stops every animation and transition. It turns on by itself if your system asks for reduced motion.","why":["Notes are never hidden.","The theme button does that.","","There is no quiz timer."]},
+ {"id":"s4","topic":"Using the site","diff":"Hard","q":"In a worked example, what does Slow-mo change?","options":["The pace of Auto-play and the animation tempo","The number of steps","The font size","Which answer is correct"],"answer":0,"hint":"It multiplies a tempo token.","explain":"Slow-mo sets --tempo to 2.5, which stretches step animations, and makes Auto-play wait 2.5 times longer between steps.","why":["","Steps stay the same.","Text size never changes.","Answers never change."]}]
+  </script></div>
+</div>
+</section>
+
+<!-- ===================== TRANSITIONS ===================== -->
+<section class="section" id="sg-fx" data-section="fx" data-label="Transitions" data-icon="layers" style="--sec:var(--p-magenta)">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="layers"></i></span><h2 class="section__title">Transitions and action captions</h2></header>
+  <div class="prose"><p>Each effect answers something the student did. With calm motion on, they are skipped and the end state shows at once.</p></div>
+  <div class="btn-row">
+    <button class="btn" type="button" data-fx="fx-fold" data-target="fx-demo"><i data-icon="collapse"></i>Page fold</button>
+    <button class="btn" type="button" data-fx="fx-peel" data-target="fx-demo"><i data-icon="file-text"></i>Page peel</button>
+    <button class="btn" type="button" data-fx="fx-wobble" data-target="fx-demo"><i data-icon="zap"></i>Paper wobble</button>
+  </div>
+  <div class="rule" id="fx-demo" style="max-width:420px;padding:1.2rem"><span class="rule__name"><span class="pip"></span>Demo card</span><span class="muted">Fold: a section arriving from the mini-nav. Peel: a new page. Wobble: the question card after an answer.</span></div>
+  <h3 class="h3">Action captions</h3>
+  <div class="btn-row">
+    <button class="btn btn--primary" type="button" data-caption="CLICK!" data-tone="good">Fire CLICK!</button>
+    <button class="btn" type="button" data-caption="CARRY!" data-tone="carry">Fire CARRY!</button>
+    <button class="btn btn--danger" type="button" data-caption="OVERFLOW!" data-tone="bad">Fire OVERFLOW!</button>
+    <button class="btn" type="button" data-caption="MISS!" data-tone="info">Fire MISS!</button>
+  </div>
+  <p class="cluster"><span class="caption-inline caption-inline--click">CLICK!</span><span class="caption-inline caption-inline--carry">CARRY!</span><span class="caption-inline caption-inline--overflow">OVERFLOW!</span><span class="caption-inline caption-inline--miss">MISS!</span></p>
+  <h3 class="h3">Comic panels slide in (once, in reading order)</h3>
+  <div class="comic-strip">
+    <div class="panel"><span class="panel__cap">Panel 1</span><p>Panels tilt a little, like pasted cuttings.</p></div>
+    <div class="panel"><span class="panel__cap">Panel 2</span><p>They slide in with a spring when first scrolled into view.</p></div>
+    <div class="panel"><span class="panel__cap">Panel 3</span><p>The caption box sits on the top-left edge.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== STAGE ===================== -->
+<section class="section" id="sg-stage" data-section="stage" data-label="3D stage" data-icon="layers" style="--sec:var(--p-cyan)">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="layers"></i></span><h2 class="section__title">3D stage with 2D fallback</h2></header>
+  <div class="prose"><p>The stage is a CSS 3D diorama: no library, a few kilobytes. It falls back to a flat drawing when calm motion is on, when the browser cannot do 3D transforms, or when the student picks 2D view. For a WebGL scene later, mount three.js inside <code>.stage__scene</code> and check <code>NG.hasWebGL()</code> first; the same fallback panel applies.</p></div>
+  <div class="stage" data-stage>
+    <div class="stage__scene" aria-hidden="true">
+      <div class="popcard">
+        <div class="popcard__base"></div>
+        <div class="popcard__shadow"></div>
+        <div class="popcard__pop">
+          <svg viewBox="0 0 150 110"><rect x="27" y="22" width="96" height="76" rx="8" fill="#eda21c" stroke="#1b1d3a" stroke-width="4"/><rect x="22" y="16" width="96" height="76" rx="8" fill="#ffcf3a" stroke="#1b1d3a" stroke-width="4"/>
+            <path d="M40 16V4M60 16V4M80 16V4M100 16V4M40 92v12M60 92v12M80 92v12M100 92v12" stroke="#1b1d3a" stroke-width="4" stroke-linecap="round"/>
+            <rect x="44" y="34" width="52" height="40" rx="5" fill="#f8f9ff" stroke="#1b1d3a" stroke-width="3"/><text x="70" y="61" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial Black,sans-serif" font-weight="700" font-size="20" fill="#1b1d3a">CPU</text></svg>
+        </div>
+        <div class="popcard__lid"></div>
+      </div>
+    </div>
+    <div class="stage__fallback">
+      <svg viewBox="0 0 400 170" role="img" aria-label="Flat view: an open card with a paper CPU chip standing in the middle" style="max-width:460px;display:block">
+        <rect x="20" y="20" width="360" height="70" rx="6" fill="#4fb3f2" stroke="#1b1d3a" stroke-width="4"/>
+        <rect x="20" y="90" width="360" height="70" rx="6" fill="#f8f9ff" stroke="#1b1d3a" stroke-width="4"/>
+        <rect x="155" y="48" width="96" height="76" rx="8" fill="#eda21c" stroke="#1b1d3a" stroke-width="4"/><rect x="150" y="42" width="96" height="76" rx="8" fill="#ffcf3a" stroke="#1b1d3a" stroke-width="4"/>
+        <rect x="172" y="60" width="52" height="40" rx="5" fill="#f8f9ff" stroke="#1b1d3a" stroke-width="3"/><text x="198" y="87" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial Black,sans-serif" font-weight="700" font-size="20" fill="#1b1d3a">CPU</text>
+      </svg>
+      <p class="muted" style="font-family:var(--f-ui);font-size:var(--fs-sm)">2D fallback: same content, no 3D transforms.</p>
+    </div>
+    <div class="stage__bar"><button class="btn btn--small btn--primary" type="button" data-stage-open><i data-icon="expand"></i>Open the card</button><span class="grow"></span><button class="btn btn--small" type="button" data-stage-view aria-pressed="false"><i data-icon="layers"></i>2D view</button></div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== MAP STOPS ===================== -->
+<section class="section" id="sg-map" data-section="mapstops" data-label="Map stops" data-icon="map" style="--sec:var(--p-lime)">
+<div class="sheet">
+  <header class="section__head"><span class="section__badge"><i data-icon="map"></i></span><h2 class="section__title">Module map stops</h2></header>
+  <div class="prose"><p>The home page lays these out as a snaking trail joined by a dashed path. Three states, set from <code>NG.MODULES</code> and saved progress.</p></div>
+  <div class="grid-cards" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2rem">
+    <div class="stop is-locked" aria-disabled="true"><span class="stop__num">7</span><h3 class="stop__title">Locked stage</h3><p class="stop__desc">Not built yet. Not a link.</p><span class="stop__state"><i data-icon="lock"></i>Not built yet</span></div>
+    <a class="stop is-open" href="#sg-map"><span class="stop__num">2</span><h3 class="stop__title">Open stage</h3><p class="stop__desc">Built and in progress.</p><span class="stop__state"><i data-icon="unlock"></i>Open, 40% done</span></a>
+    <a class="stop is-done" href="#sg-map"><span class="stop__seal"><i data-icon="star" aria-label="Complete"></i></span><span class="stop__num">1</span><h3 class="stop__title">Completed stage</h3><p class="stop__desc">All ten sections marked done.</p><span class="stop__state"><i data-icon="check"></i>Complete</span></a>
+  </div>
+</div>
+</section>
+
+    </div>
+  </div>
+</main>
+<footer data-shell="footer"></footer>
+</body>
+</html>

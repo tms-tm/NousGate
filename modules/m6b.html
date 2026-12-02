@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6B, Sequential Circuits: NousGate</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js"></script>
+<script src="../labs.js"></script>
+<script src="../lesson.js"></script>
+<script src="banks/m1.js"></script>
+<script src="banks/m2.js"></script>
+<script src="banks/m3.js"></script>
+<script src="banks/m4.js"></script>
+<script src="banks/m5.js"></script>
+<script src="banks/m6a.js"></script>
+<script src="banks/m6b.js"></script>
+<script src="lessons/m6b-1.js"></script>
+<script src="lessons/m6b-2.js"></script>
+<script src="lessons/m6b-3.js"></script>
+<script src="lessons/m6b-4.js"></script>
+<script src="lessons/m6b-5.js"></script>
+<script src="lessons/m6b-6.js"></script>
+<script src="lessons/m6b-7.js"></script>
+<script src="lessons/m6b-8.js"></script>
+<script src="lessons/m6b-examples.js"></script>
+</head>
+<body data-module="m6b">
+<a class="skip" href="#main">Skip to content</a>
+<header data-shell="header"></header>
+
+<main id="main" class="page">
+  <div class="module-hero">
+    <div class="stage-banner">
+      <div data-scene="banner"></div>
+      <p class="module-hero__kicker">Stage 7 of 9</p>
+      <h1 class="print-title">Sequential Circuits</h1>
+      <span class="module-hero__bit" data-bit="explaining"></span>
+    </div>
+    <div class="module-hero__card">
+      <p class="module-hero__lede">Circuits that remember. Bit teaches latches, the four flip-flops, timing diagrams, registers and counters at the whiteboard, one small step at a time. Use Next or the arrow keys, and flip the switches on the board whenever Bit asks.</p>
+      <div class="module-hero__progress"><span>This module</span><span class="meter" data-module-progress="m6b"></span><b data-module-pct="m6b">0%</b></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <nav data-module-nav></nav>
+    <div class="module-main" data-scope>
+
+      <!-- 1 Lesson: the teacher-led walkthrough (data: lessons/m6b-*.js) -->
+      <section class="section section--lesson" id="lesson" data-section="lesson" data-label="Lesson" data-lesson="m6b">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="book-open"></i></span><h2 class="section__title">Lesson</h2></header>
+          <div data-lesson-stage></div>
+        </div>
+      </section>
+
+      <!-- 2 Worked examples: Bit solves on the board, then your turn (data: lessons/m6b-examples.js) -->
+      <section class="section section--examples" id="examples" data-section="examples" data-label="Worked examples" data-lesson="m6b-ex" data-nosubs data-unit="Example">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="wrench"></i></span><h2 class="section__title">Worked examples</h2></header>
+          <div data-lesson-stage></div>
+        </div>
+      </section>
+
+      <!-- 3 Practice: the battle quiz -->
+      <section class="section section--practice" id="practice" data-section="practice" data-label="Practice">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="shuffle"></i></span><h2 class="section__title">Practice</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div data-quiz="m6b" data-retrieval="m1,m2,m3,m4,m5,m6a" data-mixed></div>
+        </div>
+      </section>
+
+      <!-- 4 Review: rule cards, tips, relations, notes -->
+      <section class="section section--review" id="review" data-section="review" data-label="Review">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="brain"></i></span><h2 class="section__title">Review</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="tabs" data-tabs>
+            <div class="tabs__list" role="tablist" aria-label="Review">
+              <button class="tabs__tab" role="tab" type="button">Rule cards</button>
+              <button class="tabs__tab" role="tab" type="button">Tips</button>
+              <button class="tabs__tab" role="tab" type="button">Notes view</button>
+              <button class="tabs__tab" role="tab" type="button">Source fixes</button>
+            </div>
+            <div class="tabs__panel" role="tabpanel"><div data-lesson-review="m6b" data-show="rules"></div></div>
+            <div class="tabs__panel" role="tabpanel"><div data-lesson-review="m6b" data-show="tips"></div></div>
+            <div class="tabs__panel" role="tabpanel"><div data-lesson-review="m6b" data-show="notes"></div></div>
+            <div class="tabs__panel" role="tabpanel">
+              <p>Places where the course notes or past papers look wrong. The lesson teaches the corrected version.</p>
+              <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Source</th><th scope="col">What it says</th><th scope="col">What is right</th></tr></thead><tbody>
+<tr><td>PYQ 2018 Sem1 Q6</td><td>Refers to a state table, "Diagram 4", that is not in the sources, and the answer key gives no equations.</td><td>The worked example assumes the cycle 001, 010, 101, 111, 110 (the unused states 000, 011, 100 match the question) and says so. The method is the same for any table.</td></tr>
+<tr><td>Notes, Chapter 6 (up/down counter)</td><td>Tags the up/down counter with "Tested: 2017 Sem2 Q3c".</td><td>That question asks for a down counter only. An up/down counter has a control input; a down counter does not.</td></tr>
+<tr><td>Notes, Chapter 6 (tested tags)</td><td>Cites 2008 Sem1 Q9, 2009 Sem1 Q4, 2012 Sem1 Q3a and Q5, 2017 Sem1 Q6, 2007 Sem1 Q6, 2007 Sem2 Q8 and 2020 Sem1 Q6.</td><td>None of these questions are in the past-paper file, so the lesson and examples rebuild each topic from the notes (for example the arbitrary sequence 2, 3, 5, 0, 7, 1, 4).</td></tr>
+<tr><td>Notes, Chapter 6 (D flip-flop)</td><td>Says D "tracks" the input D.</td><td>Only a D latch follows D (while E = 1). A D flip-flop samples D at each active clock edge and ignores it in between.</td></tr>
+<tr><td>Notes, Chapter 6 (latches)</td><td>Says only that a latch is "transparent when Enable is active" and lists no SR latch.</td><td>The lesson adds the NOR and NAND SR latches, the gated SR latch and why S = R = 1 (or S' = R' = 0) is forbidden, from the Must-cover list.</td></tr>
+</tbody></table></div>
+            </div>
+          </div>
+          <h3 class="review__h">Relations map</h3>
+              <div data-relmap><script type="application/json">
+{"viewBox":"0 0 720 470","nodes":[
+ {"id":"sr","label":"SR latch","x":120,"y":60,"color":"tomato","note":"Two cross-coupled NOR (or NAND) gates: the simplest one-bit memory."},
+ {"id":"dl","label":"D latch","x":360,"y":60,"color":"cyan","note":"A gated SR latch with R = S', so the forbidden input cannot happen."},
+ {"id":"ms","label":"Master-slave","x":600,"y":60,"color":"lilac","note":"Two latches with opposite enables: the cure for race-around."},
+ {"id":"jk","label":"JK flip-flop","x":120,"y":190,"color":"yellow","note":"SR with the forbidden row turned into toggle."},
+ {"id":"tff","label":"T flip-flop","x":360,"y":190,"color":"orange","note":"Toggle on T = 1, hold on T = 0."},
+ {"id":"dff","label":"D flip-flop","x":600,"y":190,"color":"cobalt","note":"Q takes D at the active edge."},
+ {"id":"exc","label":"Excitation table","x":120,"y":310,"color":"mint","note":"The characteristic table read backwards: from Q and Q+ to the inputs."},
+ {"id":"cnt","label":"Counters","x":360,"y":310,"color":"lime","note":"T flip-flops plus AND gates (synchronous), or T flip-flops chained (ripple)."},
+ {"id":"reg","label":"Registers","x":600,"y":310,"color":"kraft","note":"n D flip-flops sharing one clock; chain them for a shift register."},
+ {"id":"nand","label":"NAND and NOR","x":90,"y":420,"color":"lilac","later":true},
+ {"id":"kmap","label":"K-maps","x":285,"y":420,"color":"lilac","later":true},
+ {"id":"cpu","label":"CPU registers","x":470,"y":420,"color":"lilac","later":true},
+ {"id":"pc","label":"PC and FDE","x":640,"y":420,"color":"lilac","later":true}],
+"links":[
+ {"a":"sr","b":"dl","text":"A D latch is just a gated SR latch with an inverter making R = S'."},
+ {"a":"sr","b":"jk","text":"A JK flip-flop is just an SR flip-flop where the forbidden 11 row toggles instead."},
+ {"a":"jk","b":"tff","text":"A T flip-flop is just a JK with J and K tied together."},
+ {"a":"dl","b":"ms","text":"An edge-triggered flip-flop is just two latches in a row with opposite enables."},
+ {"a":"ms","b":"jk","text":"A master-slave JK is just a JK latch whose feedback comes from a frozen second latch, so it cannot race around."},
+ {"a":"dl","b":"dff","text":"A D flip-flop is just a D latch that is allowed to look only at the clock edge."},
+ {"a":"jk","b":"exc","text":"An excitation table is just the characteristic table read backwards, with X wherever either input works."},
+ {"a":"exc","b":"kmap","text":"Flip-flop conversion and counter design are just excitation table plus K-map (Module 4)."},
+ {"a":"tff","b":"cnt","text":"A binary counter is just T flip-flops where each T is the AND of the lower bits."},
+ {"a":"dff","b":"reg","text":"A register is just n D flip-flops sharing one clock; a shift register chains each Q to the next D."},
+ {"a":"sr","b":"nand","text":"An SR latch is just two NOR (or NAND) gates from Module 5 with their outputs crossed back."},
+ {"a":"reg","b":"cpu","text":"PC, IR, MAR and MDR (Module 1) are just registers of D flip-flops."},
+ {"a":"cnt","b":"pc","text":"The program counter (Module 8) is just a counter register that adds 1 each fetch, unless a jump loads it."}]}
+          </script></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+<footer data-shell="footer"></footer>
+</body>
+</html>

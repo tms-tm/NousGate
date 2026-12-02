@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2, Number Systems: NousGate</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js"></script>
+<script src="banks/m1.js"></script>
+<script src="banks/m2.js"></script>
+</head>
+<body data-module="m2">
+<a class="skip" href="#main">Skip to content</a>
+<header data-shell="header"></header>
+
+<main id="main" class="page">
+  <div class="module-hero">
+    <div class="stage-banner">
+      <div data-scene="banner"></div>
+      <p class="module-hero__kicker">Stage 2 of 9</p>
+      <h1 class="print-title">Number Systems</h1>
+      <span class="module-hero__bit" data-bit="idle"></span>
+    </div>
+    <div class="module-hero__card">
+      <p class="module-hero__lede">How a computer counts with only 0 and 1: binary, octal, decimal and hex (fractions too), three ways to store a negative number, complement arithmetic with carry and overflow, the BCD, Excess-3 and Gray codes, and the Hamming code that finds and fixes a flipped bit.</p>
+      <div class="module-hero__progress"><span>This module</span><span class="meter" data-module-progress="m2"></span><b data-module-pct="m2">0%</b></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <nav data-module-nav></nav>
+    <div class="module-main" data-scope>
+
+      <!-- 1 Concept first -->
+      <section class="section section--concept" id="concept" data-section="concept">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="book-open"></i></span><h2 class="section__title">Concept first</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="dialogue">
+            <span class="dialogue__bit" data-bit="thinking"></span>
+            <div class="dialogue__box"><span class="dialogue__name">Bit</span><p class="dialogue__text">I am made of switches that are either off or on, so I only know 0 and 1. Everything on this page is a way to count, to write a minus sign, and to catch my mistakes using just those two states.</p><span class="dialogue__next" aria-hidden="true"></span></div>
+          </div>
+          <div class="prose">
+            <h3>What it is</h3>
+            <p>A <b>number system</b> is a way of writing numbers with a fixed set of digits, where each position is worth a power of a number called the <b>base</b> (or <b>radix</b>). Decimal uses base 10 and the digits 0 to 9. <b>Binary</b> uses base 2 and only the digits 0 and 1; each binary digit is called a <b>bit</b>. <b>Octal</b> (base 8) and <b>hexadecimal</b> (base 16, "hex") are short ways for people to write long binary numbers.</p>
+            <p>This module also covers two more ideas. <b>Signed representations</b> (sign-magnitude, 1's complement, 2's complement) are ways to store negative numbers in a fixed number of bits. <b>Codes</b> (BCD, Excess-3, Gray, Hamming) are bit patterns chosen for a special job: showing decimal digits, changing one bit at a time, or catching errors.</p>
+            <h3>An everyday analogy</h3>
+            <p>Think of a car's odometer. Each wheel shows 0 to 9, and when a wheel passes 9 it goes back to 0 and pushes the next wheel on by one: that push is a <b>carry</b>. A binary odometer is the same, except each wheel shows only 0 and 1, so it carries after every second step. The odometer also has a fixed number of wheels. Drive past 99999 and it shows 00000: the true distance no longer fits. That is a fixed width running out, the idea behind <b>overflow</b>. Now roll a 00000 odometer back by one: it shows 99999. If everyone agrees that 99999 means "minus one", you have invented complement numbers, the trick every CPU uses for negatives.</p>
+            <h3>Why computers do it this way</h3>
+            <ul>
+              <li><b>Binary:</b> a circuit only has to tell "low voltage" from "high voltage". Two states are cheap to build and very hard to confuse, even with electrical noise. Ten voltage levels for decimal would be slow, costly and error-prone.</li>
+              <li><b>Octal and hex:</b> 1111 1010 0011 0101 is hard to read and easy to copy wrongly. Hex writes it as FA35: one hex digit for every 4 bits, with no arithmetic needed.</li>
+              <li><b>2's complement:</b> it lets the same adder circuit do both addition and subtraction, and it has only one zero. That is why every modern CPU stores signed integers this way.</li>
+              <li><b>Codes:</b> calculators and digital clocks work digit by digit, so they use BCD. Rotary position sensors must never misread a value while several bits change, so they use Gray code. Memory chips can have a bit flipped by noise, so they add Hamming check bits.</li>
+            </ul>
+          </div>
+          <div class="comic-strip">
+            <div class="panel"><span class="panel__cap">Count</span><p>Bit counts 0, 1, 10, 11, 100. Every time a column passes 1, it carries into the next column.</p></div>
+            <div class="panel"><span class="panel__cap">Shorthand</span><p>1111 1010 is a mouthful. Split it into fours: 1111 is F, 1010 is A. Bit just says FAH.</p></div>
+            <div class="panel"><span class="panel__cap">Go negative</span><p>0000 minus 1 rolls back to 1111. In 2's complement, 1111 means &minus;1.</p></div>
+            <div class="panel"><span class="panel__cap">Catch it</span><p>A stray bit flips in memory. Bit's parity checks fail in a pattern that spells the position: fixed.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 Full notes -->
+      <section class="section section--notes" id="notes" data-section="notes">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="file-text"></i></span><h2 class="section__title">Full notes and formulas</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+
+          <details class="note" open>
+            <summary>Positional number systems and place values<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <dl class="def">
+                <dt>Base (radix) r</dt><dd>The number of different digits the system uses. Base r uses the digits 0 to r &minus; 1.</dd>
+                <dt>Positional weight</dt><dd>What a digit is worth because of where it sits. The position just left of the radix point has weight r<sup>0</sup> = 1; each place to the left is r times bigger; each place to the right of the point is r times smaller (r<sup>&minus;1</sup>, r<sup>&minus;2</sup>, ...).</dd>
+                <dt>Radix point</dt><dd>The point that separates the integer part from the fractional part. In base 10 it is the decimal point; in base 2 it is the binary point.</dd>
+                <dt>MSB and LSB</dt><dd>The most significant bit is the leftmost bit (largest weight); the least significant bit is the rightmost bit (weight 1 in an integer).</dd>
+              </dl>
+              <div class="formula"><span class="formula__label">Value of a base-r number</span><span class="formula__expr">(d<sub>n&minus;1</sub> ... d<sub>1</sub> d<sub>0</sub> . d<sub>&minus;1</sub> d<sub>&minus;2</sub> ...)<sub>r</sub> = d<sub>n&minus;1</sub>&times;r<sup>n&minus;1</sup> + ... + d<sub>1</sub>&times;r + d<sub>0</sub> + d<sub>&minus;1</sub>&times;r<sup>&minus;1</sup> + d<sub>&minus;2</sub>&times;r<sup>&minus;2</sup> + ...</span><span class="formula__where">Each digit times its weight, all added. This one formula converts any base to decimal.</span></div>
+              <figure class="diagram diagram--mid">
+                <svg class="dg" viewBox="0 0 400 150" role="img" aria-label="The binary number 1011.01 with the weight of each digit: 8, 4, 2, 1, then after the point one half and one quarter. The value is 8 + 2 + 1 + 0.25 = 11.25.">
+<text class="dg-small" x="53" y="22" text-anchor="middle">2<tspan dy="-7" font-size="11">3</tspan></text><text class="dg-small" x="53" y="42" text-anchor="middle">8</text><rect class="dg-part dg-part--accent" x="30" y="54" width="46" height="44" rx="8"/><text class="dg-mono dg-ink" x="53" y="82" text-anchor="middle">1</text>
+<text class="dg-small" x="109" y="22" text-anchor="middle">2<tspan dy="-7" font-size="11">2</tspan></text><text class="dg-small" x="109" y="42" text-anchor="middle">4</text><rect class="dg-part" x="86" y="54" width="46" height="44" rx="8"/><text class="dg-mono" x="109" y="82" text-anchor="middle">0</text>
+<text class="dg-small" x="165" y="22" text-anchor="middle">2<tspan dy="-7" font-size="11">1</tspan></text><text class="dg-small" x="165" y="42" text-anchor="middle">2</text><rect class="dg-part dg-part--accent" x="142" y="54" width="46" height="44" rx="8"/><text class="dg-mono dg-ink" x="165" y="82" text-anchor="middle">1</text>
+<text class="dg-small" x="221" y="22" text-anchor="middle">2<tspan dy="-7" font-size="11">0</tspan></text><text class="dg-small" x="221" y="42" text-anchor="middle">1</text><rect class="dg-part dg-part--accent" x="198" y="54" width="46" height="44" rx="8"/><text class="dg-mono dg-ink" x="221" y="82" text-anchor="middle">1</text>
+<circle cx="256" cy="82" r="4" fill="var(--c-text)"/>
+<text class="dg-small" x="291" y="22" text-anchor="middle">2<tspan dy="-7" font-size="11">&minus;1</tspan></text><text class="dg-small" x="291" y="42" text-anchor="middle">0.5</text><rect class="dg-part" x="268" y="54" width="46" height="44" rx="8"/><text class="dg-mono" x="291" y="82" text-anchor="middle">0</text>
+<text class="dg-small" x="347" y="22" text-anchor="middle">2<tspan dy="-7" font-size="11">&minus;2</tspan></text><text class="dg-small" x="347" y="42" text-anchor="middle">0.25</text><rect class="dg-part dg-part--accent" x="324" y="54" width="46" height="44" rx="8"/><text class="dg-mono dg-ink" x="347" y="82" text-anchor="middle">1</text>
+<text x="200" y="134" text-anchor="middle">8 + 2 + 1 + 0.25 = 11.25</text>
+</svg>
+                <figcaption>Each place is worth twice the place on its right. Only the places holding a 1 count.</figcaption>
+              </figure>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="The four common number systems"><table class="table table--compare"><thead><tr><th scope="col">System</th><th scope="col">Base</th><th scope="col">Digits</th><th scope="col">Written as</th><th scope="col">Why it is used</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Binary</th><td>2</td><td>0, 1</td><td>(1011)<sub>2</sub>, 1011B</td><td>What the hardware actually stores</td></tr>
+                  <tr><th scope="row">Octal</th><td>8</td><td>0 to 7</td><td>(13)<sub>8</sub>, 13Q or 13O</td><td>Shorthand: one digit for 3 bits</td></tr>
+                  <tr><th scope="row">Decimal</th><td>10</td><td>0 to 9</td><td>(11)<sub>10</sub>, 11D</td><td>What people count in</td></tr>
+                  <tr><th scope="row">Hexadecimal</th><td>16</td><td>0 to 9, then A = 10, B = 11, C = 12, D = 13, E = 14, F = 15</td><td>(B)<sub>16</sub>, 0BH, 0xB</td><td>Shorthand: one digit for 4 bits; used for addresses and machine code</td></tr>
+                </tbody></table></div>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Counting from 0 to 15 in decimal, binary, octal and hex" style="max-width:520px"><table class="table table--truth"><thead><tr><th scope="col">Decimal</th><th scope="col">Binary</th><th scope="col">Octal</th><th scope="col">Hex</th></tr></thead>
+                <tbody>
+                  <tr><td>0</td><td>0000</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0001</td><td>1</td><td>1</td></tr><tr><td>2</td><td>0010</td><td>2</td><td>2</td></tr><tr><td>3</td><td>0011</td><td>3</td><td>3</td></tr>
+                  <tr><td>4</td><td>0100</td><td>4</td><td>4</td></tr><tr><td>5</td><td>0101</td><td>5</td><td>5</td></tr><tr><td>6</td><td>0110</td><td>6</td><td>6</td></tr><tr><td>7</td><td>0111</td><td>7</td><td>7</td></tr>
+                  <tr><td>8</td><td>1000</td><td>10</td><td>8</td></tr><tr><td>9</td><td>1001</td><td>11</td><td>9</td></tr><tr><td>10</td><td>1010</td><td>12</td><td>A</td></tr><tr><td>11</td><td>1011</td><td>13</td><td>B</td></tr>
+                  <tr><td>12</td><td>1100</td><td>14</td><td>C</td></tr><tr><td>13</td><td>1101</td><td>15</td><td>D</td></tr><tr><td>14</td><td>1110</td><td>16</td><td>E</td></tr><tr><td>15</td><td>1111</td><td>17</td><td>F</td></tr>
+                </tbody></table></div>
+              <h3>How many values fit in n digits</h3>
+              <div class="formula"><span class="formula__label">n digits in base r</span><span class="formula__expr">r<sup>n</sup> different values, from 0 to r<sup>n</sup> &minus; 1</span><span class="formula__where">For bits: n bits hold 2<sup>n</sup> patterns, and the largest unsigned value is 2<sup>n</sup> &minus; 1. 8 bits: 0 to 255. 16 bits: 0 to 65,535.</span></div>
+              <div class="callout callout--notes"><span class="callout__icon"><i data-icon="file-text"></i></span><p class="callout__title">From your notes</p><div class="callout__body"><p>"For an n-bit binary integer, the largest value is 2<sup>n</sup> &minus; 1" and "base R numbers are weighted by powers of R". Both are correct as written. Remember that 2<sup>n</sup> &minus; 1 is for <b>unsigned</b> numbers; signed ranges are further down.</p></div></div>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Converting any base to decimal<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p><b>Method:</b> multiply every digit by its positional weight and add. Digits after the point use negative powers.</p>
+              <div class="formula"><span class="formula__label">Binary</span><span class="formula__expr">(1011.01)<sub>2</sub> = 8 + 0 + 2 + 1 + 0 + 0.25 = 11.25</span></div>
+              <div class="formula"><span class="formula__label">Octal</span><span class="formula__expr">(170.5)<sub>8</sub> = 1&times;64 + 7&times;8 + 0&times;1 + 5&times;8<sup>&minus;1</sup> = 64 + 56 + 0 + 0.625 = 120.625</span></div>
+              <div class="formula"><span class="formula__label">Hex</span><span class="formula__expr">(2C.C)<sub>16</sub> = 2&times;16 + 12&times;1 + 12&times;16<sup>&minus;1</sup> = 32 + 12 + 0.75 = 44.75</span></div>
+              <div class="formula"><span class="formula__label">Any base, here base 12</span><span class="formula__expr">(AB5.7)<sub>12</sub> = 10&times;144 + 11&times;12 + 5 + 7&times;12<sup>&minus;1</sup> = 1,577.58333...</span><span class="formula__where">In base 12, A = 10 and B = 11, just as in hex.</span></div>
+              <h3>Faster for long integers: Horner's method</h3>
+              <p>Start with the leftmost digit. Repeatedly multiply the running total by r and add the next digit. No powers are needed.</p>
+              <div class="formula"><span class="formula__label">Horner</span><span class="formula__expr">(1011)<sub>2</sub>: 1 &rarr; 1&times;2 + 0 = 2 &rarr; 2&times;2 + 1 = 5 &rarr; 5&times;2 + 1 = 11</span><span class="formula__where">For binary this is "double and add". It works for integer parts only; do a fraction separately with negative powers.</span></div>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Converting decimal to any base (integers and fractions)<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p>Split the number at the point. Convert the integer part and the fractional part separately, then join them with a point.</p>
+              <h3>Integer part: repeated division by r</h3>
+              <ol>
+                <li>Divide the integer by r. Write down the quotient and the <b>remainder</b>.</li>
+                <li>Divide the quotient by r again. Repeat until the quotient is 0.</li>
+                <li>The remainders are the digits. The <b>first</b> remainder is the <b>least</b> significant digit, so read the remainders from the <b>last one up to the first</b>.</li>
+              </ol>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Converting 13 to binary by repeated division" style="max-width:480px"><table class="table"><thead><tr><th scope="col">Division</th><th scope="col">Quotient</th><th scope="col">Remainder</th></tr></thead>
+                <tbody><tr><td>13 &divide; 2</td><td>6</td><td>1 (LSB)</td></tr><tr><td>6 &divide; 2</td><td>3</td><td>0</td></tr><tr><td>3 &divide; 2</td><td>1</td><td>1</td></tr><tr><td>1 &divide; 2</td><td>0</td><td>1 (MSB)</td></tr></tbody></table></div>
+              <p>Reading upwards: 13 = (1101)<sub>2</sub>. Check: 8 + 4 + 1 = 13.</p>
+              <h3>Fractional part: repeated multiplication by r</h3>
+              <ol>
+                <li>Multiply the fraction by r.</li>
+                <li>The integer part of the product (0 to r &minus; 1) is the next digit. Write it down, then keep only the fractional part.</li>
+                <li>Repeat until the fraction becomes 0, or until you have as many digits as the question asks for.</li>
+                <li>The <b>first</b> digit you get is the one <b>just after the point</b>, so read these digits from the <b>first one down to the last</b>.</li>
+              </ol>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Converting 0.6875 to binary by repeated multiplication" style="max-width:480px"><table class="table"><thead><tr><th scope="col">Multiplication</th><th scope="col">Product</th><th scope="col">Digit</th></tr></thead>
+                <tbody><tr><td>0.6875 &times; 2</td><td>1.375</td><td>1 (first after the point)</td></tr><tr><td>0.375 &times; 2</td><td>0.75</td><td>0</td></tr><tr><td>0.75 &times; 2</td><td>1.5</td><td>1</td></tr><tr><td>0.5 &times; 2</td><td>1.0</td><td>1 (fraction is now 0: stop)</td></tr></tbody></table></div>
+              <p>Reading downwards: 0.6875 = (0.1011)<sub>2</sub>. Check: 0.5 + 0.125 + 0.0625 = 0.6875.</p>
+              <h3>Fractions that never end</h3>
+              <p>A fraction ends in base r only if its denominator (in lowest terms) is built from the prime factors of r. For base 2 that means a power of 2. So 0.5, 0.25 and 0.375 end in binary, but 0.1 = 1/10 does not: 0.1 = (0.000110011001...)<sub>2</sub>, with 0011 repeating. When a fraction does not end, stop at the number of places the question asks for and say the answer is truncated (cut off) or rounded, whichever it asks for. If it does not say, truncate and show the "..." to make that clear.</p>
+              <h3>Between two bases that are not decimal</h3>
+              <p>If both bases are powers of 2 (2, 4, 8, 16), use bit grouping (next note). Otherwise go through decimal: base r &rarr; decimal by weights, then decimal &rarr; base s by division and multiplication. Example 12 on the worked examples page does base 12 to base 7 this way.</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Which conversion method to use"><table class="table table--compare"><thead><tr><th scope="col">From and to</th><th scope="col">Method</th><th scope="col">Read the digits</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Base r to decimal</th><td>Digit &times; weight, then add (or Horner for the integer part)</td><td>Not applicable</td></tr>
+                  <tr><th scope="row">Decimal integer to base r</th><td>Repeated division by r</td><td>Remainders, last to first (bottom up)</td></tr>
+                  <tr><th scope="row">Decimal fraction to base r</th><td>Repeated multiplication by r</td><td>Integer parts, first to last (top down)</td></tr>
+                  <tr><th scope="row">Binary to and from octal or hex</th><td>Group 3 or 4 bits from the point</td><td>Group by group</td></tr>
+                  <tr><th scope="row">Base r to base s (neither decimal, not both powers of 2)</th><td>Go through decimal</td><td>As above</td></tr>
+                </tbody></table></div>
+              <div class="callout callout--notes"><span class="callout__icon"><i data-icon="file-text"></i></span><p class="callout__title">From your notes</p><div class="callout__body"><p>"Decimal to base R conversion uses repeated division by R for the integer part and repeated multiplication by R for the fractional part." Correct. The detail your notes leave out is the reading order: division remainders are read bottom up, multiplication digits are read top down.</p></div></div>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Grouping shortcuts: binary, octal and hex<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p>Because 8 = 2<sup>3</sup>, every octal digit is <b>exactly 3 bits</b>. Because 16 = 2<sup>4</sup>, every hex digit is <b>exactly 4 bits</b>. So no arithmetic is needed: just group and look up.</p>
+              <h3>Binary to octal or hex</h3>
+              <ol>
+                <li>Start at the radix point.</li>
+                <li>Integer part: make groups of 3 (octal) or 4 (hex) going <b>left</b>. Pad the last group with 0s on its <b>left</b>.</li>
+                <li>Fractional part: make groups going <b>right</b>. Pad the last group with 0s on its <b>right</b>.</li>
+                <li>Replace each group with its digit.</li>
+              </ol>
+              <div class="formula"><span class="formula__label">To octal</span><span class="formula__expr">1011101.1011 = 001 011 101 . 101 100 = (135.54)<sub>8</sub></span></div>
+              <div class="formula"><span class="formula__label">To hex</span><span class="formula__expr">1011101.1011 = 0101 1101 . 1011 = (5D.B)<sub>16</sub></span><span class="formula__where">Check: all three equal 93.6875 in decimal.</span></div>
+              <h3>Octal or hex to binary</h3>
+              <p>Replace each digit with its 3-bit (octal) or 4-bit (hex) pattern, always writing all 3 or 4 bits, then drop the leading and trailing 0s if you like. (7.4)<sub>8</sub> = 111.100 = 111.1; (3F.8)<sub>16</sub> = 0011 1111 . 1000 = 111111.1.</p>
+              <h3>Octal to hex and hex to octal</h3>
+              <p>Go through binary: expand to bits, then regroup. (8A9D)<sub>16</sub> = 1000 1010 1001 1101 = 1 000 101 010 011 101 = (105235)<sub>8</sub>.</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Hex digits and their 4-bit patterns" style="max-width:560px"><table class="table table--truth"><thead><tr><th scope="col">Hex</th><th scope="col">Bits</th><th scope="col">Hex</th><th scope="col">Bits</th></tr></thead>
+                <tbody>
+                  <tr><td>0</td><td>0000</td><td>8</td><td>1000</td></tr><tr><td>1</td><td>0001</td><td>9</td><td>1001</td></tr><tr><td>2</td><td>0010</td><td>A</td><td>1010</td></tr><tr><td>3</td><td>0011</td><td>B</td><td>1011</td></tr>
+                  <tr><td>4</td><td>0100</td><td>C</td><td>1100</td></tr><tr><td>5</td><td>0101</td><td>D</td><td>1101</td></tr><tr><td>6</td><td>0110</td><td>E</td><td>1110</td></tr><tr><td>7</td><td>0111</td><td>F</td><td>1111</td></tr>
+                </tbody></table></div>
+              <p>The octal digits 0 to 7 are the first column, using only the last 3 bits.</p>
+              <div class="callout callout--notes"><span class="callout__icon"><i data-icon="file-text"></i></span><p class="callout__title">From your notes</p><div class="callout__body"><p>"Binary to octal conversion groups 3 bits from the radix point, while binary to hexadecimal conversion groups 4 bits from the radix point." Correct, and "from the radix point" is the key phrase: both directions start at the point.</p></div></div>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Arithmetic in binary, octal and hex<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Binary addition and subtraction rules" style="max-width:600px"><table class="table"><thead><tr><th scope="col">Addition</th><th scope="col">Result</th><th scope="col">Subtraction</th><th scope="col">Result</th></tr></thead>
+                <tbody>
+                  <tr><td>0 + 0</td><td>0</td><td>0 &minus; 0</td><td>0</td></tr>
+                  <tr><td>0 + 1, 1 + 0</td><td>1</td><td>1 &minus; 0</td><td>1</td></tr>
+                  <tr><td>1 + 1</td><td>0, carry 1 (10<sub>2</sub> = 2)</td><td>1 &minus; 1</td><td>0</td></tr>
+                  <tr><td>1 + 1 + 1 (with a carry in)</td><td>1, carry 1 (11<sub>2</sub> = 3)</td><td>0 &minus; 1</td><td>1, borrow 1 from the next column (10<sub>2</sub> &minus; 1 = 1)</td></tr>
+                </tbody></table></div>
+              <ul>
+                <li><b>Addition:</b> line up the radix points, add column by column from the right, carrying 1 whenever a column reaches 2.</li>
+                <li><b>Subtraction:</b> line up the points (pad with 0s), subtract column by column; when you take 1 from 0, borrow from the next column to the left, which turns that 0 into 10<sub>2</sub> = 2.</li>
+                <li><b>Multiplication:</b> shift and add. Multiply by each bit of the multiplier: a 1 copies the multiplicand, shifted left to that bit's place; a 0 gives nothing. Add the copies.</li>
+                <li><b>Octal and hex addition:</b> add a column in decimal. If the total is r or more, write total &minus; r and carry 1. In hex: 9 + 7 = 16, write 0 carry 1; A + C + 1 = 23, write 23 &minus; 16 = 7 carry 1. So 3A9 + 2C7 = 670H.</li>
+              </ul>
+              <div class="formula"><span class="formula__label">Multiply 1110 &times; 110</span><span class="formula__expr">1110 &times; 0 = 0;  1110 &times; 1, shifted 1 = 11100;  1110 &times; 1, shifted 2 = 111000;  11100 + 111000 = 1010100</span><span class="formula__where">14 &times; 6 = 84 = 1010100<sub>2</sub> = 54H.</span></div>
+              <div class="callout callout--check"><span class="callout__icon"><i data-icon="search-check"></i></span><p class="callout__title">Check this</p><div class="callout__body"><p>Your PYQ answer for 2018 Sem1 Question 1c says 110011.10 &minus; 110.11 = <b>2B.C</b> in hex. The correct answer is <b>2C.C</b>.</p><p>Working: 110011.10 &minus; 000110.11 = 101100.11. Group from the point: 0010 1100 . 1100 = 2C.C. In decimal: 51.5 &minus; 6.75 = 44.75, and 44 = 2&times;16 + 12 = 2C while 0.75 = 12/16 = .C. The PYQ even shows 44.75 in its own working; 2B would be 43. Parts a (48H) and b (54H) are correct.</p></div></div>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Complements: r's and (r &minus; 1)'s<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p>A <b>complement</b> of a number is what you must add to it to reach a fixed total. Complements let a machine subtract by adding. For an n-digit number N in base r there are two kinds.</p>
+              <dl class="def">
+                <dt>Radix complement, the r's complement</dt><dd>r<sup>n</sup> &minus; N (and 0 when N = 0). In binary it is the <b>2's complement</b>; in decimal the <b>10's complement</b>.</dd>
+                <dt>Diminished radix complement, the (r &minus; 1)'s complement</dt><dd>(r<sup>n</sup> &minus; 1) &minus; N: subtract every digit from r &minus; 1. In binary it is the <b>1's complement</b> (subtract each bit from 1, which just inverts it); in decimal the <b>9's complement</b>.</dd>
+              </dl>
+              <div class="formula"><span class="formula__label">The link</span><span class="formula__expr">r's complement = (r &minus; 1)'s complement + 1</span><span class="formula__where">So 2's complement = invert every bit, then add 1. 10's complement = 9's complement + 1.</span></div>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Complement examples"><table class="table table--compare"><thead><tr><th scope="col">Number</th><th scope="col">(r &minus; 1)'s complement</th><th scope="col">r's complement</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Binary 1011000 (7 bits)</th><td>1's: 0100111</td><td>2's: 0101000</td></tr>
+                  <tr><th scope="row">Decimal 546700 (6 digits)</th><td>9's: 453299</td><td>10's: 453300</td></tr>
+                  <tr><th scope="row">Hex 3A9 (3 digits)</th><td>15's: C56 (each digit from F)</td><td>16's: C57</td></tr>
+                  <tr><th scope="row">Octal 725 (3 digits)</th><td>7's: 052</td><td>8's: 053</td></tr>
+                </tbody></table></div>
+              <p>The width n matters: the complement is taken over <b>all</b> n digits, including leading zeros. The 8-bit 1's complement of 101 is found from 00000101, giving 11111010, not 010. With a fractional part, the (r &minus; 1)'s complement still subtracts every digit (fraction digits too) from r &minus; 1, and the r's complement adds 1 in the last digit place.</p>
+              <h3>Quick complement tricks</h3>
+              <ul>
+                <li><b>2's complement by copying:</b> from the right, copy every bit up to and including the first 1; invert every bit to its left. 0010110<b>1</b> becomes 11010011; 0101<b>1000</b> becomes 1010<b>1000</b>.</li>
+                <li><b>10's complement by copying:</b> keep trailing zeros, subtract the first non-zero digit from 10, and every digit to its left from 9. 546700 becomes 453300.</li>
+                <li><b>2's complement by subtraction:</b> 2<sup>n</sup> &minus; N in decimal, then convert. 8-bit &minus;45: 256 &minus; 45 = 211 = D3H = 11010011.</li>
+              </ul>
+              <div class="callout callout--check"><span class="callout__icon"><i data-icon="search-check"></i></span><p class="callout__title">Check this: which name to use</p><div class="callout__body"><p>Your Number Systems notes call the 1's complement the "reduced radix complement". The standard name is the <b>diminished radix complement</b>, also written the <b>(r &minus; 1)'s complement</b>. The 2's complement is the <b>radix complement</b> or <b>r's complement</b>. In the exam, write "diminished radix ((r &minus; 1)'s) complement"; that wording matches the textbooks and cannot be marked wrong.</p></div></div>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Signed numbers: sign-magnitude, 1's complement and 2's complement<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p>A computer has no minus sign, only bits, and every number has a fixed width of n bits. All three signed representations use the <b>MSB as the sign bit</b>: 0 means positive, 1 means negative. <b>Positive numbers look the same in all three.</b> They differ only in how a negative number is written.</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="How each representation forms a negative number"><table class="table table--compare"><thead><tr><th scope="col">Representation</th><th scope="col">To form &minus;x from +x</th><th scope="col">8-bit &minus;45 (+45 = 00101101)</th><th scope="col">To read a negative pattern</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Sign-magnitude</th><td>Set the sign bit to 1; leave the magnitude bits alone</td><td>10101101</td><td>The other n &minus; 1 bits are the size: 1|0101101 = &minus;45</td></tr>
+                  <tr><th scope="row">1's complement</th><td>Invert every bit of +x</td><td>11010010</td><td>Invert every bit to get the size: 00101101 = 45, so &minus;45</td></tr>
+                  <tr><th scope="row">2's complement</th><td>Invert every bit of +x, then add 1 (or work out 2<sup>n</sup> &minus; x)</td><td>11010011</td><td>Invert and add 1 to get the size; or add the weights with the MSB worth &minus;2<sup>n&minus;1</sup>: &minus;128 + 64 + 16 + 2 + 1 = &minus;45</td></tr>
+                </tbody></table></div>
+              <h3>All 16 patterns of a 4-bit number</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="All 4-bit patterns read as unsigned, sign-magnitude, 1's complement and 2's complement" style="max-width:640px"><table class="table table--truth"><thead><tr><th scope="col">Bits</th><th scope="col">Unsigned</th><th scope="col">Sign-magnitude</th><th scope="col">1's complement</th><th scope="col">2's complement</th></tr></thead>
+                <tbody>
+                  <tr><td>0000</td><td>0</td><td>+0</td><td>+0</td><td>0</td></tr><tr><td>0001</td><td>1</td><td>+1</td><td>+1</td><td>+1</td></tr><tr><td>0010</td><td>2</td><td>+2</td><td>+2</td><td>+2</td></tr><tr><td>0011</td><td>3</td><td>+3</td><td>+3</td><td>+3</td></tr>
+                  <tr><td>0100</td><td>4</td><td>+4</td><td>+4</td><td>+4</td></tr><tr><td>0101</td><td>5</td><td>+5</td><td>+5</td><td>+5</td></tr><tr><td>0110</td><td>6</td><td>+6</td><td>+6</td><td>+6</td></tr><tr><td>0111</td><td>7</td><td>+7</td><td>+7</td><td>+7</td></tr>
+                  <tr><td>1000</td><td>8</td><td>&minus;0</td><td>&minus;7</td><td>&minus;8</td></tr><tr><td>1001</td><td>9</td><td>&minus;1</td><td>&minus;6</td><td>&minus;7</td></tr><tr><td>1010</td><td>10</td><td>&minus;2</td><td>&minus;5</td><td>&minus;6</td></tr><tr><td>1011</td><td>11</td><td>&minus;3</td><td>&minus;4</td><td>&minus;5</td></tr>
+                  <tr><td>1100</td><td>12</td><td>&minus;4</td><td>&minus;3</td><td>&minus;4</td></tr><tr><td>1101</td><td>13</td><td>&minus;5</td><td>&minus;2</td><td>&minus;3</td></tr><tr><td>1110</td><td>14</td><td>&minus;6</td><td>&minus;1</td><td>&minus;2</td></tr><tr><td>1111</td><td>15</td><td>&minus;7</td><td>&minus;0</td><td>&minus;1</td></tr>
+                </tbody></table></div>
+              <h3>Ranges and zeros for n bits</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Range, zeros and value count for each representation"><table class="table table--compare"><thead><tr><th scope="col">Representation</th><th scope="col">Range</th><th scope="col">8 bits</th><th scope="col">Zeros</th><th scope="col">Different values</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Unsigned</th><td>0 to 2<sup>n</sup> &minus; 1</td><td>0 to 255</td><td>One</td><td>2<sup>n</sup></td></tr>
+                  <tr><th scope="row">Sign-magnitude</th><td>&minus;(2<sup>n&minus;1</sup> &minus; 1) to +(2<sup>n&minus;1</sup> &minus; 1)</td><td>&minus;127 to +127</td><td>Two: 0000 0000 (+0) and 1000 0000 (&minus;0)</td><td>2<sup>n</sup> &minus; 1</td></tr>
+                  <tr><th scope="row">1's complement</th><td>&minus;(2<sup>n&minus;1</sup> &minus; 1) to +(2<sup>n&minus;1</sup> &minus; 1)</td><td>&minus;127 to +127</td><td>Two: 0000 0000 (+0) and 1111 1111 (&minus;0)</td><td>2<sup>n</sup> &minus; 1</td></tr>
+                  <tr><th scope="row">2's complement</th><td>&minus;2<sup>n&minus;1</sup> to +(2<sup>n&minus;1</sup> &minus; 1)</td><td>&minus;128 to +127</td><td>One: 0000 0000</td><td>2<sup>n</sup></td></tr>
+                </tbody></table></div>
+              <p>2's complement has one extra negative value because it does not waste a pattern on &minus;0. That extra value, 1000...0 = &minus;2<sup>n&minus;1</sup>, has <b>no positive partner</b>: in 8 bits, inverting 10000000 gives 01111111, and adding 1 gives 10000000 again. Negating &minus;128 overflows.</p>
+              <div class="callout callout--notes"><span class="callout__icon"><i data-icon="file-text"></i></span><p class="callout__title">From your notes</p><div class="callout__body"><p>Your notes give the 1's complement range &minus;(2<sup>n&minus;1</sup> &minus; 1) to +(2<sup>n&minus;1</sup> &minus; 1), the 2's complement range &minus;2<sup>n&minus;1</sup> to +(2<sup>n&minus;1</sup> &minus; 1), and &minus;x = 2<sup>n</sup> &minus; x. All three are correct. Sign-magnitude has the same range as 1's complement.</p></div></div>
+              <h3>Try it: flip the bits</h3>
+              <p>The leftmost switch is the sign bit, worth &minus;128 in 2's complement. Start at 11010011 (&minus;45) and watch the unsigned and signed readings change together.</p>
+              <div data-bits="8" data-value="211" data-signed></div>
+              <h3>Why 2's complement won</h3>
+              <ul>
+                <li>One zero, so no "is it +0 or &minus;0?" tests.</li>
+                <li>A plain binary adder gives the right answer: add all the bits, including the sign bits, and throw away any carry out of the MSB.</li>
+                <li>Subtraction is addition of the 2's complement, so one adder does both jobs.</li>
+                <li>Sign-magnitude needs a comparator and separate add and subtract rules; 1's complement needs an extra end-around-carry addition.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Adding and subtracting signed and complement numbers<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <h3>2's complement</h3>
+              <ol>
+                <li><b>Add:</b> add the two n-bit patterns, sign bits included, as plain binary.</li>
+                <li><b>Discard</b> any carry out of the MSB. It is not part of the answer.</li>
+                <li><b>Subtract:</b> A &minus; B = A + (2's complement of B). Then add as above.</li>
+                <li>If the result's MSB is 1, it is negative: take its 2's complement to read the size.</li>
+                <li>The answer is correct unless <b>overflow</b> occurred (next note).</li>
+              </ol>
+              <h3>1's complement</h3>
+              <ol>
+                <li><b>Add</b> the two patterns as plain binary.</li>
+                <li>If there is a carry out of the MSB, <b>add it back into the LSB</b>. This is the <b>end-around carry</b>.</li>
+                <li><b>Subtract:</b> A &minus; B = A + (1's complement of B), with the end-around carry.</li>
+                <li>A result with MSB 1 is negative: invert all its bits to read the size.</li>
+              </ol>
+              <h3>Sign-magnitude</h3>
+              <ul>
+                <li><b>Same signs:</b> add the magnitudes and keep the sign. A carry out of the magnitude bits means overflow.</li>
+                <li><b>Different signs:</b> subtract the smaller magnitude from the larger, and give the result the sign of the larger.</li>
+                <li>The sign bit is never added. This needs a compare step, which is why hardware avoids sign-magnitude for arithmetic.</li>
+              </ul>
+              <h3>Unsigned subtraction with complements</h3>
+              <p>For unsigned n-digit numbers M and N in base r, M &minus; N = M + (r<sup>n</sup> &minus; N), the r's complement of N.</p>
+              <ul>
+                <li><b>If M &ge; N</b>, the sum has an end carry (a carry out of digit n). Discard it; what is left is M &minus; N.</li>
+                <li><b>If M &lt; N</b>, there is no end carry. The sum is the r's complement of N &minus; M, so take its r's complement and put a minus sign in front.</li>
+                <li>With the (r &minus; 1)'s complement: if there is an end carry, add it to the result (end-around); if not, take the (r &minus; 1)'s complement of the sum and put a minus sign in front.</li>
+              </ul>
+              <div class="formula"><span class="formula__label">10's complement, M &ge; N</span><span class="formula__expr">72532 &minus; 03250: 72532 + 96750 = 169282; discard the end carry: 69282</span></div>
+              <div class="formula"><span class="formula__label">10's complement, M &lt; N</span><span class="formula__expr">03250 &minus; 72532: 03250 + 27468 = 30718; no end carry, so the answer is &minus;(10's complement of 30718) = &minus;69282</span></div>
+              <div class="callout callout--notes"><span class="callout__icon"><i data-icon="file-text"></i></span><p class="callout__title">From your notes</p><div class="callout__body"><p>Your notes: M &minus; N = M + (r<sup>n</sup> &minus; N); if M &ge; N an end carry r<sup>n</sup> occurs and is ignored; if M &lt; N there is no end carry and the result is &minus;(N &minus; M) in r's complement form. Correct. In signed 2's complement arithmetic you simply always discard the carry, because the sign bit already tells you the sign.</p></div></div>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Arithmetic rules compared across the three representations"><table class="table table--compare"><thead><tr><th scope="col">Rule</th><th scope="col">Sign-magnitude</th><th scope="col">1's complement</th><th scope="col">2's complement</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Add the sign bits too?</th><td>No, handle signs separately</td><td>Yes</td><td>Yes</td></tr>
+                  <tr><th scope="row">Carry out of the MSB</th><td>Means overflow of the magnitude</td><td>Add it back to the LSB (end-around carry)</td><td>Discard it</td></tr>
+                  <tr><th scope="row">Subtract A &minus; B</th><td>Flip the sign of B, then use the add rules</td><td>A + 1's complement of B</td><td>A + 2's complement of B</td></tr>
+                  <tr><th scope="row">Read a negative result</th><td>Magnitude bits as they are</td><td>Invert all bits</td><td>Invert all bits and add 1</td></tr>
+                  <tr><th scope="row">Hardware</th><td>Adder, subtractor and comparator</td><td>Adder plus a second pass for the end-around carry</td><td>One adder</td></tr>
+                </tbody></table></div>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Overflow, carry, sign extension and fixed width<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <dl class="def">
+                <dt>Fixed width</dt><dd>Every register holds exactly n bits. Anything that would need an (n + 1)th bit is lost.</dd>
+                <dt>Carry (the C flag)</dt><dd>The carry out of the MSB. It matters for <b>unsigned</b> numbers: in addition, carry = 1 means the true sum is bigger than 2<sup>n</sup> &minus; 1.</dd>
+                <dt>Overflow (the V or O flag)</dt><dd>The <b>signed</b> result is outside the range of the representation, so the stored pattern is wrong. In 4-bit 2's complement, 6 + 5 = 11 cannot fit in &minus;8 to +7.</dd>
+              </dl>
+              <h3>When overflow can happen</h3>
+              <ul>
+                <li>Only when adding two numbers of the <b>same sign</b> (two positives or two negatives).</li>
+                <li>Adding a positive and a negative can <b>never</b> overflow: the result lies between the two operands.</li>
+                <li>For subtraction, think of A + (&minus;B): overflow is possible only when A and B have <b>different</b> signs.</li>
+              </ul>
+              <h3>Two ways to detect it (2's complement)</h3>
+              <div class="formula"><span class="formula__label">Sign rule</span><span class="formula__expr">Overflow if both operands have the same sign and the result has the other sign</span><span class="formula__where">Positive + positive giving a negative, or negative + negative giving a positive.</span></div>
+              <div class="formula"><span class="formula__label">Carry rule</span><span class="formula__expr">V = C<sub>in</sub> XOR C<sub>out</sub></span><span class="formula__where">C<sub>in</sub> is the carry into the MSB column; C<sub>out</sub> is the carry out of it. Overflow exactly when they differ. This is how the hardware does it (Module 6A).</span></div>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Four 4-bit additions with their carry and overflow"><table class="table table--compare"><thead><tr><th scope="col">4-bit sum</th><th scope="col">Bits</th><th scope="col">C<sub>in</sub>, C<sub>out</sub></th><th scope="col">Carry?</th><th scope="col">Overflow?</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">(+6) + (+5)</th><td>0110 + 0101 = 1011 (reads &minus;5)</td><td>1, 0</td><td>No</td><td><b>Yes</b>: two positives gave a negative</td></tr>
+                  <tr><th scope="row">(+7) + (&minus;2)</th><td>0111 + 1110 = 1 0101 &rarr; 0101 (+5)</td><td>1, 1</td><td>Yes, discarded</td><td>No: the answer is right</td></tr>
+                  <tr><th scope="row">(&minus;3) + (&minus;6)</th><td>1101 + 1010 = 1 0111 &rarr; 0111 (reads +7)</td><td>0, 1</td><td>Yes</td><td><b>Yes</b>: two negatives gave a positive</td></tr>
+                  <tr><th scope="row">(&minus;4) + (&minus;3)</th><td>1100 + 1101 = 1 1001 &rarr; 1001 (&minus;7)</td><td>1, 1</td><td>Yes, discarded</td><td>No: the answer is right</td></tr>
+                </tbody></table></div>
+              <p>Carry and overflow are independent: all four combinations of "carry or not" and "overflow or not" happen. For unsigned numbers, look at the carry; for signed numbers, look at overflow.</p>
+              <h3>Watch it on the number wheel</h3>
+              <figure class="diagram diagram--mid">
+                <svg class="dg" id="wheel-fig" viewBox="0 0 400 410" role="img" aria-label="Four-bit two's complement number wheel. Sixteen patterns go clockwise from 0000 at the top: 0000 to 0111 on the right are 0 to +7, 1000 to 1111 on the left are -8 to -1. A dashed line at the top between 1111 and 0000 marks where a carry out happens. A dashed line at the bottom between 0111 and 1000 marks where overflow happens.">
+<g data-part="cy"><path d="M194.1 175.6L162.9 18.7" fill="none" stroke="var(--c-text)" stroke-width="3" stroke-dasharray="7 6"/>
+<text class="dg-small" x="157" y="18" text-anchor="end">carry out</text></g>
+<g data-part="ovf"><path d="M205.9 234.4L237.1 391.3" fill="none" stroke="var(--c-text)" stroke-width="3" stroke-dasharray="7 6"/>
+<text class="dg-small" x="243" y="402" text-anchor="start">overflow</text></g>
+<g data-part="w0"><circle class="dg-part" cx="200.0" cy="70.0" r="23"/><text class="dg-mono dg-small" x="200.0" y="75.0" text-anchor="middle">0000</text><text x="200.0" y="38.0" text-anchor="middle">0</text></g>
+<g data-part="w1"><circle class="dg-part" cx="251.7" cy="80.3" r="23"/><text class="dg-mono dg-small" x="251.7" y="85.3" text-anchor="middle">0001</text><text x="265.8" y="51.1" text-anchor="middle">+1</text></g>
+<g data-part="w2"><circle class="dg-part" cx="295.5" cy="109.5" r="23"/><text class="dg-mono dg-small" x="295.5" y="114.5" text-anchor="middle">0010</text><text x="321.6" y="88.4" text-anchor="middle">+2</text></g>
+<g data-part="w3"><circle class="dg-part" cx="324.7" cy="153.3" r="23"/><text class="dg-mono dg-small" x="324.7" y="158.3" text-anchor="middle">0011</text><text x="358.9" y="144.2" text-anchor="middle">+3</text></g>
+<g data-part="w4"><circle class="dg-part" cx="335.0" cy="205.0" r="23"/><text class="dg-mono dg-small" x="335.0" y="210.0" text-anchor="middle">0100</text><text x="372.0" y="210.0" text-anchor="middle">+4</text></g>
+<g data-part="w5"><circle class="dg-part" cx="324.7" cy="256.7" r="23"/><text class="dg-mono dg-small" x="324.7" y="261.7" text-anchor="middle">0101</text><text x="358.9" y="275.8" text-anchor="middle">+5</text></g>
+<g data-part="w6"><circle class="dg-part" cx="295.5" cy="300.5" r="23"/><text class="dg-mono dg-small" x="295.5" y="305.5" text-anchor="middle">0110</text><text x="321.6" y="331.6" text-anchor="middle">+6</text></g>
+<g data-part="w7"><circle class="dg-part" cx="251.7" cy="329.7" r="23"/><text class="dg-mono dg-small" x="251.7" y="334.7" text-anchor="middle">0111</text><text x="265.8" y="368.9" text-anchor="middle">+7</text></g>
+<g data-part="w8"><circle class="dg-part dg-part--soft" cx="200.0" cy="340.0" r="23"/><text class="dg-mono dg-small" x="200.0" y="345.0" text-anchor="middle">1000</text><text x="200.0" y="382.0" text-anchor="middle">&minus;8</text></g>
+<g data-part="w9"><circle class="dg-part dg-part--soft" cx="148.3" cy="329.7" r="23"/><text class="dg-mono dg-small" x="148.3" y="334.7" text-anchor="middle">1001</text><text x="134.2" y="368.9" text-anchor="middle">&minus;7</text></g>
+<g data-part="w10"><circle class="dg-part dg-part--soft" cx="104.5" cy="300.5" r="23"/><text class="dg-mono dg-small" x="104.5" y="305.5" text-anchor="middle">1010</text><text x="78.4" y="331.6" text-anchor="middle">&minus;6</text></g>
+<g data-part="w11"><circle class="dg-part dg-part--soft" cx="75.3" cy="256.7" r="23"/><text class="dg-mono dg-small" x="75.3" y="261.7" text-anchor="middle">1011</text><text x="41.1" y="275.8" text-anchor="middle">&minus;5</text></g>
+<g data-part="w12"><circle class="dg-part dg-part--soft" cx="65.0" cy="205.0" r="23"/><text class="dg-mono dg-small" x="65.0" y="210.0" text-anchor="middle">1100</text><text x="28.0" y="210.0" text-anchor="middle">&minus;4</text></g>
+<g data-part="w13"><circle class="dg-part dg-part--soft" cx="75.3" cy="153.3" r="23"/><text class="dg-mono dg-small" x="75.3" y="158.3" text-anchor="middle">1101</text><text x="41.1" y="144.2" text-anchor="middle">&minus;3</text></g>
+<g data-part="w14"><circle class="dg-part dg-part--soft" cx="104.5" cy="109.5" r="23"/><text class="dg-mono dg-small" x="104.5" y="114.5" text-anchor="middle">1110</text><text x="78.4" y="88.4" text-anchor="middle">&minus;2</text></g>
+<g data-part="w15"><circle class="dg-part dg-part--soft" cx="148.3" cy="80.3" r="23"/><text class="dg-mono dg-small" x="148.3" y="85.3" text-anchor="middle">1111</text><text x="134.2" y="51.1" text-anchor="middle">&minus;1</text></g>
+<text class="dg-small" x="200" y="203" text-anchor="middle">clockwise = add 1</text><text class="dg-small" x="200" y="222" text-anchor="middle">right +, left &minus;</text>
+</svg>
+                <figcaption>Adding walks clockwise. Crossing the top line is a carry (unsigned wrap); crossing the bottom line is overflow (signed wrap).</figcaption>
+              </figure>
+              <div class="stepper" data-stepper data-target="wheel-fig">
+                <ol class="stepper__steps">
+                  <li class="stepper__step" data-on="w5" data-why="On the wheel each pattern sits one step clockwise from the pattern one smaller, so adding a positive number means walking clockwise.">Start at 0101, which is +5. We will add +4.</li>
+                  <li class="stepper__step" data-on="w5 w6 w7" data-why="Each step adds 1. The right half of the wheel holds 0 to +7, so +7 is as far as the positives go.">Two steps clockwise reach 0111 = +7, the largest positive 4-bit value.</li>
+                  <li class="stepper__step" data-on="w8 ovf" data-why="Going past +7 jumps from the most positive value to the most negative one. Crossing this line is exactly what overflow means.">The third step crosses the bottom line to 1000, which reads as &minus;8.</li>
+                  <li class="stepper__step" data-on="w9 ovf" data-why="Two positives gave a negative-looking result, so the sign rule flags overflow. The true answer, +9, is outside the range &minus;8 to +7.">The fourth step lands on 1001 = &minus;7. The stored answer is wrong: <b>overflow</b>.</li>
+                  <li class="stepper__step" data-on="w7 w14" data-why="The wheel has 16 places, so adding 14 lands on the same spot as subtracting 2, because 14 = 16 &minus; 2. That is why adding the 2's complement subtracts.">Now 7 + (&minus;2). &minus;2 is 1110 = 14 unsigned, so adding it walks 14 steps clockwise, which is the same as 2 steps back.</li>
+                  <li class="stepper__step" data-on="w5 cy" data-why="Crossing the top line only means the unsigned total passed 15, so a carry comes out. For signed numbers that carry is discarded and the answer is still right.">The walk crosses the top line (carry out = 1) and stops at 0101 = +5. Correct, with <b>no overflow</b>.</li>
+                </ol>
+                <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              </div>
+              <h3>Watch the carry detector</h3>
+              <figure class="diagram diagram--mid">
+                <svg class="dg" id="carry-fig" viewBox="0 0 400 320" role="img" aria-label="Four-bit column addition of A = 0110 (+6) and B = 0101 (+5) giving 1011. The carry into the most significant column is 1 and the carry out of it is 0. An overflow check XORs these two carries and shows V = 1.">
+<text class="dg-small" x="6" y="62">Carry</text>
+<text class="dg-small" x="6" y="112">A (+6)</text>
+<text class="dg-small" x="6" y="157">B (+5)</text>
+<text class="dg-small" x="6" y="222">Sum</text>
+<path d="M92 178H335" fill="none" stroke="var(--c-text)" stroke-width="2.5"/>
+<text x="110" y="157" text-anchor="middle">+</text>
+<g data-part="k3"><text class="dg-mono" x="160" y="112" text-anchor="middle">0</text><text class="dg-mono" x="160" y="157" text-anchor="middle">0</text><rect class="dg-part dg-part--soft" x="140" y="196" width="40" height="38" rx="8"/><text class="dg-mono" x="160" y="222" text-anchor="middle">1</text></g>
+<g data-part="c3"><rect class="dg-part dg-part--accent" x="142" y="38" width="36" height="34" rx="8"/><text class="dg-mono dg-ink" x="160" y="62" text-anchor="middle">1</text></g>
+<g data-part="k2"><text class="dg-mono" x="210" y="112" text-anchor="middle">1</text><text class="dg-mono" x="210" y="157" text-anchor="middle">1</text><rect class="dg-part dg-part--soft" x="190" y="196" width="40" height="38" rx="8"/><text class="dg-mono" x="210" y="222" text-anchor="middle">0</text></g>
+<g data-part="c2"><rect class="dg-part" x="192" y="38" width="36" height="34" rx="8"/><text class="dg-mono" x="210" y="62" text-anchor="middle">0</text></g>
+<g data-part="k1"><text class="dg-mono" x="260" y="112" text-anchor="middle">1</text><text class="dg-mono" x="260" y="157" text-anchor="middle">0</text><rect class="dg-part dg-part--soft" x="240" y="196" width="40" height="38" rx="8"/><text class="dg-mono" x="260" y="222" text-anchor="middle">1</text></g>
+<g data-part="c1"><rect class="dg-part" x="242" y="38" width="36" height="34" rx="8"/><text class="dg-mono" x="260" y="62" text-anchor="middle">0</text></g>
+<g data-part="k0"><text class="dg-mono" x="310" y="112" text-anchor="middle">0</text><text class="dg-mono" x="310" y="157" text-anchor="middle">1</text><rect class="dg-part dg-part--soft" x="290" y="196" width="40" height="38" rx="8"/><text class="dg-mono" x="310" y="222" text-anchor="middle">1</text></g>
+<text class="dg-small" x="160" y="26" text-anchor="middle">C in</text>
+<g data-part="co"><rect class="dg-part dg-part--accent" x="92" y="38" width="36" height="34" rx="8"/><text class="dg-mono dg-ink" x="110" y="62" text-anchor="middle">0</text><text class="dg-small" x="110" y="26" text-anchor="middle">C out</text></g>
+<g data-part="v"><rect class="dg-part" x="40" y="252" width="320" height="56" rx="12"/><text x="58" y="286">Overflow V = 1 XOR 0</text><circle class="dg-part dg-part--accent" cx="322" cy="280" r="18"/><text class="dg-ink" x="322" y="286" text-anchor="middle">1</text></g>
+</svg>
+                <figcaption>The overflow flag compares the carry into the MSB column with the carry out of it.</figcaption>
+              </figure>
+              <div class="stepper" data-stepper data-target="carry-fig">
+                <ol class="stepper__steps">
+                  <li class="stepper__step" data-on="k0" data-why="The rightmost column has no carry coming in, so it is a plain 1-bit addition.">Column 0: 0 + 1 = 1, carry 0.</li>
+                  <li class="stepper__step" data-on="k1 c1" data-why="Each column adds three bits: A, B and the carry from the column on its right.">Column 1: 1 + 0 + carry 0 = 1, carry 0.</li>
+                  <li class="stepper__step" data-on="k2 c2" data-why="1 + 1 = 2 = 10 in binary: write the 0 and carry the 1 left.">Column 2: 1 + 1 + carry 0 = 10: write 0, carry 1.</li>
+                  <li class="stepper__step" data-on="k3 c3 co" data-why="The MSB column is the sign column. Its carry in and carry out are the two numbers the overflow rule compares.">Column 3, the MSB: 0 + 0 + carry 1 = 1, carry out 0. So C<sub>in</sub> = 1 and C<sub>out</sub> = 0.</li>
+                  <li class="stepper__step" data-on="c3 co v" data-why="A carry went into the sign column but none came out, so the sign bit was changed by the size of the numbers, not by their signs. The carries differ: overflow.">V = 1 XOR 0 = 1: <b>overflow</b>. 1011 reads as &minus;5, but 6 + 5 = 11 does not fit in &minus;8 to +7.</li>
+                </ol>
+                <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              </div>
+              <h3>Overflow in the other representations</h3>
+              <ul>
+                <li><b>Unsigned:</b> addition overflows exactly when there is a carry out of the MSB; subtraction when a borrow is needed (M &lt; N).</li>
+                <li><b>1's complement:</b> the sign rule works the same way (same-sign operands, other-sign result, checked after the end-around carry).</li>
+                <li><b>Sign-magnitude:</b> overflow when adding two same-sign magnitudes gives a carry out of the magnitude bits.</li>
+              </ul>
+              <h3>Sign extension</h3>
+              <p><b>Sign extension</b> means writing a number in more bits without changing its value. For 2's complement (and 1's complement), <b>copy the sign bit</b> into every new bit on the left.</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Extending 4-bit numbers to 8 bits"><table class="table table--compare"><thead><tr><th scope="col">Representation</th><th scope="col">+5 (4 bits to 8 bits)</th><th scope="col">&minus;5 (4 bits to 8 bits)</th><th scope="col">Rule</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">2's complement</th><td>0101 &rarr; 00000101</td><td>1011 &rarr; 11111011</td><td>Copy the sign bit</td></tr>
+                  <tr><th scope="row">1's complement</th><td>0101 &rarr; 00000101</td><td>1010 &rarr; 11111010</td><td>Copy the sign bit</td></tr>
+                  <tr><th scope="row">Sign-magnitude</th><td>0101 &rarr; 00000101</td><td>1101 &rarr; 10000101</td><td>Move the sign bit to the new MSB, fill with 0s</td></tr>
+                  <tr><th scope="row">Unsigned</th><td>0101 &rarr; 00000101</td><td>Not applicable</td><td>Fill with 0s (zero extension)</td></tr>
+                </tbody></table></div>
+              <p>Why copying works in 2's complement: 11111011 = &minus;128 + 64 + 32 + 16 + 8 + 2 + 1 = &minus;5. Each new 1 adds a positive weight that exactly cancels the larger negative weight of the new MSB. Going the other way, <b>truncating</b> (dropping left bits) keeps the value only if every dropped bit equals the new sign bit.</p>
+              <h3>Fixed-width pitfalls</h3>
+              <ul>
+                <li>Write the number in the full n bits <b>before</b> complementing. &minus;5 in 8 bits starts from 00000101, not 101.</li>
+                <li>The same pattern means different numbers in different widths: 1011 is &minus;5 in 4-bit 2's complement, but 00001011 is +11.</li>
+                <li>Before adding numbers of different widths, sign-extend the shorter one.</li>
+                <li>A positive number's "8-bit 2's complement form" is just the number itself: +8 = 00001000. Only negatives are complemented.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Weighted and non-weighted codes, and BCD<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p>A <b>code</b> is an agreed bit pattern for each symbol (here, each decimal digit). A code does not have to be the plain binary value.</p>
+              <dl class="def">
+                <dt>Weighted code</dt><dd>Each bit position has a fixed weight, and the digit's value is the sum of the weights of the bits that are 1. Examples: 8421 BCD, 2421, 84&minus;2&minus;1 (weights 8, 4, &minus;2, &minus;1), and plain binary.</dd>
+                <dt>Non-weighted code</dt><dd>No fixed weights; the patterns follow some other rule. Examples: Excess-3 and Gray code.</dd>
+              </dl>
+              <h3>BCD (8421)</h3>
+              <p><b>Binary-coded decimal</b> codes <b>each decimal digit separately</b> as its own 4-bit binary number, with weights 8, 4, 2, 1.</p>
+              <ul>
+                <li>Only 10 of the 16 patterns are used: 0000 to 1001. The 6 patterns <b>1010 to 1111 are invalid</b> in BCD.</li>
+                <li>395 in BCD = 0011 1001 0101 (12 bits). In binary, 395 = 110001011 (9 bits). BCD is not binary, and it uses more bits.</li>
+                <li>Advantage: converting to and from decimal digits (for displays, keypads, calculators, money) is trivial. Disadvantage: it wastes patterns, and arithmetic needs corrections.</li>
+              </ul>
+              <h3>BCD addition</h3>
+              <ol>
+                <li>Add the two BCD digits (and any carry from the digit on the right) as 4-bit binary.</li>
+                <li>If the 4-bit sum is 9 or less <b>and</b> there was no carry out of the 4 bits, it is correct.</li>
+                <li>If the sum is <b>more than 9</b> (1010 to 1111) <b>or</b> the 4-bit addition produced a <b>carry out</b> (a true sum of 16 to 19), <b>add 0110 (6)</b> to that digit.</li>
+                <li>The correction produces a carry: send it to the next digit on the left.</li>
+              </ol>
+              <p>Why 6: a 4-bit group carries at 16, but a decimal digit should carry at 10. Adding 6 skips the 6 unused patterns. The largest digit sum is 9 + 9 + 1 = 19, so one correction is always enough.</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Three single-digit BCD additions"><table class="table table--compare"><thead><tr><th scope="col">Sum</th><th scope="col">Binary sum</th><th scope="col">Correction</th><th scope="col">BCD result</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">4 + 5 = 9</th><td>1001</td><td>None: 9 or less, no carry</td><td>1001</td></tr>
+                  <tr><th scope="row">4 + 8 = 12</th><td>1100 (more than 9)</td><td>1100 + 0110 = 1 0010</td><td>0001 0010</td></tr>
+                  <tr><th scope="row">8 + 9 = 17</th><td>1 0001 (carry out of the 4 bits)</td><td>0001 + 0110 = 0111, carry 1</td><td>0001 0111</td></tr>
+                </tbody></table></div>
+              <div class="callout callout--notes"><span class="callout__icon"><i data-icon="file-text"></i></span><p class="callout__title">From your notes</p><div class="callout__body"><p>"BCD uses 4 bits to encode decimal digits 0-9; states 10-15 (1010 to 1111) are invalid states." Correct. The 8 + 9 row above is the case students miss: 0001 looks valid, but the carry out still means "add 6".</p></div></div>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Excess-3 and comparing the codes<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p><b>Excess-3</b> (XS-3) codes each decimal digit as its BCD value <b>plus 3</b> (0011). So 0 is 0011 and 9 is 1100. It is <b>non-weighted</b>: the code for a digit is not a sum of fixed weights.</p>
+              <ul>
+                <li>Unused patterns: 0000, 0001, 0010, 1101, 1110, 1111. No digit is coded as all zeros, so a dead line (all 0s) is detected.</li>
+                <li><b>Self-complementing:</b> inverting every bit of a digit's code gives the code of its 9's complement (9 &minus; d). The code for d is d + 3 and the code for 9 &minus; d is 12 &minus; d; they add to 15 = 1111, so each is the bit-inverse of the other. Example: 2 = 0101, inverted 1010 = 7, and 9 &minus; 2 = 7.</li>
+              </ul>
+              <h3>Excess-3 addition</h3>
+              <ol>
+                <li>Add the two XS-3 codes (and any carry from the right) as 4-bit binary.</li>
+                <li>If that digit produced a <b>carry out</b>: <b>add 0011</b> to it.</li>
+                <li>If it produced <b>no carry</b>: <b>subtract 0011</b> from it (or add 1101 and ignore the carry).</li>
+              </ol>
+              <p>Why: two XS-3 codes add to d<sub>1</sub> + d<sub>2</sub> + 6, which carries 3 too many. With no carry, take 3 off to get back to "digit + 3". With a carry, the 4 bits passed 16, which removed 16 = 10 + 6; the digit then holds (d<sub>1</sub> + d<sub>2</sub> &minus; 10), so add 3 to make it XS-3 again.</p>
+              <div class="callout callout--notes"><span class="callout__icon"><i data-icon="file-text"></i></span><p class="callout__title">From your notes</p><div class="callout__body"><p>"Excess-3 code is derived by adding 3 (0011) to standard BCD." Correct: add 3 to each digit, not to the whole number in binary.</p></div></div>
+              <h3>Decimal digit codes side by side</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Decimal digits in 8421 BCD, 2421, 84 minus 2 minus 1, and Excess-3" style="max-width:600px"><table class="table table--truth"><thead><tr><th scope="col">Digit</th><th scope="col">8421 BCD</th><th scope="col">2421</th><th scope="col">84&minus;2&minus;1</th><th scope="col">Excess-3</th></tr></thead>
+                <tbody>
+                  <tr><td>0</td><td>0000</td><td>0000</td><td>0000</td><td>0011</td></tr><tr><td>1</td><td>0001</td><td>0001</td><td>0111</td><td>0100</td></tr><tr><td>2</td><td>0010</td><td>0010</td><td>0110</td><td>0101</td></tr><tr><td>3</td><td>0011</td><td>0011</td><td>0101</td><td>0110</td></tr><tr><td>4</td><td>0100</td><td>0100</td><td>0100</td><td>0111</td></tr>
+                  <tr><td>5</td><td>0101</td><td>1011</td><td>1011</td><td>1000</td></tr><tr><td>6</td><td>0110</td><td>1100</td><td>1010</td><td>1001</td></tr><tr><td>7</td><td>0111</td><td>1101</td><td>1001</td><td>1010</td></tr><tr><td>8</td><td>1000</td><td>1110</td><td>1000</td><td>1011</td></tr><tr><td>9</td><td>1001</td><td>1111</td><td>1111</td><td>1100</td></tr>
+                </tbody></table></div>
+              <p class="muted">2421 and 84&minus;2&minus;1 are shown as examples of other weighted codes. Learn 8421 BCD and Excess-3 by heart; for the others, know that they exist and that they are self-complementing.</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Codes compared"><table class="table table--compare"><thead><tr><th scope="col">Code</th><th scope="col">Weighted?</th><th scope="col">Self-complementing?</th><th scope="col">Key property</th><th scope="col">Typical use</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Binary</th><td>Yes (2<sup>i</sup>)</td><td>Not for decimal digits</td><td>Most compact; arithmetic is direct</td><td>Everything inside the CPU</td></tr>
+                  <tr><th scope="row">8421 BCD</th><td>Yes (8, 4, 2, 1)</td><td>No</td><td>One 4-bit group per decimal digit; 1010 to 1111 invalid</td><td>Displays, calculators, decimal money</td></tr>
+                  <tr><th scope="row">2421</th><td>Yes (2, 4, 2, 1)</td><td>Yes</td><td>Self-complementing weighted code</td><td>Older decimal machines</td></tr>
+                  <tr><th scope="row">Excess-3</th><td>No</td><td>Yes</td><td>BCD + 3; no all-zero digit</td><td>Decimal arithmetic using 9's complement</td></tr>
+                  <tr><th scope="row">Gray</th><td>No</td><td>No</td><td>Consecutive values differ in exactly one bit</td><td>Position encoders, K-map axes, counters</td></tr>
+                </tbody></table></div>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Gray code<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p><b>Gray code</b> (reflected binary code) orders the 2<sup>n</sup> patterns so that <b>consecutive values differ in exactly one bit</b>, including the wrap from the last value back to the first. It is non-weighted, so it is not used for arithmetic.</p>
+              <p><b>Why it matters:</b> in binary, 7 to 8 is 0111 to 1000, and all four bits change. A sensor read halfway through the change could see any mix, such as 1111 = 15. In Gray code, 7 to 8 is 0100 to 1100: one bit changes, so a reading is always either the old value or the new one. Rotary encoders, the axes of a K-map (Module 4) and some counters use it.</p>
+              <h3>Reflected construction</h3>
+              <ol>
+                <li>Start with the 1-bit list: 0, 1.</li>
+                <li>Write the list, then the same list in reverse order (the mirror).</li>
+                <li>Put a 0 in front of the first half and a 1 in front of the mirrored half.</li>
+                <li>Repeat to add more bits.</li>
+              </ol>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Building 2-bit and 3-bit Gray code by reflection" style="max-width:600px"><table class="table"><thead><tr><th scope="col">Step</th><th scope="col">List</th></tr></thead>
+                <tbody>
+                  <tr><td>1-bit</td><td>0, 1</td></tr>
+                  <tr><td>Mirror it</td><td>0, 1 | 1, 0</td></tr>
+                  <tr><td>2-bit: prefix 0 then 1</td><td>00, 01 | 11, 10</td></tr>
+                  <tr><td>Mirror the 2-bit list</td><td>00, 01, 11, 10 | 10, 11, 01, 00</td></tr>
+                  <tr><td>3-bit: prefix 0 then 1</td><td>000, 001, 011, 010 | 110, 111, 101, 100</td></tr>
+                </tbody></table></div>
+              <h3>Binary to Gray</h3>
+              <div class="formula"><span class="formula__label">Rule</span><span class="formula__expr">G<sub>MSB</sub> = B<sub>MSB</sub>;  every other G<sub>i</sub> = B<sub>i+1</sub> XOR B<sub>i</sub></span><span class="formula__where">Copy the first bit, then XOR each pair of neighbouring binary bits. In one line: G = B XOR (B shifted right by 1).</span></div>
+              <h3>Gray to binary</h3>
+              <div class="formula"><span class="formula__label">Rule</span><span class="formula__expr">B<sub>MSB</sub> = G<sub>MSB</sub>;  every other B<sub>i</sub> = B<sub>i+1</sub> XOR G<sub>i</sub></span><span class="formula__where">Copy the first bit, then XOR the binary bit you just wrote with the next Gray bit. Equivalent shortcut: going left to right, each binary bit is 1 if the number of 1s seen so far in the Gray code is odd.</span></div>
+              <p>XOR (exclusive OR) gives 1 when its two bits differ and 0 when they are the same. Example 10 on the worked examples page steps through both directions.</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="4-bit binary and Gray code for 0 to 15" style="max-width:560px"><table class="table table--truth"><thead><tr><th scope="col">Decimal</th><th scope="col">Binary</th><th scope="col">Gray</th><th scope="col">Decimal</th><th scope="col">Binary</th><th scope="col">Gray</th></tr></thead>
+                <tbody>
+                  <tr><td>0</td><td>0000</td><td>0000</td><td>8</td><td>1000</td><td>1100</td></tr><tr><td>1</td><td>0001</td><td>0001</td><td>9</td><td>1001</td><td>1101</td></tr>
+                  <tr><td>2</td><td>0010</td><td>0011</td><td>10</td><td>1010</td><td>1111</td></tr><tr><td>3</td><td>0011</td><td>0010</td><td>11</td><td>1011</td><td>1110</td></tr>
+                  <tr><td>4</td><td>0100</td><td>0110</td><td>12</td><td>1100</td><td>1010</td></tr><tr><td>5</td><td>0101</td><td>0111</td><td>13</td><td>1101</td><td>1011</td></tr>
+                  <tr><td>6</td><td>0110</td><td>0101</td><td>14</td><td>1110</td><td>1001</td></tr><tr><td>7</td><td>0111</td><td>0100</td><td>15</td><td>1111</td><td>1000</td></tr>
+                </tbody></table></div>
+              <div class="callout callout--notes"><span class="callout__icon"><i data-icon="file-text"></i></span><p class="callout__title">From your notes</p><div class="callout__body"><p>"Gray code changes by exactly 1 bit between consecutive values." Correct, and it also holds for the wrap-around from 15 (1000) back to 0 (0000).</p></div></div>
+            </div>
+          </details>
+
+          <details class="note">
+            <summary>Parity and the Hamming code<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <dl class="def">
+                <dt>Parity bit</dt><dd>An extra bit added so that the total number of 1s (data plus parity) is <b>even</b> (even parity) or <b>odd</b> (odd parity).</dd>
+                <dt>Single parity bit</dt><dd>Detects any odd number of flipped bits, but cannot tell <b>which</b> bit flipped, so it cannot correct anything. Two flips cancel out and go unseen.</dd>
+                <dt>Hamming code</dt><dd>Several parity bits, each checking an overlapping group of positions. The pattern of checks that fail spells out, in binary, the position of a single wrong bit, so it can be <b>detected and corrected</b>.</dd>
+              </dl>
+              <h3>Where the bits go</h3>
+              <ul>
+                <li>Number the positions of the code word 1, 2, 3, ... (this course writes position 1 on the left).</li>
+                <li><b>Parity bits</b> sit at the positions that are <b>powers of 2</b>: 1, 2, 4, 8, 16, ... They are called P1, P2, P4, P8.</li>
+                <li><b>Data bits</b> fill every other position (3, 5, 6, 7, 9, 10, 11, 12, ...) in order, the first data bit at position 3.</li>
+              </ul>
+              <h3>Which positions each parity bit checks</h3>
+              <p>Write each position number in binary. <b>P<sub>k</sub> checks every position whose binary number has a 1 in the k place</b> (the place worth k), including position k itself.</p>
+              <figure class="diagram diagram--mid">
+                <svg class="dg" id="ham-cover" viewBox="0 0 400 250" role="img" aria-label="Twelve Hamming code positions in two rows, 1 to 6 and 7 to 12, with each position number in binary underneath. Positions 1, 2, 4 and 8 are parity bits P1, P2, P4 and P8; the others are data bits.">
+<g data-part="h1"><text class="dg-small" x="35" y="16" text-anchor="middle">1</text><rect class="dg-part dg-part--accent" x="8" y="24" width="54" height="44" rx="8"/><text class="dg-mono dg-ink" x="35" y="52" text-anchor="middle">P1</text>
+<text class="dg-mono dg-small" x="35" y="90" text-anchor="middle">0001</text></g>
+<g data-part="h2"><text class="dg-small" x="101" y="16" text-anchor="middle">2</text><rect class="dg-part dg-part--accent" x="74" y="24" width="54" height="44" rx="8"/><text class="dg-mono dg-ink" x="101" y="52" text-anchor="middle">P2</text>
+<text class="dg-mono dg-small" x="101" y="90" text-anchor="middle">0010</text></g>
+<g data-part="h3"><text class="dg-small" x="167" y="16" text-anchor="middle">3</text><rect class="dg-part" x="140" y="24" width="54" height="44" rx="8"/><text class="dg-mono" x="167" y="52" text-anchor="middle">D3</text>
+<text class="dg-mono dg-small" x="167" y="90" text-anchor="middle">0011</text></g>
+<g data-part="h4"><text class="dg-small" x="233" y="16" text-anchor="middle">4</text><rect class="dg-part dg-part--accent" x="206" y="24" width="54" height="44" rx="8"/><text class="dg-mono dg-ink" x="233" y="52" text-anchor="middle">P4</text>
+<text class="dg-mono dg-small" x="233" y="90" text-anchor="middle">0100</text></g>
+<g data-part="h5"><text class="dg-small" x="299" y="16" text-anchor="middle">5</text><rect class="dg-part" x="272" y="24" width="54" height="44" rx="8"/><text class="dg-mono" x="299" y="52" text-anchor="middle">D5</text>
+<text class="dg-mono dg-small" x="299" y="90" text-anchor="middle">0101</text></g>
+<g data-part="h6"><text class="dg-small" x="365" y="16" text-anchor="middle">6</text><rect class="dg-part" x="338" y="24" width="54" height="44" rx="8"/><text class="dg-mono" x="365" y="52" text-anchor="middle">D6</text>
+<text class="dg-mono dg-small" x="365" y="90" text-anchor="middle">0110</text></g>
+<g data-part="h7"><text class="dg-small" x="35" y="141" text-anchor="middle">7</text><rect class="dg-part" x="8" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="35" y="177" text-anchor="middle">D7</text>
+<text class="dg-mono dg-small" x="35" y="215" text-anchor="middle">0111</text></g>
+<g data-part="h8"><text class="dg-small" x="101" y="141" text-anchor="middle">8</text><rect class="dg-part dg-part--accent" x="74" y="149" width="54" height="44" rx="8"/><text class="dg-mono dg-ink" x="101" y="177" text-anchor="middle">P8</text>
+<text class="dg-mono dg-small" x="101" y="215" text-anchor="middle">1000</text></g>
+<g data-part="h9"><text class="dg-small" x="167" y="141" text-anchor="middle">9</text><rect class="dg-part" x="140" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="167" y="177" text-anchor="middle">D9</text>
+<text class="dg-mono dg-small" x="167" y="215" text-anchor="middle">1001</text></g>
+<g data-part="h10"><text class="dg-small" x="233" y="141" text-anchor="middle">10</text><rect class="dg-part" x="206" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="233" y="177" text-anchor="middle">D10</text>
+<text class="dg-mono dg-small" x="233" y="215" text-anchor="middle">1010</text></g>
+<g data-part="h11"><text class="dg-small" x="299" y="141" text-anchor="middle">11</text><rect class="dg-part" x="272" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="299" y="177" text-anchor="middle">D11</text>
+<text class="dg-mono dg-small" x="299" y="215" text-anchor="middle">1011</text></g>
+<g data-part="h12"><text class="dg-small" x="365" y="141" text-anchor="middle">12</text><rect class="dg-part" x="338" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="365" y="177" text-anchor="middle">D12</text>
+<text class="dg-mono dg-small" x="365" y="215" text-anchor="middle">1100</text></g>
+</svg>
+                <figcaption>Yellow positions are parity bits. The 4-bit binary under each position tells you which parity bits check it.</figcaption>
+              </figure>
+              <div class="stepper" data-stepper data-target="ham-cover">
+                <ol class="stepper__steps">
+                  <li class="stepper__step" data-on="h1 h3 h5 h7 h9 h11" data-why="These are exactly the positions whose binary ends in 1: the 1s place is set.">P1 checks positions 1, 3, 5, 7, 9, 11 (every odd position).</li>
+                  <li class="stepper__step" data-on="h2 h3 h6 h7 h10 h11" data-why="These positions have a 1 in the 2s place: 0010, 0011, 0110, 0111, 1010, 1011.">P2 checks positions 2, 3, 6, 7, 10, 11 (take 2, skip 2).</li>
+                  <li class="stepper__step" data-on="h4 h5 h6 h7 h12" data-why="These positions have a 1 in the 4s place: 0100 to 0111, and 1100.">P4 checks positions 4, 5, 6, 7, 12 (take 4, skip 4).</li>
+                  <li class="stepper__step" data-on="h8 h9 h10 h11 h12" data-why="These positions have a 1 in the 8s place: 1000 to 1100.">P8 checks positions 8, 9, 10, 11, 12 (take 8, skip 8).</li>
+                  <li class="stepper__step" data-on="h7" data-why="Every position has a different binary number, so every position is checked by a different set of parity bits. That is why the failed checks point to one position.">Position 7 = 0111 is checked by P1, P2 and P4. If exactly those three checks fail, they spell 0111 = 7.</li>
+                </ol>
+                <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              </div>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Positions 1 to 12 and the parity bits that check each one" style="max-width:640px"><table class="table table--truth"><thead><tr><th scope="col">Position</th><th scope="col">Binary</th><th scope="col">Holds</th><th scope="col">P1</th><th scope="col">P2</th><th scope="col">P4</th><th scope="col">P8</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>0001</td><td>P1</td><td>1</td><td></td><td></td><td></td></tr>
+                  <tr><td>2</td><td>0010</td><td>P2</td><td></td><td>1</td><td></td><td></td></tr>
+                  <tr><td>3</td><td>0011</td><td>D</td><td>1</td><td>1</td><td></td><td></td></tr>
+                  <tr><td>4</td><td>0100</td><td>P4</td><td></td><td></td><td>1</td><td></td></tr>
+                  <tr><td>5</td><td>0101</td><td>D</td><td>1</td><td></td><td>1</td><td></td></tr>
+                  <tr><td>6</td><td>0110</td><td>D</td><td></td><td>1</td><td>1</td><td></td></tr>
+                  <tr><td>7</td><td>0111</td><td>D</td><td>1</td><td>1</td><td>1</td><td></td></tr>
+                  <tr><td>8</td><td>1000</td><td>P8</td><td></td><td></td><td></td><td>1</td></tr>
+                  <tr><td>9</td><td>1001</td><td>D</td><td>1</td><td></td><td></td><td>1</td></tr>
+                  <tr><td>10</td><td>1010</td><td>D</td><td></td><td>1</td><td></td><td>1</td></tr>
+                  <tr><td>11</td><td>1011</td><td>D</td><td>1</td><td>1</td><td></td><td>1</td></tr>
+                  <tr><td>12</td><td>1100</td><td>D</td><td></td><td></td><td>1</td><td>1</td></tr>
+                </tbody></table></div>
+              <h3>How many parity bits</h3>
+              <div class="formula"><span class="formula__label">Parity bits for m data bits</span><span class="formula__expr">the smallest p with 2<sup>p</sup> &ge; m + p + 1</span><span class="formula__where">The p checks make 2<sup>p</sup> patterns. One pattern must mean "no error" and each of the m + p positions needs its own pattern.</span></div>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Parity bits needed for common data sizes" style="max-width:560px"><table class="table"><thead><tr><th scope="col">Data bits m</th><th scope="col">Parity bits p</th><th scope="col">Code word m + p</th></tr></thead>
+                <tbody><tr><td>4</td><td>3 (8 &ge; 8)</td><td>7</td></tr><tr><td>5 to 11</td><td>4 (16 &ge; m + 5)</td><td>9 to 15</td></tr><tr><td>8</td><td>4 (16 &ge; 13)</td><td>12</td></tr><tr><td>12 to 26</td><td>5</td><td>17 to 31</td></tr><tr><td>16</td><td>5 (32 &ge; 22)</td><td>21</td></tr><tr><td>27 to 57</td><td>6</td><td>33 to 63</td></tr><tr><td>32</td><td>6 (64 &ge; 39)</td><td>38</td></tr></tbody></table></div>
+              <h3>Encoding (making the code word)</h3>
+              <ol>
+                <li>Find p, and the length m + p.</li>
+                <li>Put the data bits, in order, into the non-power-of-2 positions.</li>
+                <li>For each parity bit, count the 1s among the <b>data</b> positions it checks.</li>
+                <li><b>Even parity:</b> the parity bit is 1 if that count is odd, 0 if it is even, so its group ends up with an even number of 1s. <b>Odd parity:</b> the opposite.</li>
+              </ol>
+              <h3>Checking a received word and correcting it</h3>
+              <ol>
+                <li>For each parity bit, count the 1s in its <b>whole</b> group, the parity bit included.</li>
+                <li>With even parity, the check bit C<sub>k</sub> = 0 if the count is even (the check passes) and 1 if it is odd (it fails). With odd parity, C<sub>k</sub> = 1 when the count is even.</li>
+                <li>Write the <b>syndrome</b> C8 C4 C2 C1 as a binary number. 0000 means no error. Anything else is the <b>position</b> of the wrong bit.</li>
+                <li>Flip that bit to correct it. If it is a parity position, the data was already fine.</li>
+              </ol>
+              <div class="formula"><span class="formula__label">Error position</span><span class="formula__expr">position = 8&times;C8 + 4&times;C4 + 2&times;C2 + 1&times;C1</span><span class="formula__where">Your PYQ (2015 Sem1 Question 2b): C8 C4 C2 C1 = 1010 gives 8 + 2 = 10. Bit 10 is wrong. That answer is correct.</span></div>
+              <h3>Limits</h3>
+              <ul>
+                <li>The code above corrects <b>one</b> wrong bit (single error correction, SEC).</li>
+                <li>With two wrong bits the syndrome is usually non-zero but points to the <b>wrong</b> position, so "correcting" it adds a third error.</li>
+                <li>Adding one more parity bit over the whole word gives SEC-DED (single error correction, double error detection), used in ECC memory.</li>
+              </ul>
+              <div class="callout callout--notes"><span class="callout__icon"><i data-icon="file-text"></i></span><p class="callout__title">From your notes</p><div class="callout__body"><p>"Number of parity bits p for m information bits satisfies 2<sup>p</sup> &ge; m + p + 1." Correct. Your notes also say P1, P2, P4, P8 check the positions "whose binary position numbers have a 1 at bit positions 1, 2, 4, and 8". Read that as "a 1 in the place worth 1, 2, 4 or 8", as in the table above.</p></div></div>
+              <div class="callout callout--check"><span class="callout__icon"><i data-icon="search-check"></i></span><p class="callout__title">Check this</p><div class="callout__body"><p>Your PYQ answer for 2015 Sem1 Question 2a (data 1100 0100, even parity) gives P1 = 1, P2 = 0, P4 = 1, P8 = 0 and the word 101110000100. The correct parity bits are <b>P1 = 0, P2 = 0, P4 = 1, P8 = 1</b>, and the code word is <b>001110010100</b>.</p><p>Working, with the data in positions 3, 5, 6, 7, 9, 10, 11, 12 = 1, 1, 0, 0, 0, 1, 0, 0:</p><ul><li>P1 checks 3, 5, 7, 9, 11 = 1, 1, 0, 0, 0: two 1s, already even, so P1 = 0.</li><li>P2 checks 3, 6, 7, 10, 11 = 1, 0, 0, 1, 0: two 1s, so P2 = 0.</li><li>P4 checks 5, 6, 7, 12 = 1, 0, 0, 0: one 1, so P4 = 1.</li><li>P8 checks 9, 10, 11, 12 = 0, 1, 0, 0: one 1, so P8 = 1.</li></ul><p>Proof that the PYQ word is not a code word: checking 101110000100 gives C8 C4 C2 C1 = 1001, a non-zero syndrome. (Figure 1 is not in your notes; this uses the standard layout with position 1 on the left. If your figure numbers the positions from the right, the bits are the same but the word is written in reverse.)</p></div></div>
+            </div>
+          </details>
+
+          <h3 class="h3">Formula and rule sheet</h3>
+          <div class="rules">
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Value of a base-r number</span><span class="rule__expr">&Sigma; digit &times; r<sup>position</sup></span><span class="rule__when">When it applies: any base to decimal; fraction places use r<sup>&minus;1</sup>, r<sup>&minus;2</sup>, ...</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Decimal to base r</span><span class="rule__expr">integer: divide by r, read remainders bottom up; fraction: multiply by r, read integer parts top down</span><span class="rule__when">When it applies: any decimal to base r conversion</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Grouping</span><span class="rule__expr">octal = 3 bits, hex = 4 bits, grouped outwards from the point</span><span class="rule__when">When it applies: binary to and from octal or hex; pad 0s on the outside ends</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>n digits in base r</span><span class="rule__expr">r<sup>n</sup> values, 0 to r<sup>n</sup> &minus; 1</span><span class="rule__when">When it applies: unsigned numbers; n bits give 0 to 2<sup>n</sup> &minus; 1</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Complements</span><span class="rule__expr">r's = r<sup>n</sup> &minus; N;  (r &minus; 1)'s = r<sup>n</sup> &minus; 1 &minus; N;  r's = (r &minus; 1)'s + 1</span><span class="rule__when">When it applies: binary 2's = invert + 1; decimal 10's = 9's + 1</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Sign-magnitude and 1's ranges</span><span class="rule__expr">&minus;(2<sup>n&minus;1</sup> &minus; 1) to +(2<sup>n&minus;1</sup> &minus; 1), two zeros</span><span class="rule__when">When it applies: n-bit sign-magnitude or 1's complement</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>2's complement range</span><span class="rule__expr">&minus;2<sup>n&minus;1</sup> to +(2<sup>n&minus;1</sup> &minus; 1), one zero</span><span class="rule__when">When it applies: n-bit 2's complement; 8 bits: &minus;128 to +127</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>2's complement value</span><span class="rule__expr">&minus;x = 2<sup>n</sup> &minus; x; MSB weight is &minus;2<sup>n&minus;1</sup></span><span class="rule__when">When it applies: forming or reading a negative 2's complement number</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Complement arithmetic</span><span class="rule__expr">2's: discard the carry; 1's: add the carry back (end-around)</span><span class="rule__when">When it applies: A &minus; B = A + complement of B</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Overflow</span><span class="rule__expr">V = C<sub>in</sub> XOR C<sub>out</sub> of the MSB; or same-sign inputs, other-sign result</span><span class="rule__when">When it applies: signed addition; impossible when the signs differ</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Sign extension</span><span class="rule__expr">copy the sign bit to the left</span><span class="rule__when">When it applies: widening 2's or 1's complement numbers; unsigned uses 0s</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>BCD addition</span><span class="rule__expr">add 0110 if the digit sum &gt; 9 or carries out of 4 bits</span><span class="rule__when">When it applies: each 4-bit digit, right to left; the correction's carry goes left</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Excess-3</span><span class="rule__expr">code = BCD + 0011; add: carry &rarr; +0011, no carry &rarr; &minus;0011</span><span class="rule__when">When it applies: XS-3 encoding and addition; inverting gives the 9's complement</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Gray code</span><span class="rule__expr">G = B XOR (B &gt;&gt; 1); B<sub>i</sub> = B<sub>i+1</sub> XOR G<sub>i</sub></span><span class="rule__when">When it applies: binary to Gray, and Gray to binary; the MSB is copied in both</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Hamming parity bits</span><span class="rule__expr">smallest p with 2<sup>p</sup> &ge; m + p + 1; parity at positions 1, 2, 4, 8, ...</span><span class="rule__when">When it applies: m data bits, single-error correction</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Hamming syndrome</span><span class="rule__expr">error position = C8 C4 C2 C1 in binary; 0000 = no error</span><span class="rule__when">When it applies: P<sub>k</sub> checks the positions with a 1 in the k place, itself included</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Worked examples -->
+      <section class="section section--examples" id="examples" data-section="examples">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="wrench"></i></span><h2 class="section__title">Worked examples</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <h3 class="h3">Try it: bit switches with live conversions</h3>
+          <p class="muted">Tap the switches. Binary, unsigned decimal, hex and the 2's complement value all update together. Use it to check any 8-bit answer on this page: for Example 4, set 11010011 and read &minus;45.</p>
+          <div data-bits="8" data-value="0" data-signed></div>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--easy">Basic</span><h3 class="example__title">Example 1: binary with a fraction to decimal</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">Convert (1111000.101)<sub>2</sub> to decimal. (PYQ 2013 Sem1 Question 1a)</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="The position just left of the point has weight 2^0 = 1, and each place further left doubles. Seven integer bits means weights 64 down to 1.">Write the weights over the integer bits: 64, 32, 16, 8, 4, 2, 1 over 1, 1, 1, 1, 0, 0, 0.</li>
+                <li class="stepper__step" data-why="Only the places holding a 1 add anything.">Integer part = 64 + 32 + 16 + 8 = <b>120</b>.</li>
+                <li class="stepper__step" data-why="Places right of the point are worth 2^-1 = 0.5, 2^-2 = 0.25, 2^-3 = 0.125.">Fraction bits .101 have weights 0.5, 0.25, 0.125, so .101 = 0.5 + 0.125 = <b>0.625</b>.</li>
+                <li class="stepper__step" data-why="The integer and fraction parts are simply added.">(1111000.101)<sub>2</sub> = <b>120.625</b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> group into octal from the point: 001 111 000 . 101 = (170.5)<sub>8</sub> = 1&times;64 + 7&times;8 + 0 + 5/8 = 64 + 56 + 0.625 = 120.625. Same answer.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--easy">Basic</span><h3 class="example__title">Example 2: decimal with a fraction to binary</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">Convert 156.6875 to binary.</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="The integer and fraction parts need different methods, so separate them first.">Split: integer 156, fraction 0.6875.</li>
+                <li class="stepper__step" data-why="Each division by 2 peels off the lowest bit as the remainder.">156 &divide; 2 = 78 r 0; 78 &divide; 2 = 39 r 0; 39 &divide; 2 = 19 r 1; 19 &divide; 2 = 9 r 1.</li>
+                <li class="stepper__step" data-why="Keep going until the quotient is 0; the last remainder is the MSB.">9 &divide; 2 = 4 r 1; 4 &divide; 2 = 2 r 0; 2 &divide; 2 = 1 r 0; 1 &divide; 2 = 0 r 1.</li>
+                <li class="stepper__step" data-why="The first remainder was the LSB, so read from the last remainder back to the first.">Remainders read bottom up: 156 = <b>10011100</b>.</li>
+                <li class="stepper__step" data-why="Multiplying by 2 moves the first fraction bit in front of the point, where it shows as the integer part.">0.6875 &times; 2 = 1.375 (1); 0.375 &times; 2 = 0.75 (0); 0.75 &times; 2 = 1.5 (1); 0.5 &times; 2 = 1.0 (1), fraction now 0.</li>
+                <li class="stepper__step" data-why="Fraction digits come out in order, first digit after the point first, so read top down.">Read top down: 0.6875 = <b>.1011</b>. Answer: <b>10011100.1011</b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> group into hex: 1001 1100 . 1011 = 9C.B. Then 9&times;16 + 12 + 11/16 = 144 + 12 + 0.6875 = 156.6875.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--easy">Basic</span><h3 class="example__title">Example 3: hex to octal through binary</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">Convert (8A9D)<sub>16</sub> to octal. (PYQ 2013 Sem1 Question 1b)</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="Every hex digit is exactly 4 bits, so write each one as 4 bits, leading zeros included.">8 = 1000, A = 1010, 9 = 1001, D = 1101, so 8A9D = 1000 1010 1001 1101.</li>
+                <li class="stepper__step" data-why="Octal digits are 3 bits, grouped from the right of an integer (its radix point).">Regroup in threes from the right: 1 000 101 010 011 101.</li>
+                <li class="stepper__step" data-why="The leftover single bit on the left is padded to 001.">Read each group: 001 = 1, 000 = 0, 101 = 5, 010 = 2, 011 = 3, 101 = 5.</li>
+                <li class="stepper__step" data-why="No arithmetic was needed, only regrouping.">(8A9D)<sub>16</sub> = <b>(105235)<sub>8</sub></b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> both to decimal. 8A9D = 8&times;4096 + 10&times;256 + 9&times;16 + 13 = 35,485. 105235<sub>8</sub> = 32,768 + 0 + 5&times;512 + 2&times;64 + 3&times;8 + 5 = 35,485. They match.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--easy">Basic</span><h3 class="example__title">Example 4: &minus;45 in all three signed forms</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">Write &minus;45 as an 8-bit number in sign-magnitude, 1's complement and 2's complement.</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="Every signed form starts from the positive value written in the full 8 bits.">+45 = 32 + 8 + 4 + 1 = <b>00101101</b>.</li>
+                <li class="stepper__step" data-why="Sign-magnitude only changes the sign bit; the other 7 bits stay as the size.">Sign-magnitude: set the MSB to 1: <b>10101101</b>.</li>
+                <li class="stepper__step" data-why="1's complement of a binary number means subtract each bit from 1, which is the same as inverting it.">1's complement: invert every bit of 00101101: <b>11010010</b>.</li>
+                <li class="stepper__step" data-why="2's complement = 1's complement + 1.">2's complement: 11010010 + 1 = <b>11010011</b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> read 11010011 with the MSB worth &minus;128: &minus;128 + 64 + 16 + 2 + 1 = &minus;45. Also 2<sup>8</sup> &minus; 45 = 211 = D3H = 1101 0011. Both agree.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--medium">Medium</span><h3 class="example__title">Example 5: binary arithmetic, answer in hex</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">Give each answer in hexadecimal: (a) 11101 + 101011, (b) 1110 &times; 110, (c) 110011.10 &minus; 110.11. (PYQ 2018 Sem1 Question 1)</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="Line up the right ends. Columns that reach 2 write 0 and carry 1; three 1s write 1 and carry 1.">(a) 011101 + 101011: from the right, 1+1 = 0 c1; 0+1+1 = 0 c1; 1+0+1 = 0 c1; 1+1+1 = 1 c1; 1+0+1 = 0 c1; 0+1+1 = 0 c1; final carry 1. Sum = 1001000.</li>
+                <li class="stepper__step" data-why="Group 4 bits from the right to get hex digits.">1001000 = 0100 1000 = <b>48H</b>.</li>
+                <li class="stepper__step" data-why="Each 1 in the multiplier gives a copy of 1110 shifted to that bit's place; the 0 gives nothing.">(b) 1110 &times; 110: partial products 0, 11100 (shift 1), 111000 (shift 2). Add: 11100 + 111000 = 1010100.</li>
+                <li class="stepper__step" data-why="Group from the right in fours.">1010100 = 0101 0100 = <b>54H</b>.</li>
+                <li class="stepper__step" data-why="Align the binary points and pad with 0s so both numbers have the same number of places. Taking 1 from 0 borrows from the next column left, turning the 0 into 2.">(c) 110011.10 &minus; 000110.11. From the right: 0 &minus; 1, borrow: 2 &minus; 1 = 1. Next: 1 &minus; 1 &minus; borrow 1, borrow again: 2 &minus; 1 = 1. Point. Then 1 &minus; 0 &minus; borrow 1 = 0; 1 &minus; 1 = 0.</li>
+                <li class="stepper__step" data-why="Two more borrows in a row: each 0 that is borrowed through becomes 2, gives 1 away and passes the borrow on.">Next: 0 &minus; 1, borrow: 2 &minus; 1 = 1; 0 &minus; 0 &minus; borrow 1, borrow: 2 &minus; 1 = 1; 1 &minus; 0 &minus; borrow 1 = 0; 1 &minus; 0 = 1. Difference = 101100.11.</li>
+                <li class="stepper__step" data-why="Group the integer bits left from the point and the fraction bits right from the point, padding the fraction on the right.">101100.11 = 0010 1100 . 1100 = <b>2C.C H</b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> in decimal. (a) 29 + 43 = 72 = 4&times;16 + 8 = 48H. (b) 14 &times; 6 = 84 = 5&times;16 + 4 = 54H. (c) 51.5 &minus; 6.75 = 44.75; 44 = 2&times;16 + 12 = 2CH and 0.75 &times; 16 = 12 = C, so 2C.CH.</p>
+              <div class="callout callout--check"><span class="callout__icon"><i data-icon="search-check"></i></span><p class="callout__title">Check this</p><div class="callout__body"><p>The PYQ answer to part c is written as 2B.C. That is a slip: 2B.C = 43.75, but 51.5 &minus; 6.75 = 44.75 = <b>2C.C</b>. Parts a and b in the PYQ answer are right.</p></div></div>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--medium">Medium</span><h3 class="example__title">Example 6: 2's complement subtraction, both ways round</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">Using 8-bit 2's complement, work out (a) 73 &minus; 45 and (b) 45 &minus; 73.</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="Subtraction is done as addition of the 2's complement, so we need both values and their negatives.">73 = 01001001, 45 = 00101101. &minus;45 = 11010011 (Example 4). &minus;73: invert 01001001 to 10110110, add 1: 10110111.</li>
+                <li class="stepper__step" data-why="A &minus; B becomes A + (&minus;B).">(a) 73 + (&minus;45): 01001001 + 11010011 = 1 00011100.</li>
+                <li class="stepper__step" data-why="In 2's complement the carry out of the MSB is always thrown away. The operands had different signs, so overflow is impossible.">Discard the carry: <b>00011100 = +28</b>.</li>
+                <li class="stepper__step" data-why="Same method; this time there is no carry out.">(b) 45 + (&minus;73): 00101101 + 10110111 = 11100100, no carry.</li>
+                <li class="stepper__step" data-why="MSB 1 means negative. To read the size, take the 2's complement.">MSB = 1, so negative. 2's complement of 11100100: invert 00011011, add 1: 00011100 = 28. Result <b>&minus;28</b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> decimal 73 &minus; 45 = 28 and 45 &minus; 73 = &minus;28. Also read 11100100 with weights: &minus;128 + 64 + 32 + 4 = &minus;28.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--medium">Medium</span><h3 class="example__title">Example 7: 1's complement subtraction with the end-around carry</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">Repeat Example 6 using 8-bit 1's complement: (a) 73 &minus; 45, (b) 45 &minus; 73.</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="In 1's complement, &minus;x is just x with every bit inverted.">&minus;45 = invert 00101101 = 11010010. &minus;73 = invert 01001001 = 10110110.</li>
+                <li class="stepper__step" data-why="Add as plain binary, sign bits included.">(a) 01001001 + 11010010 = 1 00011011.</li>
+                <li class="stepper__step" data-why="In 1's complement the carry out is not thrown away: it is added back into the LSB. Without it the answer would be one too small.">End-around carry: 00011011 + 1 = <b>00011100 = +28</b>.</li>
+                <li class="stepper__step" data-why="No carry out, so there is nothing to add back.">(b) 00101101 + 10110110 = 11100011, no carry.</li>
+                <li class="stepper__step" data-why="MSB 1 means negative; in 1's complement you read the size by inverting.">Invert 11100011: 00011100 = 28, so the result is <b>&minus;28</b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> the answers match Example 6, as they must. And the 1's complement result 11100011 is exactly one less than the 2's complement result 11100100, as it should be for a negative number.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--medium">Medium</span><h3 class="example__title">Example 8: does it overflow?</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">In 8-bit 2's complement, add (a) 100 + 70, (b) (&minus;100) + (&minus;70), (c) 100 + (&minus;70). For each, give the carry into and out of the MSB and say whether it overflows.</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="Write every operand in 8 bits first. Negatives are 256 minus the size.">100 = 01100100, 70 = 01000110, &minus;100 = 10011100, &minus;70 = 10111010.</li>
+                <li class="stepper__step" data-why="The low 7 bits (1100100 + 1000110 = 100 + 70 = 170) pass 127, so a 1 carries into the MSB column; the MSB column is then 0 + 0 + 1 = 1 with no carry out.">(a) 01100100 + 01000110 = 10101010. C<sub>in</sub> = 1, C<sub>out</sub> = 0.</li>
+                <li class="stepper__step" data-why="The carries differ, and two positives gave a negative-looking result.">V = 1 XOR 0 = 1: <b>overflow</b>. 10101010 reads as &minus;86, but 170 is above +127.</li>
+                <li class="stepper__step" data-why="Low 7 bits: 0011100 + 0111010 = 28 + 58 = 86, below 128, so no carry into the MSB; the MSB column is 1 + 1 = 10, so a carry out.">(b) 10011100 + 10111010 = 1 01010110. C<sub>in</sub> = 0, C<sub>out</sub> = 1. V = 1: <b>overflow</b>; it reads +86, but &minus;170 is below &minus;128.</li>
+                <li class="stepper__step" data-why="Different signs can never overflow. The carry out is just the normal discarded carry of 2's complement.">(c) 01100100 + 10111010 = 1 00011110. C<sub>in</sub> = 1, C<sub>out</sub> = 1, V = 0. Discard the carry: <b>00011110 = +30</b>, correct.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> compare each true sum with the range &minus;128 to +127. 170 and &minus;170 are outside it (overflow); 30 is inside (no overflow). The sign rule agrees too: (a) and (b) have same-sign inputs with an other-sign result; (c) has mixed signs.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--medium">Medium</span><h3 class="example__title">Example 9: sign extension before adding</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">A 4-bit register holds &minus;5 in 2's complement. Add it to +20, held in an 8-bit register, giving an 8-bit result.</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="+5 = 0101; invert to 1010 and add 1.">&minus;5 in 4 bits: <b>1011</b>. +20 in 8 bits: <b>00010100</b>.</li>
+                <li class="stepper__step" data-why="An adder needs both numbers in the same width. Padding with 0s would turn the number into 00001011 = +11.">Widen &minus;5 to 8 bits by copying its sign bit (1) into the four new places: <b>11111011</b>.</li>
+                <li class="stepper__step" data-why="Plain binary addition, sign bits included.">00010100 + 11111011 = 1 00001111.</li>
+                <li class="stepper__step" data-why="Different signs: no overflow is possible, and the carry out is discarded.">Discard the carry: <b>00001111 = +15</b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> 20 + (&minus;5) = 15 in decimal. Also 11111011 = &minus;128 + 64 + 32 + 16 + 8 + 2 + 1 = &minus;5, so the extension kept the value. With zero padding instead you would get 20 + 11 = 31, which is wrong.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--medium">Medium</span><h3 class="example__title">Example 10: binary to Gray and back</h3></div>
+            <div class="example__body stepper" data-stepper data-target="b2g-fig">
+              <p class="example__q">(a) Convert binary 1011 to Gray code. (b) Convert Gray code 1011 to binary.</p>
+              <figure class="diagram diagram--mid">
+                <svg class="dg" id="b2g-fig" viewBox="0 0 400 210" role="img" aria-label="Binary 1011 converted to Gray code 1110. The first Gray bit copies the first binary bit; each later Gray bit is the XOR of two neighbouring binary bits.">
+<text class="dg-small" x="6" y="52">Binary</text><text class="dg-small" x="6" y="178">Gray</text>
+<g data-part="b0"><rect class="dg-part" x="98" y="24" width="44" height="44" rx="8"/><text class="dg-mono" x="120" y="52" text-anchor="middle">1</text></g>
+<g data-part="b1"><rect class="dg-part" x="168" y="24" width="44" height="44" rx="8"/><text class="dg-mono" x="190" y="52" text-anchor="middle">0</text></g>
+<g data-part="b2"><rect class="dg-part" x="238" y="24" width="44" height="44" rx="8"/><text class="dg-mono" x="260" y="52" text-anchor="middle">1</text></g>
+<g data-part="b3"><rect class="dg-part" x="308" y="24" width="44" height="44" rx="8"/><text class="dg-mono" x="330" y="52" text-anchor="middle">1</text></g>
+<g data-part="g0"><path class="dg-wire" d="M120 68V150"/><text class="dg-small" x="112" y="114" text-anchor="end">copy</text>
+<rect class="dg-part dg-part--accent" x="98" y="150" width="44" height="44" rx="8"/><text class="dg-mono dg-ink" x="120" y="178" text-anchor="middle">1</text></g>
+<g data-part="g1"><path class="dg-wire" d="M120 68L166 100M190 68L182 100M174 126L190 150"/><rect class="dg-part dg-part--soft" x="154" y="100" width="40" height="26" rx="8"/><text class="dg-small" x="174" y="118" text-anchor="middle">XOR</text>
+<rect class="dg-part dg-part--accent" x="168" y="150" width="44" height="44" rx="8"/><text class="dg-mono dg-ink" x="190" y="178" text-anchor="middle">1</text></g>
+<g data-part="g2"><path class="dg-wire" d="M190 68L236 100M260 68L252 100M244 126L260 150"/><rect class="dg-part dg-part--soft" x="224" y="100" width="40" height="26" rx="8"/><text class="dg-small" x="244" y="118" text-anchor="middle">XOR</text>
+<rect class="dg-part dg-part--accent" x="238" y="150" width="44" height="44" rx="8"/><text class="dg-mono dg-ink" x="260" y="178" text-anchor="middle">1</text></g>
+<g data-part="g3"><path class="dg-wire" d="M260 68L306 100M330 68L322 100M314 126L330 150"/><rect class="dg-part dg-part--soft" x="294" y="100" width="40" height="26" rx="8"/><text class="dg-small" x="314" y="118" text-anchor="middle">XOR</text>
+<rect class="dg-part dg-part--accent" x="308" y="150" width="44" height="44" rx="8"/><text class="dg-mono dg-ink" x="330" y="178" text-anchor="middle">0</text></g>
+</svg>
+              </figure>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-on="b0 g0" data-why="The MSB of a Gray code is always the same as the MSB of the binary number.">(a) G<sub>3</sub> = B<sub>3</sub> = <b>1</b>.</li>
+                <li class="stepper__step" data-on="b0 b1 g1" data-why="Each later Gray bit is 1 when the two neighbouring binary bits differ.">G<sub>2</sub> = B<sub>3</sub> XOR B<sub>2</sub> = 1 XOR 0 = <b>1</b>.</li>
+                <li class="stepper__step" data-on="b1 b2 g2" data-why="0 and 1 differ, so XOR gives 1.">G<sub>1</sub> = B<sub>2</sub> XOR B<sub>1</sub> = 0 XOR 1 = <b>1</b>.</li>
+                <li class="stepper__step" data-on="b2 b3 g3" data-why="1 and 1 are the same, so XOR gives 0.">G<sub>0</sub> = B<sub>1</sub> XOR B<sub>0</sub> = 1 XOR 1 = <b>0</b>. Gray = <b>1110</b>.</li>
+                <li class="stepper__step" data-on="" data-why="Going back, the MSB is copied again.">(b) Gray 1011 to binary: B<sub>3</sub> = G<sub>3</sub> = <b>1</b>.</li>
+                <li class="stepper__step" data-on="" data-why="Each new binary bit is the binary bit just written XOR the next Gray bit, not the previous Gray bit.">B<sub>2</sub> = B<sub>3</sub> XOR G<sub>2</sub> = 1 XOR 0 = <b>1</b>; B<sub>1</sub> = B<sub>2</sub> XOR G<sub>1</sub> = 1 XOR 1 = <b>0</b>.</li>
+                <li class="stepper__step" data-on="" data-why="Last bit, same rule.">B<sub>0</sub> = B<sub>1</sub> XOR G<sub>0</sub> = 0 XOR 1 = <b>1</b>. Binary = <b>1101</b> (13).</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> use the Gray table in the notes. Binary 1011 is 11, and the Gray code for 11 is 1110. Gray 1011 is listed against 13 = 1101. For (b) the counting shortcut also works: in 1011, the 1s seen so far are 1, 1, 2, 3 (odd, odd, even, odd), giving 1, 1, 0, 1.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--medium">Medium</span><h3 class="example__title">Example 11: Excess-3 addition and the 9's complement</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">Add 25 and 37 in Excess-3, then use the code to find the 9's complement of the answer.</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="Each digit is coded separately as digit + 3.">25 = 0101 1000 (2 + 3 = 5, 5 + 3 = 8). 37 = 0110 1010 (3 + 3 = 6, 7 + 3 = 10).</li>
+                <li class="stepper__step" data-why="Add the units digits first, as 4-bit binary.">Units: 1000 + 1010 = 1 0010: a carry out.</li>
+                <li class="stepper__step" data-why="With a carry, the 4 bits lost 16, so add 3 back to make the digit an Excess-3 code again.">Carry, so add 0011: 0010 + 0011 = <b>0101</b> (the code for 2). Send the carry left.</li>
+                <li class="stepper__step" data-why="The tens digits plus the carry from the units.">Tens: 0101 + 0110 + 1 = 1100, no carry out.</li>
+                <li class="stepper__step" data-why="With no carry, the sum holds an extra 3, so take 0011 off.">No carry, so subtract 0011: 1100 &minus; 0011 = <b>1001</b> (the code for 6). Result: 1001 0101 = <b>62</b>.</li>
+                <li class="stepper__step" data-why="Excess-3 is self-complementing: inverting every bit gives the code of 9 minus each digit.">Invert 1001 0101: 0110 1010 = digits 3 and 7, so the 9's complement of 62 is <b>37</b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> decimal 25 + 37 = 62, whose Excess-3 code is (6 + 3)(2 + 3) = 1001 0101. And 99 &minus; 62 = 37, matching the inverted code.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--hard">Hard</span><h3 class="example__title">Example 12: base 12 to base 7</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">Convert (AB5.7)<sub>12</sub> to base 7, stopping at 3 places after the point. (PYQ 2013 Sem1 Question 1d)</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="Neither base is a power of 2, so there is no grouping shortcut; go through decimal. In base 12, A = 10 and B = 11, and the weights are 144, 12, 1.">Integer part: 10&times;144 + 11&times;12 + 5 = 1440 + 132 + 5 = <b>1577</b>.</li>
+                <li class="stepper__step" data-why="The first place after the point is worth 12^-1.">Fraction part: 7 &times; 12<sup>&minus;1</sup> = 7/12 = <b>0.58333...</b></li>
+                <li class="stepper__step" data-why="Repeated division by the new base gives the integer digits as remainders.">1577 &divide; 7 = 225 r 2; 225 &divide; 7 = 32 r 1; 32 &divide; 7 = 4 r 4; 4 &divide; 7 = 0 r 4.</li>
+                <li class="stepper__step" data-why="The first remainder is the lowest digit, so read bottom up.">Integer digits, bottom up: <b>4412</b>.</li>
+                <li class="stepper__step" data-why="Repeated multiplication by 7 gives the fraction digits. Working with 7/12 exactly avoids rounding errors.">7/12 &times; 7 = 49/12 = 4 + 1/12 (digit 4); 1/12 &times; 7 = 7/12 (digit 0); 7/12 &times; 7 = 4 + 1/12 (digit 4).</li>
+                <li class="stepper__step" data-why="Fraction digits are read top down. The pattern 40 repeats forever, so 3 places means truncating.">(AB5.7)<sub>12</sub> = <b>(4412.404)<sub>7</sub></b>, truncated.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> convert back. 4&times;343 + 4&times;49 + 1&times;7 + 2 = 1372 + 196 + 7 + 2 = 1577. And 0.404<sub>7</sub> = 4/7 + 0 + 4/343 = 0.5831, just under 0.5833 because the answer was cut off after 3 places.</p>
+              <div class="callout callout--check"><span class="callout__icon"><i data-icon="search-check"></i></span><p class="callout__title">Check this</p><div class="callout__body"><p>Your PYQ answer gives <b>3362.404</b>. The fraction .404 is right, but the integer part is not: 3362<sub>7</sub> = 3&times;343 + 3&times;49 + 6&times;7 + 2 = 1220, not 1577. The correct answer is <b>4412.404</b> in base 7.</p></div></div>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--hard">Hard</span><h3 class="example__title">Example 13: BCD addition with two corrections</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">Add 59 and 67 in BCD.</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="BCD codes each decimal digit as its own 4-bit binary number.">59 = 0101 1001; 67 = 0110 0111.</li>
+                <li class="stepper__step" data-why="Add the units digits as 4-bit binary.">Units: 1001 + 0111 = 1 0000 (16). The low 4 bits 0000 look valid, but there was a carry out of the group.</li>
+                <li class="stepper__step" data-why="A carry out of 4 bits means the true sum was 16 to 19, which is past 9, so the digit needs the +6 correction.">Correct the units: 0000 + 0110 = <b>0110</b> (6), and carry 1 to the tens.</li>
+                <li class="stepper__step" data-why="Tens digits plus the decimal carry.">Tens: 0101 + 0110 + 1 = 1100 (12).</li>
+                <li class="stepper__step" data-why="1100 is one of the six invalid BCD patterns, so add 6.">1100 is more than 9: 1100 + 0110 = 1 0010. Tens digit <b>0010</b> (2), carry 1.</li>
+                <li class="stepper__step" data-why="The final carry becomes a new hundreds digit.">Hundreds: <b>0001</b>. Result: <b>0001 0010 0110 = 126</b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> 59 + 67 = 126 in decimal, and the BCD of 126 is 0001 0010 0110. Every digit group is 1001 or less, so the result is valid BCD.</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--hard">Hard</span><h3 class="example__title">Example 14: build a 12-bit Hamming code word</h3></div>
+            <div class="example__body stepper" data-stepper data-target="ham-enc">
+              <p class="example__q">Encode the 8-bit data 1100 0100 as a Hamming code word using even parity. (PYQ 2015 Sem1 Question 2a)</p>
+              <figure class="diagram diagram--mid">
+                <svg class="dg" id="ham-enc" viewBox="0 0 400 250" role="img" aria-label="The 12-bit even-parity Hamming code word for data 11000100, in two rows: positions 1 to 12 hold 0 0 1 1 1 0 0 1 0 1 0 0, with parity bits P1 = 0, P2 = 0, P4 = 1, P8 = 1.">
+<g data-part="h1"><text class="dg-small" x="35" y="16" text-anchor="middle">1</text><rect class="dg-part dg-part--accent" x="8" y="24" width="54" height="44" rx="8"/><text class="dg-mono dg-ink" x="35" y="52" text-anchor="middle">0</text>
+<text class="dg-small" x="35" y="88" text-anchor="middle">P1</text>
+<text class="dg-mono dg-small" x="35" y="108" text-anchor="middle">0001</text></g>
+<g data-part="h2"><text class="dg-small" x="101" y="16" text-anchor="middle">2</text><rect class="dg-part dg-part--accent" x="74" y="24" width="54" height="44" rx="8"/><text class="dg-mono dg-ink" x="101" y="52" text-anchor="middle">0</text>
+<text class="dg-small" x="101" y="88" text-anchor="middle">P2</text>
+<text class="dg-mono dg-small" x="101" y="108" text-anchor="middle">0010</text></g>
+<g data-part="h3"><text class="dg-small" x="167" y="16" text-anchor="middle">3</text><rect class="dg-part" x="140" y="24" width="54" height="44" rx="8"/><text class="dg-mono" x="167" y="52" text-anchor="middle">1</text>
+<text class="dg-small" x="167" y="88" text-anchor="middle">D3</text>
+<text class="dg-mono dg-small" x="167" y="108" text-anchor="middle">0011</text></g>
+<g data-part="h4"><text class="dg-small" x="233" y="16" text-anchor="middle">4</text><rect class="dg-part dg-part--accent" x="206" y="24" width="54" height="44" rx="8"/><text class="dg-mono dg-ink" x="233" y="52" text-anchor="middle">1</text>
+<text class="dg-small" x="233" y="88" text-anchor="middle">P4</text>
+<text class="dg-mono dg-small" x="233" y="108" text-anchor="middle">0100</text></g>
+<g data-part="h5"><text class="dg-small" x="299" y="16" text-anchor="middle">5</text><rect class="dg-part" x="272" y="24" width="54" height="44" rx="8"/><text class="dg-mono" x="299" y="52" text-anchor="middle">1</text>
+<text class="dg-small" x="299" y="88" text-anchor="middle">D5</text>
+<text class="dg-mono dg-small" x="299" y="108" text-anchor="middle">0101</text></g>
+<g data-part="h6"><text class="dg-small" x="365" y="16" text-anchor="middle">6</text><rect class="dg-part" x="338" y="24" width="54" height="44" rx="8"/><text class="dg-mono" x="365" y="52" text-anchor="middle">0</text>
+<text class="dg-small" x="365" y="88" text-anchor="middle">D6</text>
+<text class="dg-mono dg-small" x="365" y="108" text-anchor="middle">0110</text></g>
+<g data-part="h7"><text class="dg-small" x="35" y="141" text-anchor="middle">7</text><rect class="dg-part" x="8" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="35" y="177" text-anchor="middle">0</text>
+<text class="dg-small" x="35" y="213" text-anchor="middle">D7</text>
+<text class="dg-mono dg-small" x="35" y="233" text-anchor="middle">0111</text></g>
+<g data-part="h8"><text class="dg-small" x="101" y="141" text-anchor="middle">8</text><rect class="dg-part dg-part--accent" x="74" y="149" width="54" height="44" rx="8"/><text class="dg-mono dg-ink" x="101" y="177" text-anchor="middle">1</text>
+<text class="dg-small" x="101" y="213" text-anchor="middle">P8</text>
+<text class="dg-mono dg-small" x="101" y="233" text-anchor="middle">1000</text></g>
+<g data-part="h9"><text class="dg-small" x="167" y="141" text-anchor="middle">9</text><rect class="dg-part" x="140" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="167" y="177" text-anchor="middle">0</text>
+<text class="dg-small" x="167" y="213" text-anchor="middle">D9</text>
+<text class="dg-mono dg-small" x="167" y="233" text-anchor="middle">1001</text></g>
+<g data-part="h10"><text class="dg-small" x="233" y="141" text-anchor="middle">10</text><rect class="dg-part" x="206" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="233" y="177" text-anchor="middle">1</text>
+<text class="dg-small" x="233" y="213" text-anchor="middle">D10</text>
+<text class="dg-mono dg-small" x="233" y="233" text-anchor="middle">1010</text></g>
+<g data-part="h11"><text class="dg-small" x="299" y="141" text-anchor="middle">11</text><rect class="dg-part" x="272" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="299" y="177" text-anchor="middle">0</text>
+<text class="dg-small" x="299" y="213" text-anchor="middle">D11</text>
+<text class="dg-mono dg-small" x="299" y="233" text-anchor="middle">1011</text></g>
+<g data-part="h12"><text class="dg-small" x="365" y="141" text-anchor="middle">12</text><rect class="dg-part" x="338" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="365" y="177" text-anchor="middle">0</text>
+<text class="dg-small" x="365" y="213" text-anchor="middle">D12</text>
+<text class="dg-mono dg-small" x="365" y="233" text-anchor="middle">1100</text></g>
+</svg>
+              </figure>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-on="" data-why="p checks give 2^p patterns: one for no error and one for each of the m + p positions.">m = 8. Try p = 3: 2<sup>3</sup> = 8, but 8 + 3 + 1 = 12, too few. p = 4: 16 &ge; 13. So <b>4 parity bits</b> and a 12-bit word.</li>
+                <li class="stepper__step" data-on="h1 h2 h4 h8" data-why="Parity bits always sit at the powers of 2.">Parity bits go in positions 1, 2, 4, 8.</li>
+                <li class="stepper__step" data-on="h3 h5 h6 h7 h9 h10 h11 h12" data-why="The data fills the remaining positions in order, starting at position 3.">Data 1, 1, 0, 0, 0, 1, 0, 0 goes into positions 3, 5, 6, 7, 9, 10, 11, 12.</li>
+                <li class="stepper__step" data-on="h1 h3 h5 h7 h9 h11" data-why="Even parity: P1 makes the number of 1s in its group even. The data already has two 1s here.">P1 checks 3, 5, 7, 9, 11 = 1, 1, 0, 0, 0: two 1s, even, so <b>P1 = 0</b>.</li>
+                <li class="stepper__step" data-on="h2 h3 h6 h7 h10 h11" data-why="Two 1s is already even, so P2 adds nothing.">P2 checks 3, 6, 7, 10, 11 = 1, 0, 0, 1, 0: two 1s, so <b>P2 = 0</b>.</li>
+                <li class="stepper__step" data-on="h4 h5 h6 h7 h12" data-why="One 1 is odd, so P4 must be 1 to make the group even.">P4 checks 5, 6, 7, 12 = 1, 0, 0, 0: one 1, so <b>P4 = 1</b>.</li>
+                <li class="stepper__step" data-on="h8 h9 h10 h11 h12" data-why="Position 10 holds the only 1 in this group, so P8 = 1.">P8 checks 9, 10, 11, 12 = 0, 1, 0, 0: one 1, so <b>P8 = 1</b>.</li>
+                <li class="stepper__step" data-on="h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12" data-why="Write positions 1 to 12 left to right.">Code word: <b>0 0 1 1 1 0 0 1 0 1 0 0 = 001110010100</b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> run the receiver's check on the word. Group 1 (positions 1, 3, 5, 7, 9, 11) = 0, 1, 1, 0, 0, 0: even. Group 2 (2, 3, 6, 7, 10, 11) = 0, 1, 0, 0, 1, 0: even. Group 4 (4, 5, 6, 7, 12) = 1, 1, 0, 0, 0: even. Group 8 (8 to 12) = 1, 0, 1, 0, 0: even. Syndrome 0000, so it is a valid code word. (With odd parity every parity bit flips: 111010000100.)</p>
+            </div>
+          </article>
+
+          <article class="example">
+            <div class="example__head"><span class="tag tag--hard">Hard</span><h3 class="example__title">Example 15: find and fix the flipped bit</h3></div>
+            <div class="example__body stepper" data-stepper data-target="ham-dec">
+              <p class="example__q">The 12-bit even-parity word 001100010100 arrives. Find the syndrome, correct the error, and recover the data.</p>
+              <figure class="diagram diagram--mid">
+                <svg class="dg" id="ham-dec" viewBox="0 0 400 250" role="img" aria-label="A received 12-bit word in two rows: positions 1 to 12 hold 0 0 1 1 0 0 0 1 0 1 0 0, checked with even parity. Position 5 is in error.">
+<g data-part="h1"><text class="dg-small" x="35" y="16" text-anchor="middle">1</text><rect class="dg-part dg-part--accent" x="8" y="24" width="54" height="44" rx="8"/><text class="dg-mono dg-ink" x="35" y="52" text-anchor="middle">0</text>
+<text class="dg-small" x="35" y="88" text-anchor="middle">P1</text>
+<text class="dg-mono dg-small" x="35" y="108" text-anchor="middle">0001</text></g>
+<g data-part="h2"><text class="dg-small" x="101" y="16" text-anchor="middle">2</text><rect class="dg-part dg-part--accent" x="74" y="24" width="54" height="44" rx="8"/><text class="dg-mono dg-ink" x="101" y="52" text-anchor="middle">0</text>
+<text class="dg-small" x="101" y="88" text-anchor="middle">P2</text>
+<text class="dg-mono dg-small" x="101" y="108" text-anchor="middle">0010</text></g>
+<g data-part="h3"><text class="dg-small" x="167" y="16" text-anchor="middle">3</text><rect class="dg-part" x="140" y="24" width="54" height="44" rx="8"/><text class="dg-mono" x="167" y="52" text-anchor="middle">1</text>
+<text class="dg-small" x="167" y="88" text-anchor="middle">D3</text>
+<text class="dg-mono dg-small" x="167" y="108" text-anchor="middle">0011</text></g>
+<g data-part="h4"><text class="dg-small" x="233" y="16" text-anchor="middle">4</text><rect class="dg-part dg-part--accent" x="206" y="24" width="54" height="44" rx="8"/><text class="dg-mono dg-ink" x="233" y="52" text-anchor="middle">1</text>
+<text class="dg-small" x="233" y="88" text-anchor="middle">P4</text>
+<text class="dg-mono dg-small" x="233" y="108" text-anchor="middle">0100</text></g>
+<g data-part="h5"><text class="dg-small" x="299" y="16" text-anchor="middle">5</text><rect class="dg-part" x="272" y="24" width="54" height="44" rx="8"/><text class="dg-mono" x="299" y="52" text-anchor="middle">0</text>
+<text class="dg-small" x="299" y="88" text-anchor="middle">D5</text>
+<text class="dg-mono dg-small" x="299" y="108" text-anchor="middle">0101</text></g>
+<g data-part="h6"><text class="dg-small" x="365" y="16" text-anchor="middle">6</text><rect class="dg-part" x="338" y="24" width="54" height="44" rx="8"/><text class="dg-mono" x="365" y="52" text-anchor="middle">0</text>
+<text class="dg-small" x="365" y="88" text-anchor="middle">D6</text>
+<text class="dg-mono dg-small" x="365" y="108" text-anchor="middle">0110</text></g>
+<g data-part="h7"><text class="dg-small" x="35" y="141" text-anchor="middle">7</text><rect class="dg-part" x="8" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="35" y="177" text-anchor="middle">0</text>
+<text class="dg-small" x="35" y="213" text-anchor="middle">D7</text>
+<text class="dg-mono dg-small" x="35" y="233" text-anchor="middle">0111</text></g>
+<g data-part="h8"><text class="dg-small" x="101" y="141" text-anchor="middle">8</text><rect class="dg-part dg-part--accent" x="74" y="149" width="54" height="44" rx="8"/><text class="dg-mono dg-ink" x="101" y="177" text-anchor="middle">1</text>
+<text class="dg-small" x="101" y="213" text-anchor="middle">P8</text>
+<text class="dg-mono dg-small" x="101" y="233" text-anchor="middle">1000</text></g>
+<g data-part="h9"><text class="dg-small" x="167" y="141" text-anchor="middle">9</text><rect class="dg-part" x="140" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="167" y="177" text-anchor="middle">0</text>
+<text class="dg-small" x="167" y="213" text-anchor="middle">D9</text>
+<text class="dg-mono dg-small" x="167" y="233" text-anchor="middle">1001</text></g>
+<g data-part="h10"><text class="dg-small" x="233" y="141" text-anchor="middle">10</text><rect class="dg-part" x="206" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="233" y="177" text-anchor="middle">1</text>
+<text class="dg-small" x="233" y="213" text-anchor="middle">D10</text>
+<text class="dg-mono dg-small" x="233" y="233" text-anchor="middle">1010</text></g>
+<g data-part="h11"><text class="dg-small" x="299" y="141" text-anchor="middle">11</text><rect class="dg-part" x="272" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="299" y="177" text-anchor="middle">0</text>
+<text class="dg-small" x="299" y="213" text-anchor="middle">D11</text>
+<text class="dg-mono dg-small" x="299" y="233" text-anchor="middle">1011</text></g>
+<g data-part="h12"><text class="dg-small" x="365" y="141" text-anchor="middle">12</text><rect class="dg-part" x="338" y="149" width="54" height="44" rx="8"/><text class="dg-mono" x="365" y="177" text-anchor="middle">0</text>
+<text class="dg-small" x="365" y="213" text-anchor="middle">D12</text>
+<text class="dg-mono dg-small" x="365" y="233" text-anchor="middle">1100</text></g>
+</svg>
+              </figure>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-on="h1 h3 h5 h7 h9 h11" data-why="When checking, count the parity bit too. An odd count fails an even-parity check.">C1: positions 1, 3, 5, 7, 9, 11 = 0, 1, 0, 0, 0, 0: one 1, odd, so <b>C1 = 1</b>.</li>
+                <li class="stepper__step" data-on="h2 h3 h6 h7 h10 h11" data-why="Two 1s is even, so this check passes.">C2: positions 2, 3, 6, 7, 10, 11 = 0, 1, 0, 0, 1, 0: two 1s, so <b>C2 = 0</b>.</li>
+                <li class="stepper__step" data-on="h4 h5 h6 h7 h12" data-why="One 1 is odd: this check fails.">C4: positions 4, 5, 6, 7, 12 = 1, 0, 0, 0, 0: one 1, so <b>C4 = 1</b>.</li>
+                <li class="stepper__step" data-on="h8 h9 h10 h11 h12" data-why="Two 1s: this check passes.">C8: positions 8, 9, 10, 11, 12 = 1, 0, 1, 0, 0: two 1s, so <b>C8 = 0</b>.</li>
+                <li class="stepper__step" data-on="h5" data-why="The syndrome, read as a binary number, is the position of the single wrong bit.">Syndrome C8 C4 C2 C1 = 0101 = <b>5</b>. Position 5 is wrong.</li>
+                <li class="stepper__step" data-on="h3 h5 h6 h7 h9 h10 h11 h12" data-why="Flip the bad bit, then read the data from the non-parity positions in order.">Flip position 5 from 0 to 1: 001110010100. Data at 3, 5, 6, 7, 9, 10, 11, 12 = <b>11000100</b>.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> position 5 = 0101 is checked by P1 and P4 only, and exactly C1 and C4 failed. The corrected word is the code word from Example 14, whose checks all pass. (The same idea answers PYQ 2015 Question 2b: C8 C4 C2 C1 = 1010 means position 10.)</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4 Pitfalls -->
+      <section class="section section--pitfalls" id="pitfalls" data-section="pitfalls">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="triangle-alert"></i></span><h2 class="section__title">Pitfalls and exam traps</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Grouping a fraction from the wrong end</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"11.01 in hex: the fraction .01 pads to .0001, so the answer is 3.1H."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>Group outwards from the point and pad on the <b>right</b> of a fraction: .01 becomes .0100 = .4, so 11.01 = <b>3.4H</b> (3.25 = 3 + 4/16).</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> for integers you pad on the left, so the hand pads on the left again out of habit. Leading zeros change nothing in an integer, but in a fraction they shift every bit.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Reading the digits in the wrong order</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"13 &divide; 2 gives remainders 1, 0, 1, 1, so 13 = 1011." Or "0.6875 gives digits 1, 0, 1, 1, read upwards: .1101."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>Remainders are read <b>bottom up</b>: 13 = 1101. Fraction digits are read <b>top down</b>: 0.6875 = .1011.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> the two halves use opposite reading orders. The first remainder is the LSB (furthest from the point on the integer side); the first fraction digit sits right next to the point.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>1's complement written as the 2's complement</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"The 8-bit 2's complement of 00101101 is 11010010."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>Invert, <b>then add 1</b>: 11010010 + 1 = <b>11010011</b>. Or copy up to the first 1 from the right and invert the rest.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> inverting feels like the whole job, and MCQs always list the 1's complement as a distractor.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Complementing before writing the full width</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"&minus;5 in 8-bit 2's complement: 5 = 101, invert 010, add 1: 011."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>Write 5 in all 8 bits first: 00000101, invert 11111010, add 1: <b>11111011</b>.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> leading zeros look like nothing, but each one becomes a 1 when inverted. The sign bit only appears once the full width is written.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Carry is not overflow</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"0111 + 1110 = 1 0101: there is a carry out, so it overflowed."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>(+7) + (&minus;2) = +5 = 0101 is correct; the carry is discarded. Overflow is C<sub>in</sub> XOR C<sub>out</sub> = 1 XOR 1 = 0. And 0110 + 0101 = 1011 overflows with no carry at all.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> in everyday speech "it carried out of the top" sounds like "too big". That is true for unsigned numbers only.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Sign-extending with zeros</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"4-bit 1011 (&minus;5) in 8 bits is 00001011."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>Copy the sign bit: <b>11111011</b> = &minus;5. 00001011 is +11.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> zero padding is right for unsigned numbers and for decimal, so it feels natural. For signed numbers it silently changes the sign.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Forgetting the end-around carry</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"1's complement 73 &minus; 45: 01001001 + 11010010 = 1 00011011; drop the carry: 27."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>Add the carry back into the LSB: 00011011 + 1 = 00011100 = <b>28</b>.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> the 2's complement rule (discard the carry) is the one practised most, and it gets used for 1's complement too. The answer comes out exactly one too small.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>BCD treated as binary</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"25 in BCD is 11001." Or "8 + 9 in BCD = 1 0001, and 0001 is a valid digit, so no correction."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>25 = <b>0010 0101</b>, one group per digit. 8 + 9 carried out of the 4 bits, so add 0110: 0001 + 0110 = 0111, giving <b>0001 0111</b> = 17.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> students check only for "more than 9" and forget the second trigger, a carry out of the group.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Excess-3 correction the wrong way round</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"2 + 3 in XS-3: 0101 + 0110 = 1011, no carry, so add 0011: 1110."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>No carry means <b>subtract</b> 0011: 1011 &minus; 0011 = <b>1000</b>, the XS-3 code for 5. Add 0011 only when there <b>is</b> a carry.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> BCD's rule is "add 6 when it goes wrong", so "add 3" feels like the XS-3 version. Here the no-carry case is the common one and it needs a subtraction.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Gray to binary with the wrong XOR</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"Gray 1011 to binary: XOR neighbouring Gray bits: 1, 1&oplus;0, 0&oplus;1, 1&oplus;1 = 1110."</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>XOR the <b>binary bit you just wrote</b> with the next Gray bit: 1, 1&oplus;0 = 1, 1&oplus;1 = 0, 0&oplus;1 = 1, giving <b>1101</b>.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> the binary-to-Gray rule (XOR neighbours) is easy and symmetric-looking, so it gets reused backwards. It only works one way.</p>
+          </div>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Miscounting a Hamming parity group</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>"For data 11000100, P1 = 1 and P8 = 0" (the slip in the 2015 PYQ answer).</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>List the positions, write the bit at each, then count. P1: positions 3, 5, 7, 9, 11 hold 1, 1, 0, 0, 0 (two 1s), so P1 = 0. P8: positions 9 to 12 hold 0, 1, 0, 0 (one 1), so P8 = 1.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> the data bits are written as one string, but they live at scattered positions. Counting straight from the string, instead of from the numbered positions, picks up the wrong bits.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 MCQ speed hacks -->
+      <section class="section section--hacks" id="hacks" data-section="hacks">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="zap"></i></span><h2 class="section__title">MCQ speed hacks</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="grid-cards">
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>2's complement in one pass</button>
+              <div class="reveal__a"><p>From the right, copy every bit up to and including the first 1, then invert everything to its left. 00101<b>100</b> becomes 11010<b>100</b>.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: you need the 1's complement (no copying at all, invert every bit), or the number is the most negative value, 1000...0, whose 2's complement is itself.</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>Read a negative without converting</button>
+              <div class="reveal__a"><p>Give the MSB a negative weight and add: 1101 = &minus;8 + 4 + 1 = &minus;3; 11010110 = &minus;128 + 64 + 16 + 4 + 2 = &minus;42.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: the pattern is sign-magnitude or 1's complement. Then 1101 is &minus;5 or &minus;2.</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>Ranges at a glance</button>
+              <div class="reveal__a"><p>8 bits: unsigned 0 to 255; sign-magnitude and 1's &minus;127 to +127; 2's &minus;128 to +127. 16-bit 2's: &minus;32,768 to +32,767. The negative side of 2's complement is always one bigger.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: the question asks how many <b>patterns</b> rather than values. Sign-magnitude has 256 patterns but only 255 different values (two zeros).</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>Overflow in one look</button>
+              <div class="reveal__a"><p>Look only at the three sign bits: if the two operands share a sign and the result's sign differs, it overflowed. Mixed signs never overflow.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: the question is a subtraction. Turn A &minus; B into A + (&minus;B) first; then a positive minus a negative can overflow.</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>Odd or even from the last digit</button>
+              <div class="reveal__a"><p>A binary integer is odd exactly when its LSB is 1, and an octal or hex integer is odd when its last digit is odd. Cross out options with the wrong parity before calculating: 75 must end in 1 in binary and in an odd digit in hex (4BH).</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: the number has a fraction, or it is a code such as Gray (Gray 0010 is 3, an odd number with LSB 0).</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>Hex and binary by 8, 4, 2, 1</button>
+              <div class="reveal__a"><p>Each hex digit is a nibble with weights 8, 4, 2, 1: B = 8 + 2 + 1 = 1011, 6 = 4 + 2 = 0110. No division needed in either direction.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: the number has a fraction and you group from the left end of the whole string. Always group outwards from the point.</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>Spot invalid BCD instantly</button>
+              <div class="reveal__a"><p>A BCD digit is invalid if its first bit is 1 and either of the middle bits is 1: patterns 101x and 11xx (10 to 15). So 1000 and 1001 are the only valid digits starting with 1.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: the code is Excess-3. Its unused patterns are 0000, 0001, 0010, 1101, 1110 and 1111.</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>Hamming parity bits from a table</button>
+              <div class="reveal__a"><p>Data bits up to 4 need 3 parity bits; 5 to 11 need 4; 12 to 26 need 5; 27 to 57 need 6. Each limit is 2<sup>p</sup> &minus; p &minus; 1.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: the question wants double-error detection as well (SEC-DED). That needs one extra overall parity bit.</p></div></div>
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>Binary to Gray in one line</button>
+              <div class="reveal__a"><p>Write the number, write it again shifted one place right, and XOR the two lines: 1011 XOR 0101 = 1110.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: going from Gray to binary. That direction needs the running XOR of everything written so far, not a single shift.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 Relations map -->
+      <section class="section section--relations" id="relations" data-section="relations">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="network"></i></span><h2 class="section__title">Relations map</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div data-relmap><script type="application/json">
+{"viewBox":"0 0 720 460","nodes":[
+ {"id":"pos","label":"Place values","x":120,"y":60,"color":"cyan","note":"Every base works the same way: each digit times a power of the base."},
+ {"id":"grp","label":"Octal and hex","x":360,"y":60,"color":"yellow","note":"Shorthand for binary: 3 bits per octal digit, 4 bits per hex digit."},
+ {"id":"comp","label":"Complements","x":600,"y":60,"color":"orange","note":"r's complement = r^n minus N; (r - 1)'s complement = r^n - 1 minus N."},
+ {"id":"tc","label":"2's complement","x":120,"y":180,"color":"tomato","note":"How CPUs store signed integers: one zero, range -2^(n-1) to 2^(n-1) - 1."},
+ {"id":"ovf","label":"Overflow","x":360,"y":180,"color":"magenta","note":"A signed result outside the range; V = carry in XOR carry out of the MSB."},
+ {"id":"bcd","label":"BCD and Excess-3","x":590,"y":180,"color":"mint","note":"Decimal digits coded 4 bits at a time; +6 correction in BCD, +3 or -3 in Excess-3."},
+ {"id":"gray","label":"Gray code","x":200,"y":300,"color":"lime","note":"Consecutive values differ in one bit; built by reflection or by XOR."},
+ {"id":"ham","label":"Hamming code","x":500,"y":300,"color":"cobalt","note":"Parity bits at powers of 2; the failed checks spell the error position."},
+ {"id":"km","label":"K-maps","x":90,"y":410,"color":"lilac","later":true},
+ {"id":"xor","label":"XOR gates","x":270,"y":410,"color":"lilac","later":true},
+ {"id":"add","label":"Adder circuits","x":460,"y":410,"color":"lilac","later":true},
+ {"id":"flags","label":"CPU flags","x":640,"y":410,"color":"lilac","later":true}],
+"links":[
+ {"a":"pos","b":"grp","text":"Octal and hex are just binary read 3 or 4 bits at a time, because 8 = 2^3 and 16 = 2^4."},
+ {"a":"pos","b":"comp","text":"The r's complement is just the distance from N up to r^n, the next power of the base."},
+ {"a":"comp","b":"tc","text":"2's complement is just the r's complement with r = 2: the 1's complement plus 1."},
+ {"a":"tc","b":"ovf","text":"Overflow is just 2's complement arithmetic running off the end of its fixed range: same-sign inputs, other-sign result."},
+ {"a":"pos","b":"bcd","text":"BCD is just binary applied to one decimal digit at a time, 4 bits per digit."},
+ {"a":"comp","b":"bcd","text":"Excess-3 is just BCD plus 3, which turns the 9's complement into a plain bit inversion."},
+ {"a":"pos","b":"gray","text":"Gray code is just binary with each bit XORed with its left neighbour, so one bit changes per step."},
+ {"a":"pos","b":"ham","text":"A Hamming syndrome is just the error position written in binary, one parity check per place value."},
+ {"a":"gray","b":"km","text":"K-map axes (Module 4) are just 2-bit Gray code, so neighbouring cells differ in one variable."},
+ {"a":"ham","b":"xor","text":"Each Hamming parity check is just a multi-input XOR (Module 5): XOR outputs 1 when the count of 1s is odd."},
+ {"a":"gray","b":"xor","text":"A binary-to-Gray converter is just one XOR gate per pair of neighbouring bits (Module 5)."},
+ {"a":"tc","b":"add","text":"An adder-subtractor (Module 6A) is just an adder whose B inputs pass through XOR gates, with carry-in 1, to form the 2's complement."},
+ {"a":"bcd","b":"add","text":"A BCD adder (Module 6A) is just a 4-bit adder plus a circuit that adds 0110 when the sum is over 9 or carries."},
+ {"a":"ovf","b":"flags","text":"The carry and overflow flags (Module 8) are just the adder's carry out, and carry in XOR carry out, of the MSB."},
+ {"a":"tc","b":"flags","text":"NEG in assembly (Module 8) is just the 2's complement; NOT is just the 1's complement."}]}
+          </script></div>
+        </div>
+      </section>
+
+      <!-- 7 Memory toolkit -->
+      <section class="section section--memory" id="memory" data-section="memory">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="brain"></i></span><h2 class="section__title">Memory toolkit</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="grid-cards">
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Divide down, multiply up</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>Integer part: divide by the base and read the remainders from the bottom up. Fraction part: multiply by the base and read the integer parts from the top down. Each list is read starting next to the point.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Octal is 3, hex is 4, start at the point</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>8 = 2<sup>3</sup> and 16 = 2<sup>4</sup>. Group outwards from the radix point and pad the outside ends with 0s.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Flip and add one</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>2's complement = invert every bit, then add 1. <b>If you remember only one thing:</b> 2's complement has one zero and one extra negative: 8 bits go from &minus;128 to +127.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Two's tosses, one's returns</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>2's complement throws the final carry away. 1's complement sends it back round to the LSB (end-around carry).</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Same in, different out</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>Overflow: two inputs with the same sign, a result with the other sign. Carry is for unsigned numbers, overflow is for signed numbers.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Six skips the six</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>BCD adds 0110 to jump over the six unused patterns 1010 to 1111. Trigger: the digit sum is over 9, or the 4 bits carried out.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Excess-3 flips to nine</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>XS-3 = BCD + 3. Invert a code and you get the code of 9 minus the digit. Adding: carry, add 3; no carry, take 3 away.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Gray: XOR the neighbours, undo with a running XOR</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>Binary to Gray: copy the MSB, then XOR each pair of neighbouring binary bits. Gray to binary: copy the MSB, then XOR the binary bit just written with the next Gray bit.</span></span></span></button>
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Parity lives at the powers of 2</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>Hamming parity bits sit at 1, 2, 4, 8. P<sub>k</sub> checks every position with a 1 in the k place. The failed checks, read as C8 C4 C2 C1, are the address of the bad bit.</span></span></span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 High-value insights -->
+      <section class="section section--insights" id="insights" data-section="insights">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="gem"></i></span><h2 class="section__title">High-value insights</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <ul class="insight-list">
+            <li><b>Every signed answer depends on n.</b> Write the number in the full width before complementing, and state the width in your answer. 1011 is &minus;5 in 4 bits but 00001011 is +11 in 8.</li>
+            <li><b>The most negative 2's complement number has no positive partner.</b> In 8 bits, &minus;(&minus;128) gives 10000000 again: negating it overflows.</li>
+            <li><b>Overflow rules differ per representation.</b> Unsigned: a carry out (or a borrow). 2's complement: C<sub>in</sub> XOR C<sub>out</sub> of the MSB, or same-sign inputs with an other-sign result. Sign-magnitude: a carry out of the magnitude bits. Mixed-sign additions never overflow.</li>
+            <li><b>Sign-magnitude and 1's complement have two zeros, so one fewer value.</b> That is the whole reason their range stops at &minus;(2<sup>n&minus;1</sup> &minus; 1) while 2's complement reaches &minus;2<sup>n&minus;1</sup>.</li>
+            <li><b>BCD needs +6 on two triggers, not one.</b> A digit sum over 9, or a carry out of the 4 bits. 8 + 9 = 1 0001 looks valid but must be corrected.</li>
+            <li><b>Excess-3 subtracts 3 in the usual case.</b> No carry: &minus;0011. Carry: +0011. Students who remember only "+3" lose the marks.</li>
+            <li><b>A Hamming check counts the parity bit itself; building one does not.</b> When encoding, count the data 1s in the group. When checking, count every 1 in the group, parity bit included, and a syndrome of 0000 means no error.</li>
+            <li><b>Decimal fractions often never end in binary.</b> 0.1 = 0.000110011... Give the number of places asked for, and say "truncated" (or round, if told to).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 9 Out-of-the-box -->
+      <section class="section section--outbox" id="outbox" data-section="outbox">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="lightbulb"></i></span><h2 class="section__title">Out-of-the-box thinking</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="callout callout--tip"><span class="callout__icon"><i data-icon="lightbulb"></i></span><p class="callout__title">Hamming codes by XOR of positions</p><div class="callout__body"><p>For even parity, XOR together the position numbers (in binary) of every 1 in the word. <b>Checking:</b> in 001100010100 the 1s are at 3, 4, 8, 10: 0011 XOR 0100 XOR 1000 XOR 1010 = 0101 = 5, the error position. <b>Encoding:</b> XOR the positions of the data 1s and you get the parity bits as P8 P4 P2 P1. For 11000100 the data 1s are at 3, 5, 10: 0011 XOR 0101 XOR 1010 = 1100, so P8 = 1, P4 = 1, P2 = 0, P1 = 0. <b>Faster than the standard method when:</b> the word has only a few 1s. You do one XOR per 1 instead of four separate group counts. (For odd parity, invert the result.)</p></div></div>
+          <div class="callout callout--tip"><span class="callout__icon"><i data-icon="lightbulb"></i></span><p class="callout__title">Horner's method for odd bases</p><div class="callout__body"><p>To turn (AB5)<sub>12</sub> into decimal without powers, keep multiplying by 12 and adding the next digit: 10 &times; 12 + 11 = 131, then 131 &times; 12 + 5 = 1577. For binary it is "double and add": 1111000 is 1, 3, 7, 15, 30, 60, 120. <b>Faster than the standard method when:</b> the base is unusual (7, 12) or the number is long, so you would otherwise need to work out powers such as 12<sup>3</sup> or 2<sup>9</sup> first.</p></div></div>
+          <div class="callout callout--tip"><span class="callout__icon"><i data-icon="lightbulb"></i></span><p class="callout__title">2's complement as "2<sup>n</sup> minus x", in hex</p><div class="callout__body"><p>&minus;45 in 8 bits is 256 &minus; 45 = 211. In hex, 211 = D3H, so the bits are 1101 0011. In 16 bits, &minus;45 is 65536 &minus; 45 = 65491 = FFD3H. <b>Faster than the standard method when:</b> the question wants the answer in hex anyway (assembly questions such as NEG), or the width is 16 bits, where inverting 16 bits by hand invites slips.</p></div></div>
+        </div>
+      </section>
+
+      <!-- 10 MCQ bank -->
+      <section class="section section--quiz" id="quiz" data-section="quiz">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="shuffle"></i></span><h2 class="section__title">MCQ bank and practice</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <p class="muted">32 questions across every topic in this module, weighted towards the conversions, complements and Hamming code that your past papers test most. Each round also adds 3 retrieval questions from Module 1.</p>
+          <div data-quiz="m2" data-retrieval="m1"></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+<footer data-shell="footer"></footer>
+</body>
+</html>

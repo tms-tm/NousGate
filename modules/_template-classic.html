@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module template: NousGate</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js"></script>
+</head>
+<!-- Copy this file to modules/mN.html, set data-module to the id in NG.MODULES (app.js), set ready:true there, then replace every placeholder.
+     Each section is shown as one page with Previous / Next (built by app.js), so each must stand on its own.
+     Real modules keep their questions in modules/banks/mN.js (NG.registerBank('mN',[...])), load every earlier bank plus their own
+     after app.js, and use an empty <div data-quiz="mN" data-retrieval="m1,m2"></div>. The inline JSON below is for this template only. -->
+<body data-module="template">
+<a class="skip" href="#main">Skip to content</a>
+<header data-shell="header"></header>
+
+<main id="main" class="page">
+  <div class="module-hero">
+    <div class="stage-banner">
+      <div data-scene="banner"></div>
+      <p class="module-hero__kicker">Stage N of 9</p>
+      <h1 class="print-title">Module title goes here</h1>
+      <span class="module-hero__bit" data-bit="idle"></span>
+    </div>
+    <div class="module-hero__card">
+      <p class="module-hero__lede">One or two sentences on what this module covers and why it matters for the exam. Placeholder text.</p>
+      <div class="module-hero__progress"><span>This module</span><span class="meter" data-module-progress="template"></span><b data-module-pct="template">0%</b></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <nav data-module-nav></nav>
+    <div class="module-main" data-scope>
+
+      <!-- 1 Concept first -->
+      <section class="section section--concept" id="concept" data-section="concept">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="book-open"></i></span><h2 class="section__title">Concept first</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="dialogue">
+            <span class="dialogue__bit" data-bit="thinking"></span>
+            <div class="dialogue__box"><span class="dialogue__name">Bit</span><p class="dialogue__text">Placeholder: Bit introduces the idea in one friendly sentence.</p><span class="dialogue__next" aria-hidden="true"></span></div>
+          </div>
+          <div class="prose">
+            <h3>What it is</h3>
+            <p>Placeholder: a plain-language definition.</p>
+            <h3>An everyday analogy</h3>
+            <p>Placeholder: a real-world comparison.</p>
+            <h3>Why computers use it</h3>
+            <p>Placeholder: the reason before the method.</p>
+          </div>
+          <div class="comic-strip">
+            <div class="panel"><span class="panel__cap">Before</span><p>Placeholder panel.</p></div>
+            <div class="panel"><span class="panel__cap">During</span><p>Placeholder panel.</p></div>
+            <div class="panel"><span class="panel__cap">After</span><p>Placeholder panel.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 Full notes -->
+      <section class="section section--notes" id="notes" data-section="notes">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="file-text"></i></span><h2 class="section__title">Full notes and formulas</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <details class="note" open>
+            <summary>Topic one<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <p>Placeholder paragraph. Every rule, variant and exception goes here in full.</p>
+              <dl class="def"><dt>Term</dt><dd>Placeholder definition.</dd></dl>
+              <div class="formula"><span class="formula__label">Formula name</span><span class="formula__expr">result = placeholder</span><span class="formula__where">where each symbol means something</span></div>
+              <div class="callout callout--check"><span class="callout__icon"><i data-icon="search-check"></i></span><p class="callout__title">Check this</p><div class="callout__body"><p>Placeholder: where your notes or a PYQ disagree with the textbook, and which version to use.</p></div></div>
+            </div>
+          </details>
+          <details class="note">
+            <summary>Topic two<i data-icon="chevron-down" class="chev"></i></summary>
+            <div class="note__body prose">
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table"><table class="table table--compare"><thead><tr><th scope="col">Feature</th><th scope="col">Option A</th><th scope="col">Option B</th></tr></thead>
+                <tbody><tr><th scope="row">Row</th><td>Placeholder</td><td>Placeholder</td></tr><tr><th scope="row">Row</th><td>Placeholder</td><td>Placeholder</td></tr></tbody></table></div>
+            </div>
+          </details>
+          <h3 class="h3">Formula and rule sheet</h3>
+          <div class="rules">
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Rule name</span><span class="rule__expr">placeholder</span><span class="rule__when">When it applies: placeholder</span></div>
+            <div class="rule"><span class="rule__name"><span class="pip"></span>Rule name</span><span class="rule__expr">placeholder</span><span class="rule__when">When it applies: placeholder</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Worked examples -->
+      <section class="section section--examples" id="examples" data-section="examples">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="wrench"></i></span><h2 class="section__title">Worked examples</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <article class="example">
+            <div class="example__head"><span class="tag tag--easy">Basic</span><h3 class="example__title">Example 1: placeholder title</h3></div>
+            <div class="example__body stepper" data-stepper>
+              <p class="example__q">Placeholder question.</p>
+              <ol class="stepper__steps">
+                <li class="stepper__step" data-why="Placeholder reason for step 1.">Placeholder step 1.</li>
+                <li class="stepper__step" data-why="Placeholder reason for step 2.">Placeholder step 2.</li>
+                <li class="stepper__step" data-why="Placeholder reason for step 3.">Placeholder step 3.</li>
+              </ol>
+              <div class="stepper__why"><i data-icon="help"></i><div><b>Why did that happen?</b><p data-why-text></p></div></div>
+              <p class="example__check"><b>Check by a second method:</b> placeholder.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4 Pitfalls -->
+      <section class="section section--pitfalls" id="pitfalls" data-section="pitfalls">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="triangle-alert"></i></span><h2 class="section__title">Pitfalls and exam traps</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="trap">
+            <p class="trap__title"><i data-icon="triangle-alert"></i>Trap name</p>
+            <div class="trap__grid">
+              <div class="trap__side trap__wrong"><h4><i data-icon="cross"></i>WRONG WAY</h4><p>Placeholder mistake.</p></div>
+              <div class="trap__side trap__right"><h4><i data-icon="check"></i>RIGHT WAY</h4><p>Placeholder fix.</p></div>
+            </div>
+            <p class="trap__why"><b>Why it catches people:</b> placeholder.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 MCQ speed hacks -->
+      <section class="section section--hacks" id="hacks" data-section="hacks">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="zap"></i></span><h2 class="section__title">MCQ speed hacks</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="grid-cards">
+            <div class="reveal"><button class="reveal__q" type="button"><i data-icon="zap"></i>Placeholder hack title</button>
+              <div class="reveal__a"><p>Placeholder scanning rule.</p><p class="reveal__unsafe"><i data-icon="triangle-alert"></i>Not safe when: placeholder.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 Relations map -->
+      <section class="section section--relations" id="relations" data-section="relations">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="network"></i></span><h2 class="section__title">Relations map</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div data-relmap><script type="application/json">
+{"viewBox":"0 0 640 300","nodes":[
+ {"id":"a","label":"This idea","x":320,"y":60,"color":"yellow","note":"Placeholder note."},
+ {"id":"b","label":"Related idea","x":150,"y":220,"color":"cyan"},
+ {"id":"c","label":"Later module","x":490,"y":220,"color":"lilac","later":true}],
+"links":[{"a":"a","b":"b","text":"Placeholder: A is just B with C."},{"a":"a","b":"c","text":"Placeholder link to a later module."}]}
+          </script></div>
+        </div>
+      </section>
+
+      <!-- 7 Memory toolkit -->
+      <section class="section section--memory" id="memory" data-section="memory">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="brain"></i></span><h2 class="section__title">Memory toolkit</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="grid-cards">
+            <button class="flip" type="button" data-flip><span class="flip__inner"><span class="flip__face flip__front"><span class="flip__big">Placeholder mnemonic</span><span class="flip__hint">Tap to flip</span></span>
+              <span class="flip__face flip__back"><span>Placeholder meaning of the mnemonic.</span></span></span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 High-value insights -->
+      <section class="section section--insights" id="insights" data-section="insights">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="gem"></i></span><h2 class="section__title">High-value insights</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <ul class="insight-list">
+            <li><b>Placeholder fact.</b> One or two lines on why it decides marks.</li>
+            <li><b>Placeholder fact.</b> One or two lines on why it decides marks.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 9 Out-of-the-box -->
+      <section class="section section--outbox" id="outbox" data-section="outbox">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="lightbulb"></i></span><h2 class="section__title">Out-of-the-box thinking</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div class="callout callout--tip"><span class="callout__icon"><i data-icon="lightbulb"></i></span><p class="callout__title">Placeholder trick</p><div class="callout__body"><p>Placeholder description. <b>Faster than the standard method when:</b> placeholder.</p></div></div>
+        </div>
+      </section>
+
+      <!-- 10 MCQ bank -->
+      <section class="section section--quiz" id="quiz" data-section="quiz">
+        <div class="sheet">
+          <header class="section__head"><span class="section__badge"><i data-icon="shuffle"></i></span><h2 class="section__title">MCQ bank and practice</h2><button class="btn btn--small section__done" type="button" data-done></button></header>
+          <div data-quiz="template"><script type="application/json">
+[{"id":"t1","topic":"Placeholder topic","diff":"Easy","q":"Placeholder question one. Option B is marked correct.","options":["Option A","Option B","Option C","Option D"],"answer":1,"hint":"Placeholder hint.","explain":"Placeholder explanation.","why":["Why A is tempting.","","Why C is tempting.","Why D is tempting."]},
+ {"id":"t2","topic":"Placeholder topic","diff":"Trap","q":"Placeholder question two. Option A is marked correct.","options":["Option A","Option B","Option C","Option D"],"answer":0,"hint":"Placeholder hint.","explain":"Placeholder explanation.","why":["","Why B is tempting.","Why C is tempting.","Why D is tempting."]}]
+          </script></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+<footer data-shell="footer"></footer>
+</body>
+</html>
