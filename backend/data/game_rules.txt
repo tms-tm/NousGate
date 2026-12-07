@@ -1,0 +1,26 @@
+# NousGate game rules. Edit the numbers here to rebalance the game; no code changes needed.
+# Rewards for the FIRST correct answer to a question: coins,XP
+REWARD_EASY=1,5
+REWARD_MEDIUM=2,10
+REWARD_HARD=3,15
+REWARD_TRAP=3,15
+# From this streak on, each first correct answer earns extra coins: streak,coins
+STREAK_BONUS=3,1
+# XP for answering a question correctly again (no coins)
+REPEAT_XP=2
+# Reward for finishing a lesson concept for the first time: coins,XP
+LESSON_REWARD=2,5
+# Coins a new student starts with (enough for one hint scroll and one Flee charm)
+START_COINS=10
+# Levels: LEVEL_n=XP needed;title;perk code;perk in words
+# Perk codes: NONE, FREE <itemId> <amount> (given once on reaching the level), DISCOUNT <percent> (off every price)
+LEVEL_1=0;Loose Wire;NONE;Everything starts here
+LEVEL_2=30;Pull-up Resistor;NONE;Boost appears in the shop
+LEVEL_3=70;Gate Keeper;NONE;Hint upgrade level 2 appears in the shop
+LEVEL_4=120;Truth Teller;FREE hint 1;A free hint scroll
+LEVEL_5=180;Mux Wrangler;NONE;Hint upgrade level 3 appears in the shop
+LEVEL_6=250;Carry Chaser;DISCOUNT 10;10% off every shop price
+LEVEL_7=330;Edge Rider;FREE flee 1;A free Flee charm
+LEVEL_8=420;Latch Smith;DISCOUNT 15;15% off every shop price
+LEVEL_9=520;Clock Master;FREE hint 2;Two free hint scrolls
+LEVEL_10=650;Flip-Flop Sage;DISCOUNT 20;20% off every shop price, and the top title

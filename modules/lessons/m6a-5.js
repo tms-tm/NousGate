@@ -317,7 +317,7 @@ NG.lesson('m6a',{order:5,concepts:[
 <tr data-hl="f-one"><th scope="row">4-to-16 from 3-to-8</th><td>2</td><td>NOT gate</td></tr>
 <tr data-hl="f-two"><th scope="row">4-to-16 from 2-to-4</th><td>4</td><td>one 2-to-4 (5 in all)</td></tr>
 <tr data-hl="f-two"><th scope="row">5-to-32 from 3-to-8</th><td>4</td><td>one 2-to-4</td></tr></tbody></table></div>`},
-  cs:{label:'Module 1: memory chip select',html:`<p class="bd-eq">16K = four 4K × 8 chips, address A13 to A0</p>
+  cs:{label:'Memory chip select',html:`<p class="bd-eq">16K = four 4K × 8 chips, address A13 to A0</p>
 <ul class="bd-list"><li data-hl="cs-low">A11 to A0 → every chip (4K = 2¹²)</li><li data-hl="cs-dec">A13 A12 → 2-to-4 decoder</li><li data-hl="cs-out">output k → chip select of chip k</li></ul>
 <div class="table-wrap"><table class="table table--truth"><thead><tr><th scope="col">A13 A12</th><th scope="col" class="sep">chip</th><th scope="col">addresses (hex)</th></tr></thead><tbody>
 <tr><td>00</td><td class="sep">0</td><td>0000 to 0FFF</td></tr><tr><td>01</td><td class="sep">1</td><td>1000 to 1FFF</td></tr><tr><td>10</td><td class="sep">2</td><td>2000 to 2FFF</td></tr><tr><td>11</td><td class="sep">3</td><td>3000 to 3FFF</td></tr></tbody></table></div>`}
@@ -354,7 +354,7 @@ NG.lesson('m6a',{order:5,concepts:[
   {kind:'tip',tip:{tag:'speed',note:'Total = 2ⁿ⁻ᵐ small decoders + one driver. Not safe when the driver is bigger than your parts.',for:'f-two'},
     say:'Quick count: leaves plus one driver. Not safe when the driver is bigger than your parts: a 6-to-64 from 2-to-4 needs a 4-to-16 driver, which itself takes five 2-to-4 decoders, so 16 + 5 = 21.'},
   {kind:'tip',show:['cs'],hl:['cs-dec','cs-out'],tip:{tag:'connects',note:'Memory chip select is a decoder on the high address lines: one output per chip.',for:'cs-dec'},
-    say:'This connects to memory in Module 1. Four 4K × 8 chips share address lines A11 to A0, and a 2-to-4 decoder on A13 A12 drives each chip\'s chip select, its enable pin.'},
+    say:'Decoders also pick memory chips. Four 4K × 8 chips share address lines A11 to A0, and a 2-to-4 decoder on A13 A12 drives each chip\'s chip select, its enable pin.'},
   {kind:'rule',show:['rule'],say:'Here is everything about building bigger decoders on one card: which bits go where, how to count the small decoders, and the four standard builds.'},
   {kind:'check',show:['count'],ask:{opts:['8','9','16'],a:1,why:['8 is tempting, because 64 ÷ 8 = 8 leaves give all the outputs. But the three leftover bits still need a 3-to-8 to drive the eight enables.','Right. 64 ÷ 8 = 8 leaves, and the leftover A5 A4 A3 need one more 3-to-8 to drive their enables, so 9 in all.','16 is what you get dividing 64 by 4, as if the parts were 2-to-4 decoders. Each 3-to-8 gives 8 outputs, so you need 8 leaves plus a driver.']},
     say:'Quick check. How many 3-to-8 decoders does it take to build a 6-to-64 decoder?'},

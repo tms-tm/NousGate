@@ -1,0 +1,10 @@
+demo|m6a|combinational|2026-12-08
+demo|m6a|half-adder|2026-12-08
+demo|m6a|full-adder|2026-12-08
+demo|m6a|fa-from-ha|2026-12-08
+demo|m6a|half-subtractor|2026-12-08
+demo|m6a|full-subtractor|2026-12-08
+demo|m6a|add-sub-control|2026-12-08
+demo|m6a|ripple-carry|2026-12-08
+demo|m6a|adder-subtractor|2026-12-08
+demo|m6a|overflow|2026-12-08

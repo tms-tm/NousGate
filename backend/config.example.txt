@@ -1,0 +1,12 @@
+# Copy this file to config.txt and put your own key after API_KEY=.
+# config.txt is ignored by git: the real key must never be committed.
+# Leave API_KEY empty to run without AI: every AI feature has a fallback.
+API_KEY=
+API_URL=https://api.ilmu.ai/v1/chat/completions
+MODEL=ilmu-glm-5.3
+# Port for the website and API: open http://localhost:8081/
+PORT=8081
+# 127.0.0.1 = this computer only. 0.0.0.0 = also phones on the same Wi-Fi (open http://<this PC's IP>:8081/)
+HOST=127.0.0.1
+# Where the website files are, relative to this backend folder
+SITE_DIR=..

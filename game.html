@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play: NousGate</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+<script src="backend-hook.js"></script>
+<script src="game.js"></script>
+</head>
+<body data-module="play">
+<a class="skip" href="#main">Skip to content</a>
+<header data-shell="header"></header>
+
+<main id="main" class="page">
+  <div class="module-hero gm-hero">
+    <div class="stage-banner">
+      <div data-scene="banner"></div>
+      <p class="module-hero__kicker">Bit's parts counter</p>
+      <h1 class="print-title">Play</h1>
+      <p class="gm-say" data-gm-say>What can I get you?</p>
+      <span class="module-hero__bit" data-bit="pointing" data-gm-bit></span>
+      <div class="gm-counter" aria-hidden="true"></div>
+    </div>
+    <div class="module-hero__card gm-hero__card">
+      <p class="module-hero__lede">Every right answer and finished lesson concept earns coins and XP. Spend the coins here on hint scrolls, Flee charms and Bit, your own tutor.</p>
+      <p class="gm-coins" data-gm-coins hidden><span class="gm-coin" aria-hidden="true"></span><b data-gm-balance>0</b> <span>coins</span></p>
+    </div>
+  </div>
+
+  <div id="gm-app" class="gm-app"><p class="muted">Loading the counter...</p></div>
+</main>
+<footer data-shell="footer"></footer>
+</body>
+</html>

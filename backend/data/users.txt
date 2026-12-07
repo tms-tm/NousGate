@@ -1,0 +1,8 @@
+A|admin|0000|Lecturer|0|0|0|0|0
+S|demo|1234|CircuitCat|20|40|1|0|0
+S|aina|4821|NandNinja|34|260|2|0|0
+S|wei|7350|LatchLord|21|175|1|0|0
+S|priya|1906|MuxMaven|12|110|1|0|0
+S|haziq|6642|KarnaughKid|9|75|1|0|0
+S|mei|3018|ParityPal|15|35|1|0|0
+S|arjun|5577|ClockCrab|6|15|1|0|0

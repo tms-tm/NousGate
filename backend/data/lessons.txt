@@ -1,0 +1,47 @@
+m6a|combinational|Combinational circuits
+m6a|half-adder|Half adder
+m6a|full-adder|Full adder
+m6a|fa-from-ha|Full adder from two half adders
+m6a|half-subtractor|Half subtractor
+m6a|full-subtractor|Full subtractor
+m6a|add-sub-control|One circuit that adds or subtracts
+m6a|ripple-carry|Ripple-carry adder
+m6a|adder-subtractor|Adder-subtractor
+m6a|overflow|Overflow
+m6a|bcd-adder|BCD adder
+m6a|mux|Multiplexer
+m6a|mux-functions|Functions on a MUX
+m6a|mux-trees|Bigger MUXes from smaller ones
+m6a|decoder|Decoder
+m6a|demux|Demultiplexer
+m6a|decoder-functions|Functions with a decoder
+m6a|decoder-trees|Bigger decoders from smaller ones
+m6a|encoder|Encoder
+m6a|priority-encoder|Priority encoder
+m6a|comparator|Magnitude comparator
+m6a|bcd-to-xs3|BCD to Excess-3
+m6a|gray-code|Gray code
+m6a|seven-segment|Seven-segment decoder
+m6b|sequential|Sequential circuits
+m6b|clock|The clock signal
+m6b|sr-nor|SR latch with NOR gates
+m6b|sr-nand|SR latch with NAND gates
+m6b|gated-sr|Gated SR latch
+m6b|d-latch|D latch
+m6b|latch-vs-ff|Latch versus flip-flop
+m6b|sr-ff|SR flip-flop
+m6b|d-ff|D flip-flop
+m6b|jk-ff|JK flip-flop
+m6b|t-ff|T flip-flop
+m6b|excitation|Excitation tables
+m6b|conversion|Converting one flip-flop into another
+m6b|race-around|The race-around condition
+m6b|master-slave|Master-slave JK flip-flop
+m6b|preset-clear|Asynchronous preset and clear
+m6b|timing|Reading and drawing timing diagrams
+m6b|registers|Registers and shift registers
+m6b|ripple-counter|Ripple (asynchronous) counter
+m6b|sync-counter|Synchronous counter
+m6b|state-machines|State tables and state diagrams
+m6b|counter-design|Designing a synchronous counter
+m6b|unused-states|Unused states, self-starting and lock-out
