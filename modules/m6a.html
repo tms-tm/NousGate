@@ -97,21 +97,21 @@
           </div>
           <h3 class="review__h">Relations map</h3>
               <div data-relmap><script type="application/json">
-{"viewBox":"0 0 720 440","nodes":[
- {"id":"ha","label":"Half adder","x":90,"y":50,"color":"yellow","note":"S = A XOR B, C = AB. Adds two bits, no carry in."},
- {"id":"fa","label":"Full adder","x":270,"y":50,"color":"orange","note":"Adds A, B and a carry in: S is odd parity, Cout is majority."},
- {"id":"rca","label":"Ripple-carry adder","x":470,"y":50,"color":"tomato","note":"n full adders chained by their carries; delay grows with n."},
- {"id":"as","label":"Adder-subtractor","x":640,"y":140,"color":"magenta","note":"XOR on each B bit and M into C0; V = Cn XOR Cn-1."},
- {"id":"bcd","label":"BCD adder","x":470,"y":160,"color":"kraft","note":"Binary adder plus a +6 correction when the total is over 9."},
- {"id":"mux","label":"Multiplexer","x":90,"y":200,"color":"cyan","note":"2^n inputs, n selects, one output: Y = sum of mk Ik."},
- {"id":"dmx","label":"Demultiplexer","x":270,"y":200,"color":"mint","note":"One input routed to one of 2^n outputs."},
- {"id":"dec","label":"Decoder","x":270,"y":310,"color":"cobalt","note":"n inputs, one of 2^n outputs active: a minterm generator, usually with an enable."},
- {"id":"enc","label":"Priority encoder","x":470,"y":290,"color":"lime","note":"Code of the highest active input, plus a valid flag V."},
- {"id":"xor","label":"XOR and parity","x":90,"y":340,"color":"lilac","later":true},
- {"id":"twos","label":"2's complement","x":640,"y":290,"color":"lilac","later":true},
- {"id":"som","label":"Minterms and SOM","x":120,"y":410,"color":"lilac","later":true},
- {"id":"chip","label":"Chip select","x":440,"y":400,"color":"lilac","later":true},
- {"id":"bcdc","label":"BCD code","x":640,"y":400,"color":"lilac","later":true}],
+{"viewBox":"0 0 820 460","nodes":[
+ {"id":"ha","label":"Half adder","x":140,"y":50,"color":"yellow","note":"S = A XOR B, C = AB. Adds two bits, no carry in."},
+ {"id":"fa","label":"Full adder","x":410,"y":50,"color":"orange","note":"Adds A, B and a carry in: S is odd parity, Cout is majority."},
+ {"id":"rca","label":"Ripple-carry adder","x":680,"y":50,"color":"tomato","note":"n full adders chained by their carries; delay grows with n."},
+ {"id":"as","label":"Adder-subtractor","x":680,"y":140,"color":"magenta","note":"XOR on each B bit and M into C0; V = Cn XOR Cn-1."},
+ {"id":"bcd","label":"BCD adder","x":410,"y":140,"color":"kraft","note":"Binary adder plus a +6 correction when the total is over 9."},
+ {"id":"mux","label":"Multiplexer","x":140,"y":230,"color":"cyan","note":"2^n inputs, n selects, one output: Y = sum of mk Ik."},
+ {"id":"dmx","label":"Demultiplexer","x":410,"y":320,"color":"mint","note":"One input routed to one of 2^n outputs."},
+ {"id":"dec","label":"Decoder","x":410,"y":410,"color":"cobalt","note":"n inputs, one of 2^n outputs active: a minterm generator, usually with an enable."},
+ {"id":"enc","label":"Priority encoder","x":680,"y":320,"color":"lime","note":"Code of the highest active input, plus a valid flag V."},
+ {"id":"xor","label":"XOR and parity","x":140,"y":140,"color":"lilac","later":true},
+ {"id":"twos","label":"2's complement","x":680,"y":230,"color":"lilac","later":true},
+ {"id":"som","label":"Minterms and SOM","x":140,"y":320,"color":"lilac","later":true},
+ {"id":"chip","label":"Chip select","x":680,"y":410,"color":"lilac","later":true},
+ {"id":"bcdc","label":"BCD code","x":410,"y":230,"color":"lilac","later":true}],
 "links":[
  {"a":"fa","b":"ha","text":"A full adder is just two half adders with an OR gate joining their carries."},
  {"a":"rca","b":"fa","text":"A ripple-carry adder is just n full adders with each carry out wired to the next carry in."},

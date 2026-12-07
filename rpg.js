@@ -275,6 +275,7 @@ SCREENS.world=function(){
   function walkTo(x){walker.style.setProperty('--x',x+'px');}
   function centre(el){var t=track.getBoundingClientRect(),r=el.getBoundingClientRect();return r.left-t.left+r.width/2;}
   var gap=$('[data-gap]',track),inside=false;
+  gap.innerHTML=NG.bit('torn','Bit');/* shown only on phones, where the walker is hidden */
   function setPose(p){if(walker.getAttribute('data-pose')!==p){walker.setAttribute('data-pose',p);walker.innerHTML=NG.bit(p,'Bit');}}
   function line(id){
     var D=DOORS[id];

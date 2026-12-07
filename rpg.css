@@ -112,6 +112,7 @@ button.menu-btn{font:inherit;font-family:var(--f-display);font-size:1.18rem;text
   background:linear-gradient(var(--p-curtain-hi),var(--p-curtain));border:var(--bw-3) solid var(--p-ink);border-radius:12px;box-shadow:0 0 0 4px #fff,0 0 0 5.5px rgba(22,20,64,.25),3px 7px 4px 4px var(--c-drop);transform:rotate(-2deg)}
 .bldg__doors{display:flex;align-items:flex-end}
 .bldg__gap{display:block;width:120px;align-self:stretch}
+.bldg__gap .bit-mascot{display:none}
 /* Bit walks the floor; JS sets --x to the spot he walks to */
 .walker{position:absolute;left:0;bottom:calc(var(--floor) - 26px);z-index:2;width:96px;transform:translateX(calc(var(--x,0px) - 48px));pointer-events:none;
   transition:transform calc(var(--dur-5) * var(--tempo)) var(--ease-paper)}
@@ -196,15 +197,19 @@ html.js:not(.calm) .bit-mascot.is-torn .bit-eyes{animation:glance 2.6s steps(1) 
   .hud__menu{padding-inline:.6rem}
   .rpg-files{gap:var(--sp-4)}
   .rpg-file{padding:var(--sp-3) var(--sp-4) var(--sp-2)}
-  /* corridor: swipe sideways, each door snaps to the middle */
-  .corridor{scroll-snap-type:x mandatory;padding-top:5rem}
-  .corridor__track{padding-inline:calc(50vw - 55px);gap:36px}
-  .door{width:110px;scroll-snap-align:center}
-  .door__name{font-size:.88rem;padding:.15rem .55rem}
-  .bldg{padding:0 12px}
-  .bldg__sign{font-size:1.1rem}
-  .bldg__gap{width:84px}
-  .walker{width:74px;transform:translateX(calc(var(--x,0px) - 37px))}
+  /* corridor on a phone: two storeys on one screen, the chapter building upstairs and the three rooms on the
+     ground floor; Bit stands between doors A and B instead of walking, so nothing sits behind his feet */
+  .corridor{overflow:visible;padding-top:4.5rem}
+  .corridor__track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-items:end;gap:0 6px;width:auto;padding:0 10px var(--floor)}
+  .bldg{grid-column:1/-1;padding:0 10px 12px;margin-bottom:30px}
+  .bldg::after{content:"";position:absolute;left:-8px;right:-8px;bottom:-14px;height:16px;background:var(--sc-wood-hi);border:var(--bw-2) solid var(--c-line);border-radius:5px;box-shadow:0 4px 0 var(--c-shade)}
+  .bldg__sign{font-size:1.05rem;margin-bottom:.9rem}
+  .bldg__gap{display:flex;align-items:flex-end;justify-content:center;width:70px}
+  .bldg__gap .bit-mascot{display:block;width:66px}
+  .door{width:min(100px,27vw)}
+  .door__name{font-size:.8rem;padding:.12rem .45rem;gap:.25rem}
+  .door__name b{font-size:.95rem}
+  .walker{display:none}
   .rpg-back kbd{display:none}
   /* chapter pages: the header also holds the brand, Corridor, Theme and Calm, so the HUD shrinks to icons */
   .shell-header .hud{gap:.25rem;min-height:40px;padding:.15rem .2rem}
@@ -393,3 +398,5 @@ html:not(.calm) .hud__coins.is-short{animation:rpg-shake .45s var(--ease-spring)
 .opt.is-struck .opt__txt{text-decoration:line-through;text-decoration-thickness:2px}
 
 @media print{.rpg-say,.rpg-glove,.walker{display:none}}
+/* the battle fits the screen: on the RPG screens nothing is pinned at the top, and the dialogue box is fixed at the bottom */
+.rpg .battle{--fit:calc(100svh - var(--say-h) - 3.4rem);scroll-margin-top:12px}

@@ -155,7 +155,7 @@ function initLesson(sec){
     if(animT){clearInterval(animT);animT=null;}
     /* board */
     var names=boardFor(f.ci,f.si);
-    if(newC||names.join()!==shown.join()){grid.innerHTML='';names.forEach(function(n){grid.appendChild(panelEl(c,n));});shown=names.slice();
+    if(newC||names.join()!==shown.join()){grid.innerHTML='';grid.scrollTop=0;names.forEach(function(n){grid.appendChild(panelEl(c,n));});shown=names.slice();
       if(!NG.isCalm())NG.replay(grid,'fx-wipe');}
     grid.setAttribute('data-count',String(names.length));
     /* live parts */
@@ -170,6 +170,8 @@ function initLesson(sec){
     /* highlights */
     $$('.is-hl',grid).forEach(function(e){e.classList.remove('is-hl');});
     (s.hl||[]).forEach(function(h){$$('[data-hl~="'+h+'"]',grid).forEach(function(e){e.classList.add('is-hl');});});
+    /* if the board scrolls, bring what Bit points at into view */
+    var hl=$('.is-hl',grid);if(hl){var gr=grid.getBoundingClientRect(),hr=hl.getBoundingClientRect();if(hr.top<gr.top||hr.bottom>gr.bottom)grid.scrollTop+=hr.top-gr.top-12;}
     drawStickies(f.ci,f.si);
     /* quick check */
     if(s.ask){ask.hidden=false;
@@ -218,6 +220,7 @@ function initLesson(sec){
   mount.addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b||!mount.contains(b))return;
     var l=b.getAttribute('data-l'),g=b.getAttribute('data-go');
+    if(l==='next'||l==='back'||g!=null)NG.fitView(mount);
     if(g!=null){go(+g,{focus:true});var jl=$('.lesson__jumplist',mount);if(jl.contains(b)){jl.hidden=true;$('[data-l="jump"]',mount).setAttribute('aria-expanded','false');}return;}
     if(l==='next')return next();
     if(l==='back')return back();
