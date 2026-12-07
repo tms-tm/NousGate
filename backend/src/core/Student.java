@@ -25,6 +25,7 @@ public class Student extends User {
     private int hintLevel;
     private int boostLeft;
     private int streak;
+    private int bestStreak;
 
     public Student(String username, String pin, String nickname, int coins, int xp, int hintLevel, int boostLeft, int streak) {
         super(username, pin, nickname);
@@ -33,6 +34,7 @@ public class Student extends User {
         this.hintLevel = hintLevel;
         this.boostLeft = boostLeft;
         this.streak = streak;
+        this.bestStreak = streak;
     }
 
     public int getCoins() {
@@ -86,6 +88,20 @@ public class Student extends User {
 
     public void setStreak(int streak) {
         this.streak = streak;
+        if (streak > bestStreak) {
+            bestStreak = streak;
+        }
+    }
+
+    public int getBestStreak() {
+        return bestStreak;
+    }
+
+    /** Loading only: the best streak saved in users.txt (never below the current streak). */
+    public void setBestStreak(int best) {
+        if (best > bestStreak) {
+            bestStreak = best;
+        }
     }
 
     /** Used only by the admin's leaderboard reset. */
@@ -102,7 +118,7 @@ public class Student extends User {
     @Override
     public String toFileLine() {
         return "S|" + getUsername() + "|" + getPin() + "|" + getNickname() + "|" + coins + "|" + xp + "|"
-                + hintLevel + "|" + boostLeft + "|" + streak;
+                + hintLevel + "|" + boostLeft + "|" + streak + "|" + bestStreak;
     }
 
     /** The student menu. */

@@ -100,6 +100,8 @@ public class SelfTest {
         r = app.getQuiz().grade(s, "m6bq1", q4.getAnswer(), false, false);
         int expected = (rules.coinsFor(Question.difficultyIndex(q4.getDifficulty())) + 1) * 2;
         check("Boost doubles the coins (streak bonus included)", r.getCoins() == expected && s.getBoostLeft() == 0);
+        check("mastery counts each 6B question once, and only 6B", app.getQuiz().masteredCount("tester1", "m6b") == 1);
+        check("best streak keeps the highest streak after a reset", s.getBestStreak() >= 4 && s.getBestStreak() >= s.getStreak());
 
         // Shop items: each subclass keeps its own rules (polymorphism)
         ShopItem tutor = app.getShop().find("tutor");
@@ -128,6 +130,7 @@ public class SelfTest {
         Student demo = (Student) users.find("demo");
         int demoLessons = app.getLessons().doneCount("demo");
         check("demo has 10 lesson concepts done", demoLessons == 10);
+        demo.addCoins(20 - demo.getCoins()); // the seed amount, whatever was played on the real data since
         check("buying Bit with no lessons is locked", buyError(shop, s, "tutor", 0) instanceof ItemLockedException);
         check("demo buys Bit for 15 coins", buyError(shop, demo, "tutor", demoLessons) == null && demo.getCoins() == 5 && shop.hasTutor(demo));
         check("the sale is logged in transactions.txt", TextFile.readLines(dir + "/transactions.txt").length == 1);
@@ -303,9 +306,11 @@ public class SelfTest {
         // Everything survives a restart
         int coins = s.getCoins();
         int xp = s.getXp();
+        int best = s.getBestStreak();
         App again = new App(dir, noKey);
         User back = again.getUsers().find("tester1");
         check("coins and XP reload from users.txt", back instanceof Student && ((Student) back).getCoins() == coins && ((Student) back).getXp() == xp);
+        check("best streak reloads from users.txt", back instanceof Student && ((Student) back).getBestStreak() == best);
         check("attempts reload from attempts.txt", again.getQuiz().hasCorrect("tester1", "m6aq1"));
         check("questions reload unchanged", again.getQuestions().count() == 124);
         check("items reload from inventory.txt", again.getShop().hasTutor((Student) again.getUsers().find("demo")));

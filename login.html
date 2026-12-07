@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a file: NousGate</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rpg.css">
+<script src="app.js"></script>
+<script src="backend-hook.js"></script>
+<script src="rpg.js"></script>
+</head>
+<body class="rpg" data-screen="login">
+<a class="skip" href="#main">Skip to content</a>
+<header class="rpg-top"><a class="rpg-logo" href="index.html" data-go="NousGate" aria-label="NousGate title screen"><span data-logo-word="NousGate"></span></a></header>
+
+<main id="main" class="rpg-main rpg-files-page">
+  <h1 class="rpg-h1">Choose a file</h1>
+  <div class="rpg-files" data-files>
+    <form class="rpg-file" data-file="login" data-form="login" tabindex="0" aria-labelledby="f-login">
+      <h2 class="rpg-file__h" id="f-login"><span class="rpg-file__ico"><i data-icon="unlock"></i></span>Log in</h2>
+      <label class="field"><span class="field__label">Username</span><input name="username" autocomplete="username" maxlength="12" required autocapitalize="off" spellcheck="false"></label>
+      <label class="field"><span class="field__label">PIN</span><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required></label>
+      <div class="btn-row"><button class="btn btn--primary" type="submit">Log in</button><button class="btn btn--small" type="button" data-demo>Use the demo file</button></div>
+    </form>
+    <form class="rpg-file" data-file="register" data-form="register" tabindex="0" aria-labelledby="f-new">
+      <h2 class="rpg-file__h" id="f-new"><span class="rpg-file__ico rpg-file__ico--new"><i data-icon="star"></i></span>New student</h2>
+      <label class="field"><span class="field__label">Username</span><input name="username" autocomplete="username" maxlength="12" required autocapitalize="off" spellcheck="false"></label>
+      <label class="field"><span class="field__label">PIN (4 digits)</span><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" required></label>
+      <label class="field"><span class="field__label">Nickname, shown on the notice board</span><input name="nickname" maxlength="12" required autocapitalize="off" spellcheck="false"></label>
+      <div class="btn-row"><button class="btn" type="submit">Make my file</button></div>
+    </form>
+    <a class="rpg-file rpg-file--guest" data-file="guest" href="world.html" data-go="The corridor">
+      <span class="rpg-file__ico rpg-file__ico--guest"><i data-icon="eye"></i></span>Play without saving
+    </a>
+  </div>
+</main>
+
+<div class="rpg-say" data-say></div>
+</body>
+</html>

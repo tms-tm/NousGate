@@ -55,7 +55,7 @@ Always start it from the `backend` folder (the scripts do this for you), so it f
 
 ## 3. Open the website
 
-While the program runs, open **http://localhost:8081/** in a browser. Keep the terminal window open: closing it stops the server. To use it from a phone, set `HOST=0.0.0.0`, restart, and open `http://<this PC's IP>:8081/` on the same Wi-Fi.
+While the program runs, open **http://localhost:8081/** in a browser and press Play. Keep the terminal window open: closing it stops the server. To use it from a phone, set `HOST=0.0.0.0`, restart, and open `http://<this PC's IP>:8081/` on the same Wi-Fi.
 
 The text menu runs in the same terminal at the same time.
 

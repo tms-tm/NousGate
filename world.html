@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The corridor: NousGate</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rpg.css">
+<script src="app.js"></script>
+<script src="backend-hook.js"></script>
+<script src="rpg.js"></script>
+</head>
+<body class="rpg" data-screen="world">
+<a class="skip" href="#main">Skip to content</a>
+<header class="rpg-top"><a class="rpg-logo" href="index.html" data-go="NousGate" aria-label="NousGate title screen"><span data-logo-word="NousGate"></span></a><span data-hud></span></header>
+
+<main id="main" class="rpg-world">
+  <div data-scene="corridor"></div>
+  <h1 class="sr-only">The corridor</h1>
+  <nav class="corridor" aria-label="Doors">
+    <div class="corridor__track" data-track>
+      <div class="bldg">
+        <p class="bldg__sign">Chapter 6</p>
+        <div class="bldg__doors">
+          <a class="door" href="modules/m6a.html" data-door="m6a"><span class="door__name"><b>A</b> Combinational</span><span class="door__art"></span><span class="sr-only">, Chapter 6</span></a>
+          <span class="bldg__gap" data-gap aria-hidden="true"></span>
+          <a class="door" href="modules/m6b.html" data-door="m6b"><span class="door__name"><b>B</b> Sequential</span><span class="door__art"></span><span class="sr-only">, Chapter 6</span></a>
+        </div>
+      </div>
+      <a class="door" href="battle.html" data-door="battle"><span class="door__name">Battle arena</span><span class="door__art"></span></a>
+      <a class="door" href="shop.html" data-door="shop"><span class="door__name">Shop</span><span class="door__art"></span></a>
+      <a class="door" href="board.html" data-door="board"><span class="door__name">Notice board</span><span class="door__art"></span></a>
+      <span class="walker" data-walker aria-hidden="true"></span>
+    </div>
+  </nav>
+</main>
+
+<div class="rpg-say" data-say></div>
+</body>
+</html>

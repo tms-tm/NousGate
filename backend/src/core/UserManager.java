@@ -52,7 +52,12 @@ public class UserManager {
                 if (coins < 0 || xp < 0 || hintLevel < 1 || hintLevel > 3 || boostLeft < 0 || streak < 0) {
                     return null;
                 }
-                return new Student(f[1], f[2], f[3], coins, xp, hintLevel, boostLeft, streak);
+                Student s = new Student(f[1], f[2], f[3], coins, xp, hintLevel, boostLeft, streak);
+                // the 10th field, best streak, was added later: older 9-field lines still load
+                if (f.length >= 10) {
+                    s.setBestStreak(Integer.parseInt(f[9]));
+                }
+                return s;
             }
         } catch (NumberFormatException e) {
             return null;

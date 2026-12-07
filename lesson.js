@@ -192,6 +192,7 @@ function initLesson(sec){
     $$('.lesson__jumplist [data-go]',mount).forEach(function(b){var on=+b.getAttribute('data-go')===i;b.classList.toggle('is-here',on);if(on)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
     /* progress: a concept counts as done once you reach its last step */
     store.lessonPos=store.lessonPos||{};store.lessonPos[id]=i;
+    store.lessonAt=store.lessonAt||{};store.lessonAt[id]={title:c.title,step:f.si+1};
     if(f.si===c.steps.length-1&&mod){store.done[mod+':'+key+'/'+c.id]=true;
       if(NG.lessonHook&&key==='lesson')NG.lessonHook(mod,c.id);
       if(list.every(function(x){return store.done[mod+':'+key+'/'+x.id];}))store.done[mod+':'+key]=true;
