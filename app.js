@@ -32,6 +32,9 @@ function isCalm(){return (store.calm===true||store.calm===false)?store.calm:!!mq
 function applyCalm(){doc.classList.toggle('calm',isCalm());}
 applyTheme();applyCalm();
 NG.isCalm=isCalm;
+/* bring a one-screen panel (battle, lesson stage) fully into view when part of it is off screen */
+NG.fitView=function(el){if(!el)return;var r=el.getBoundingClientRect(),top=parseFloat(getComputedStyle(el).scrollMarginTop)||0;
+  if(r.top<top-2||r.bottom>innerHeight+2)el.scrollIntoView({block:'start',behavior:isCalm()?'auto':'smooth'});};
 
 /* ---------- registry ---------- */
 NG.MODULES=[
@@ -1107,7 +1110,7 @@ function initQuiz(el){
         '<button class="cmd cmd--attack" type="button" data-cmd="attack">'+icon('sword')+'<span>ATTACK<small>Answer</small></span></button>'+
         '<button class="cmd cmd--item" type="button" data-cmd="item">'+icon('flask')+'<span>ITEM<small>Hint</small></span></button>'+
         '<button class="cmd cmd--flee" type="button" data-cmd="flee">'+icon('door')+'<span>FLEE<small>Reveal</small></span></button></div>';
-    var card=$('.qcard',body);replay(card,'fx-fold');
+    var card=$('.qcard',body);replay(card,'fx-fold');NG.fitView($('.battle',el));
     $('.battle__menu',body).addEventListener('click',function(e){var b=e.target.closest('[data-cmd]');if(!b||b.disabled)return;var c=b.getAttribute('data-cmd');
       if(c==='attack'){$('.opts',body).hidden=false;b.disabled=true;$('.opt',body).focus();}
       else if(c==='item'){if(NG.quizHook&&NG.quizHook.item(q,body,b,bitSays)){hintUsed=true;return;} var h=$('.hint',body);h.hidden=false;h.innerHTML=icon('flask')+' <b>Hint:</b> '+(q.hint||'No hint for this one.');hintUsed=true;b.disabled=true;
@@ -1138,7 +1141,7 @@ function initQuiz(el){
     var menu=$('.battle__menu',body);var last=i===round.length-1;
     menu.innerHTML='<button class="cmd cmd--attack" type="button" data-next style="grid-column:1/-1">'+icon(last?'trophy':'step-forward')+'<span>'+(last?'SEE RESULTS':'NEXT QUESTION')+'</span></button>';
     $('[data-next]',menu).addEventListener('click',function(){if(last)result();else{i++;ask();}});
-    $('[data-next]',menu).focus();
+    $('[data-next]',menu).focus();NG.fitView($('.battle',el));
   }
   function result(){
     var pct=Math.round(correct/round.length*100);

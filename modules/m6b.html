@@ -99,20 +99,20 @@
           </div>
           <h3 class="review__h">Relations map</h3>
               <div data-relmap><script type="application/json">
-{"viewBox":"0 0 720 470","nodes":[
- {"id":"sr","label":"SR latch","x":120,"y":60,"color":"tomato","note":"Two cross-coupled NOR (or NAND) gates: the simplest one-bit memory."},
- {"id":"dl","label":"D latch","x":360,"y":60,"color":"cyan","note":"A gated SR latch with R = S', so the forbidden input cannot happen."},
- {"id":"ms","label":"Master-slave","x":600,"y":60,"color":"lilac","note":"Two latches with opposite enables: the cure for race-around."},
- {"id":"jk","label":"JK flip-flop","x":120,"y":190,"color":"yellow","note":"SR with the forbidden row turned into toggle."},
- {"id":"tff","label":"T flip-flop","x":360,"y":190,"color":"orange","note":"Toggle on T = 1, hold on T = 0."},
- {"id":"dff","label":"D flip-flop","x":600,"y":190,"color":"cobalt","note":"Q takes D at the active edge."},
- {"id":"exc","label":"Excitation table","x":120,"y":310,"color":"mint","note":"The characteristic table read backwards: from Q and Q+ to the inputs."},
- {"id":"cnt","label":"Counters","x":360,"y":310,"color":"lime","note":"T flip-flops plus AND gates (synchronous), or T flip-flops chained (ripple)."},
- {"id":"reg","label":"Registers","x":600,"y":310,"color":"kraft","note":"n D flip-flops sharing one clock; chain them for a shift register."},
- {"id":"nand","label":"NAND and NOR","x":90,"y":420,"color":"lilac","later":true},
- {"id":"kmap","label":"K-maps","x":285,"y":420,"color":"lilac","later":true},
- {"id":"cpu","label":"CPU registers","x":470,"y":420,"color":"lilac","later":true},
- {"id":"pc","label":"PC and FDE","x":640,"y":420,"color":"lilac","later":true}],
+{"viewBox":"0 0 720 560","nodes":[
+ {"id":"sr","label":"SR latch","x":120,"y":150,"color":"tomato","note":"Two cross-coupled NOR (or NAND) gates: the simplest one-bit memory."},
+ {"id":"dl","label":"D latch","x":360,"y":150,"color":"cyan","note":"A gated SR latch with R = S', so the forbidden input cannot happen."},
+ {"id":"ms","label":"Master-slave","x":600,"y":150,"color":"lilac","note":"Two latches with opposite enables: the cure for race-around."},
+ {"id":"jk","label":"JK flip-flop","x":120,"y":270,"color":"yellow","note":"SR with the forbidden row turned into toggle."},
+ {"id":"tff","label":"T flip-flop","x":360,"y":270,"color":"orange","note":"Toggle on T = 1, hold on T = 0."},
+ {"id":"dff","label":"D flip-flop","x":600,"y":270,"color":"cobalt","note":"Q takes D at the active edge."},
+ {"id":"exc","label":"Excitation table","x":120,"y":390,"color":"mint","note":"The characteristic table read backwards: from Q and Q+ to the inputs."},
+ {"id":"cnt","label":"Counters","x":360,"y":390,"color":"lime","note":"T flip-flops plus AND gates (synchronous), or T flip-flops chained (ripple)."},
+ {"id":"reg","label":"Registers","x":600,"y":390,"color":"kraft","note":"n D flip-flops sharing one clock; chain them for a shift register."},
+ {"id":"nand","label":"NAND and NOR","x":120,"y":50,"color":"lilac","later":true},
+ {"id":"kmap","label":"K-maps","x":120,"y":500,"color":"lilac","later":true},
+ {"id":"cpu","label":"CPU registers","x":600,"y":500,"color":"lilac","later":true},
+ {"id":"pc","label":"PC and FDE","x":360,"y":500,"color":"lilac","later":true}],
 "links":[
  {"a":"sr","b":"dl","text":"A D latch is just a gated SR latch with an inverter making R = S'."},
  {"a":"sr","b":"jk","text":"A JK flip-flop is just an SR flip-flop where the forbidden 11 row toggles instead."},
