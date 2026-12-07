@@ -193,6 +193,7 @@ function initLesson(sec){
     /* progress: a concept counts as done once you reach its last step */
     store.lessonPos=store.lessonPos||{};store.lessonPos[id]=i;
     if(f.si===c.steps.length-1&&mod){store.done[mod+':'+key+'/'+c.id]=true;
+      if(NG.lessonHook&&key==='lesson')NG.lessonHook(mod,c.id);
       if(list.every(function(x){return store.done[mod+':'+key+'/'+x.id];}))store.done[mod+':'+key]=true;
       NG.refreshProgress&&NG.refreshProgress();}
     NG.save();

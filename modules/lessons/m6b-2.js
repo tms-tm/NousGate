@@ -123,7 +123,7 @@ NG.lesson('m6b',{order:2,concepts:[
    {when:{mode:'reset'},say:"R' = 0 is the active input, so the lower gate gives Q' = 1, and then Q+ = 0. The latch is reset."},
    {when:{mode:'hold'},say:"S' = R' = 1, so neither input is active. The loop keeps the stored bit, and Q+ stays {Q}."}],
  steps:[
-  {kind:'hook',show:['nand'],set:{Sb:1,Rb:1,Q:0},say:'Chip makers love NAND gates, because every other gate can be built from them, as you saw in Module 5. Can we build the same one-bit memory from two NAND gates? We can, with one twist.'},
+  {kind:'hook',show:['nand'],set:{Sb:1,Rb:1,Q:0},say:'Chip makers love NAND gates, because every other gate can be built from them. Can we build the same one-bit memory from two NAND gates? We can, with one twist.'},
   {kind:'idea',label:'Recall the NAND gate',show:['nand','eqs'],hl:['e3'],say:'Recall the NAND gate. It outputs 0 only when both its inputs are 1. So a single 0 on any input forces a NAND output to 1.'},
   {kind:'idea',label:'Cross-coupled NAND gates',hl:['fb'],say:'Wire two NAND gates cross-coupled, exactly like the NOR latch, with each output feeding back into the other gate. Because a 0 does the forcing here, the inputs act when they are 0.'},
   {kind:'idea',label:'Active-low inputs',hl:['in-s','in-r'],say:"An input that does its job at 0 and rests at 1 is called active-low. We mark it with a prime, as S' and R', or with a bar or a small bubble on the drawing."},

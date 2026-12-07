@@ -1,0 +1,9 @@
+config.txt
+out/
+sources.txt
+*.tmp
+data/attempts.txt
+data/inventory.txt
+data/transactions.txt
+data/ai_log.txt
+data/reports/

@@ -163,7 +163,7 @@ NG.lesson('m6a',{order:3,concepts:[
    {when:{},say:'Add mode: M = 0, so every XOR passes B through unchanged and C0 = 0. The circuit is a plain adder: {A} + {B} = {trueU}, shown as {S:b4}.'}],
  steps:[
   {kind:'hook',show:['tc'],say:'A processor has to subtract as often as it adds. Building a separate subtractor would double the hardware, but there is a neat trick that lets one adder do both jobs.'},
-  {kind:'idea',hl:['t-rule','t-neg'],say:'Remember two\'s complement from Module 2. To make minus B, you flip every bit of B, written B\', and then add 1. So A minus B is the same as A plus B\' plus 1.'},
+  {kind:'idea',hl:['t-rule','t-neg'],say:'Remember two\'s complement. To make minus B, you flip every bit of B, written B\', and then add 1. So A minus B is the same as A plus B\' plus 1.'},
   {kind:'see',hl:['t-ex'],say:'For example, B = 0011 is 3. Flipping every bit gives 1100, and adding 1 gives 1101, which is minus 3 in 4-bit two\'s complement.'},
   {kind:'idea',show:['as'],set:{A:6,B:3,M:0},hl:['g-xor','g-m'],say:'So the circuit needs a way to flip B on command and a way to add the extra 1. The adder-subtractor puts an XOR gate on every bit of B, all controlled by one line, M, the mode.'},
   {kind:'cases',label:'XOR with M = 0',show:['xor'],hl:['x-m0'],say:'Why XOR? Look at its truth table with M as one input. When M = 0, the output copies Bi: 0 stays 0 and 1 stays 1, so the gate behaves like a plain wire.'},

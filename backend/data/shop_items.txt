@@ -1,0 +1,8 @@
+# type|id|name|price|minLevel|stockLimit|value|description
+# value: UPGRADE = new hint level, BOOST = boosted answers, TUTOR = lesson concepts needed, others 0
+TUTOR|tutor|Bit tutor|15|1|1|10|Bit answers your questions about combinational and sequential circuits.
+HINT|hint|Hint scroll|3|1|10|0|Shows the question's hint.
+FLEE|flee|Flee charm|4|1|5|0|Flee without losing your streak.
+BOOST|boost|Boost|6|2|3|10|Double coins for your next 10 answers.
+UPGRADE|hint2|Hint upgrade, level 2|10|3|1|2|Hint scrolls also cross out one wrong option.
+UPGRADE|hint3|Hint upgrade, level 3|20|5|1|3|Hint scrolls also cross out two wrong options.

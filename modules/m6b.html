@@ -8,6 +8,7 @@
 <script src="../app.js"></script>
 <script src="../labs.js"></script>
 <script src="../lesson.js"></script>
+<script src="../backend-hook.js"></script>
 <script src="banks/m1.js"></script>
 <script src="banks/m2.js"></script>
 <script src="banks/m3.js"></script>
@@ -33,7 +34,7 @@
   <div class="module-hero">
     <div class="stage-banner">
       <div data-scene="banner"></div>
-      <p class="module-hero__kicker">Stage 7 of 9</p>
+      <p class="module-hero__kicker">Stage 2 of 2</p>
       <h1 class="print-title">Sequential Circuits</h1>
       <span class="module-hero__bit" data-bit="explaining"></span>
     </div>
@@ -120,12 +121,12 @@
  {"a":"ms","b":"jk","text":"A master-slave JK is just a JK latch whose feedback comes from a frozen second latch, so it cannot race around."},
  {"a":"dl","b":"dff","text":"A D flip-flop is just a D latch that is allowed to look only at the clock edge."},
  {"a":"jk","b":"exc","text":"An excitation table is just the characteristic table read backwards, with X wherever either input works."},
- {"a":"exc","b":"kmap","text":"Flip-flop conversion and counter design are just excitation table plus K-map (Module 4)."},
+ {"a":"exc","b":"kmap","text":"Flip-flop conversion and counter design are just excitation table plus K-map."},
  {"a":"tff","b":"cnt","text":"A binary counter is just T flip-flops where each T is the AND of the lower bits."},
  {"a":"dff","b":"reg","text":"A register is just n D flip-flops sharing one clock; a shift register chains each Q to the next D."},
- {"a":"sr","b":"nand","text":"An SR latch is just two NOR (or NAND) gates from Module 5 with their outputs crossed back."},
- {"a":"reg","b":"cpu","text":"PC, IR, MAR and MDR (Module 1) are just registers of D flip-flops."},
- {"a":"cnt","b":"pc","text":"The program counter (Module 8) is just a counter register that adds 1 each fetch, unless a jump loads it."}]}
+ {"a":"sr","b":"nand","text":"An SR latch is just two NOR (or NAND) gates with their outputs crossed back."},
+ {"a":"reg","b":"cpu","text":"The CPU's PC, IR, MAR and MDR are just registers of D flip-flops."},
+ {"a":"cnt","b":"pc","text":"The CPU's program counter is just a counter register that adds 1 each fetch, unless a jump loads it."}]}
           </script></div>
         </div>
       </section>

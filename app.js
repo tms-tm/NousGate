@@ -35,15 +35,8 @@ NG.isCalm=isCalm;
 
 /* ---------- registry ---------- */
 NG.MODULES=[
-  {id:'m1',num:'1',title:'Basic of Computer Structure',desc:'Von Neumann, CPU registers, buses, memory hierarchy, RAM and ROM.',file:'modules/m1.html',ready:true},
-  {id:'m2',num:'2',title:'Number Systems',desc:'Bases, complements, overflow, BCD, Gray, Excess-3, Hamming code.',file:'modules/m2.html',ready:true},
-  {id:'m3',num:'3',title:'Boolean Algebra',desc:'Laws, duality, De Morgan, consensus, algebraic simplification.',file:'modules/m3.html',ready:true},
-  {id:'m4',num:'4',title:'Function Simplification',desc:'Minterms, maxterms, K-maps, prime implicants, don\'t-cares.',file:'modules/m4.html',ready:true},
-  {id:'m5',num:'5',title:'Basic Logic Gates',desc:'Gate symbols, NAND and NOR universality, bubble pushing.',file:'modules/m5.html',ready:true},
   {id:'m6a',num:'6A',title:'Combinational Circuits',desc:'Adders, subtractors, MUX, DEMUX, decoders, encoders.',file:'modules/m6a.html',ready:true,layout:4},
-  {id:'m6b',num:'6B',title:'Sequential Circuits',desc:'Latches, flip-flops, timing diagrams, counters.',file:'modules/m6b.html',ready:true,layout:4},
-  {id:'m7',num:'7',title:'Addressing Modes',desc:'Effective address, memory accesses, pointer chains.',file:'modules/m7.html',ready:true},
-  {id:'m8',num:'8',title:'Assembly Language',desc:'Fetch-decode-execute, x86 instructions, flags, tracing.',file:'modules/m8.html',ready:true}
+  {id:'m6b',num:'6B',title:'Sequential Circuits',desc:'Latches, flip-flops, timing diagrams, counters.',file:'modules/m6b.html',ready:true,layout:4}
 ];
 NG.SECTIONS=[
   {key:'concept',title:'Concept first',icon:'book-open'},
@@ -447,7 +440,7 @@ function renderHeader(){
     '<a class="brand" href="'+ROOT+'index.html" aria-label="NousGate home">'+logo()+'<span class="brand__text">'+logoWord('NousGate','brand__word')+'<span class="brand__sub">WIX1003 Computer Systems and Organisation</span></span></a>'+
     '<div class="mapnav"><button class="hbtn" type="button" aria-expanded="false" aria-controls="mapnav-panel">'+icon('map')+'<span>Module map</span>'+icon('chevron-down')+'</button>'+
       '<div class="mapnav__panel" id="mapnav-panel" hidden><ul class="mapnav__list">'+items+'</ul>'+
-      '<div class="mapnav__foot"><a class="btn btn--small" href="'+ROOT+'index.html">'+icon('home')+'Home</a><a class="btn btn--small" href="'+ROOT+'styleguide.html">'+icon('palette')+'Style guide</a></div></div></div>'+
+      '<div class="mapnav__foot"><a class="btn btn--small" href="'+ROOT+'index.html">'+icon('home')+'Home</a><a class="btn btn--small" href="'+ROOT+'game.html">'+icon('trophy')+'Play</a><a class="btn btn--small" href="'+ROOT+'styleguide.html">'+icon('palette')+'Style guide</a></div></div></div>'+
     '<span class="grow"></span>'+
     '<div class="hprogress"><span>Overall</span><span class="meter" data-overall style="--meter-w:90px"></span><b data-overall-pct>0%</b></div>'+
     '<button class="hbtn hbtn--icon" type="button" data-theme-toggle></button>'+
@@ -901,7 +894,7 @@ function initRelmap(el){
   var svg='<svg class="relmap__svg" viewBox="'+vb+'" role="group" aria-label="Relations map">';
   data.links.forEach(function(l,i){var a=byId[l.a],b=byId[l.b];if(!a||!b)return;svg+='<line class="rel-link" data-i="'+i+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'"/>';});
   data.nodes.forEach(function(n){var f=NODE_FILL[n.color||'paper']||n.color;var txt=n.color==='cobalt'?'#fff':'#1b1d3a';
-    svg+='<g class="rel-node'+(n.later?' is-later':'')+'" data-id="'+n.id+'" tabindex="0" role="button" aria-label="'+esc(n.label)+(n.later?' (later module)':'')+'">'+
+    svg+='<g class="rel-node'+(n.later?' is-later':'')+'" data-id="'+n.id+'" tabindex="0" role="button" aria-label="'+esc(n.label)+(n.later?' (related topic)':'')+'">'+
       '<rect class="shadow" x="'+(n.x-n.w/2-5)+'" y="'+(n.y-27)+'" width="'+(n.w+10)+'" height="54" rx="16"/>'+
       '<rect class="body" x="'+(n.x-n.w/2)+'" y="'+(n.y-22)+'" width="'+n.w+'" height="44" rx="12" fill="'+f+'"/>'+
       '<text x="'+n.x+'" y="'+(n.y+6.5)+'" text-anchor="middle" style="fill:'+txt+'">'+esc(n.label)+'</text></g>';});
@@ -909,7 +902,7 @@ function initRelmap(el){
   el.classList.add('relmap');
   /* phones get the same nodes as a wrap of chips (no sideways scrolling); the panel lists the links */
   var chips='<div class="relmap__chips" role="group" aria-label="Topics in the relations map">'+data.nodes.map(function(n){var f=NODE_FILL[n.color||'paper']||n.color;
-    return '<button class="relmap__chip'+(n.later?' is-later':'')+'" type="button" data-id="'+n.id+'" aria-pressed="false" style="--node:'+f+'"><span class="relmap__dot"></span>'+esc(n.label)+(n.later?'<span class="sr-only"> (later module)</span>':'')+'</button>';}).join('')+'</div>';
+    return '<button class="relmap__chip'+(n.later?' is-later':'')+'" type="button" data-id="'+n.id+'" aria-pressed="false" style="--node:'+f+'"><span class="relmap__dot"></span>'+esc(n.label)+(n.later?'<span class="sr-only"> (related topic)</span>':'')+'</button>';}).join('')+'</div>';
   el.innerHTML='<div class="relmap__frame">'+svg+'</div>'+chips+'<div class="relmap__panel" aria-live="polite"><h4>Pick a node</h4><p class="muted">Select any node to see how it connects. Dashed nodes belong to modules you have not reached yet.</p></div>';
   /* size each tag to its measured label; the estimate above is the fallback */
   $$('.rel-node',el).forEach(function(g){var t=$('text',g),w;try{w=t.getBBox().width;}catch(e){w=0;}
@@ -1126,12 +1119,12 @@ function initQuiz(el){
     var card=$('.qcard',body);replay(card,'fx-fold');
     $('.battle__menu',body).addEventListener('click',function(e){var b=e.target.closest('[data-cmd]');if(!b||b.disabled)return;var c=b.getAttribute('data-cmd');
       if(c==='attack'){$('.opts',body).hidden=false;b.disabled=true;$('.opt',body).focus();}
-      else if(c==='item'){var h=$('.hint',body);h.hidden=false;h.innerHTML=icon('flask')+' <b>Hint:</b> '+(q.hint||'No hint for this one.');hintUsed=true;b.disabled=true;
+      else if(c==='item'){if(NG.quizHook&&NG.quizHook.item(q,body,b,bitSays)){hintUsed=true;return;} var h=$('.hint',body);h.hidden=false;h.innerHTML=icon('flask')+' <b>Hint:</b> '+(q.hint||'No hint for this one.');hintUsed=true;b.disabled=true;
         if(talks){heroPose('pointing');bitSays('Here is a nudge: '+(q.hint||'I do not have a hint for this one, so trust your working.'));}}
-      else if(c==='flee'){finish(-1);}});
+      else if(c==='flee'){if(NG.quizHook&&NG.quizHook.flee(q,function(keep){finish(-1,keep);}))return;finish(-1);}});
     $('.opts',body).addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b||answered)return;finish(+b.getAttribute('data-k'));});
   }
-  function finish(k){
+  function finish(k,keepStreak){
     if(answered)return;answered=true;var q=round[i];var ok=k===q.answer;var fled=k===-1;
     $('.opts',body).hidden=false;
     $$('.opt',body).forEach(function(b){var kk=+b.getAttribute('data-k');b.disabled=true;
@@ -1141,6 +1134,7 @@ function initQuiz(el){
     var verdict=fled?'<span class="explain__verdict is-fled">FLED! Here is the answer</span>':(ok?'<span class="explain__verdict is-good">CLICK! Correct</span>':'<span class="explain__verdict is-bad">MISS! Not quite</span>');
     ex.innerHTML=verdict+'<p>'+(q.explain||'')+'</p>';
     results.push({q:q,ok:ok,fled:fled,hint:hintUsed});
+    if(NG.quizHook)NG.quizHook.answered({quiz:id,q:q,pick:k,ok:ok,fled:fled,hint:hintUsed,keep:!!keepStreak},body,bitSays);
     var card=$('.qcard',body);replay(card,'fx-glitch');
     if(talks){var plain=function(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent;};
       var pick=k>-1?plain(q.options[k]):'';
@@ -1148,7 +1142,7 @@ function initQuiz(el){
         :ok?'Yes, '+pick+' is right. '+((q.why&&q.why[k])||'')
         :'You picked '+pick+'. '+((q.why&&q.why[k])||'That one is not right.')+' The answer is '+plain(q.options[q.answer])+'.');}
     if(ok){correct++;streak++;heroPose('celebrating');replay(foeEl,'is-hit');caption(streak>=3?'COMBO!':'CLICK!',{tone:'good',at:foeEl});}
-    else{streak=0;heroPose(fled?'idle':(talks?'careful':'confused'));if(!fled){replay(hero,'is-hit');caption('MISS!',{tone:'bad',at:hero});}}
+    else{if(!keepStreak)streak=0;heroPose(fled?'idle':(talks?'careful':'confused'));if(!fled){replay(hero,'is-hit');caption('MISS!',{tone:'bad',at:hero});}}
     hud();
     var menu=$('.battle__menu',body);var last=i===round.length-1;
     menu.innerHTML='<button class="cmd cmd--attack" type="button" data-next style="grid-column:1/-1">'+icon(last?'trophy':'step-forward')+'<span>'+(last?'SEE RESULTS':'NEXT QUESTION')+'</span></button>';
