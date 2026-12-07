@@ -13,7 +13,7 @@ Four presenters, one per package. Times are targets; the whole run is about 6.5 
 ## 0:00 to 0:40 Introduction (member 1)
 
 - "We are group G__, Track 1 Student Learning, SDG 4 Quality Education. NousGate helps first-year students revise WIX1003 Chapter 6: combinational and sequential circuits."
-- Show the home page and a lesson with Bit. "The website is our GUI. Every answer, coin, purchase and AI reply is processed by our Java backend; the browser only shows the results."
+- Show the title screen, press Play, and walk Bit along the corridor to door A (Chapter 6). Open a lesson with Bit. "The website is our GUI. Every answer, coin, purchase and AI reply is processed by our Java backend; the browser only shows the results."
 - Show the UML image. "48 classes in four packages, one per member."
 
 ## 0:40 to 2:00 Code walk-through (each member, about 20 seconds)
@@ -25,14 +25,14 @@ Four presenters, one per package. Times are targets; the whole run is about 6.5 
 
 ## 2:00 to 4:30 Live demo on the website (member 3 drives, member 4 for AI)
 
-1. **Log in** as `demo` / `1234` on the Play page (the Play button on the home page, or Module map, Play). Profile: level 2 Pull-up Resistor, 20 coins, 10 lesson concepts, Bit not owned.
-2. **Buy a hint scroll** (3 coins, 17 left).
-3. **Quiz:** open 6A, start the battle quiz. Answer one question right: point at the gold line "+2 coins, +10 XP" that Java sent back. (Questions tagged Retrieval come from earlier modules and are not scored.)
+1. **Log in:** on the title screen press Play, then "Use the demo file" (`demo` / `1234`). In the corridor press Menu (or Esc): the Profile shows level 2 Pull-up Resistor, 20 coins, 10 of 47 concepts, Bit tutor not owned.
+2. **Buy a hint scroll:** walk to the Shop door, point at Hint scroll, press Enter, answer Yes in Bit's box (3 coins; the coins in the corner drop to 17). Point at Bit tutor too: "Buy?" works the same, or the coins shake if you are short.
+3. **Battle:** walk to the Battle arena, pick chapter A (the bag shows 1 hint scroll), To battle, Start battle. Answer one question right: point at the gold line "+2 coins, +10 XP" that Java sent back.
 4. **Use the hint:** on the next question press Item. Java takes the scroll from the inventory and sends back the hint ("0 scrolls left").
 5. **Explain my mistake (AI):** answer one question wrong on purpose, press "Explain this". Bit's bubble shows the AI's explanation. Say: "Java graded it and sent the AI the facts; the AI only explains."
 6. **Level up:** keep answering until 70 XP (two Hard questions, or three Medium ones, answered right for the first time). The "LEVEL UP!" burst appears and the message says level 3, Gate Keeper; the shop now offers Hint upgrade level 2.
-7. **Buy Bit** (15 coins). Open Ask Bit, topic Latches, ask "Why is S=R=1 not allowed in an SR latch?". Then ask "Give me a recipe for nasi lemak": Bit politely refuses.
-8. **Leaderboard:** CircuitCat has moved up; only nicknames are shown.
+7. **Buy Bit** in the shop (15 coins). Open Menu, Bit tab, topic Latches, ask "Why is S=R=1 not allowed in an SR latch?". Then ask "Give me a recipe for nasi lemak": Bit politely refuses.
+8. **Finish the round:** the rewards screen counts up the coins and XP the round earned. Then open the Notice board door: CircuitCat's slip is the blue one and has moved up; only nicknames are shown.
 
 If the website part fails during recording, do steps 2 to 8 in the text menu instead (student menu options 1, 4, 5, 6, 8; H in a quiz reads a hint scroll; option 2 offers "Ask Bit to explain your mistake?").
 
@@ -70,7 +70,7 @@ Every message above was checked in a scripted run of the text menu.
 
 ## 6:30 to 6:50 Close (member 1)
 
-- Show `SelfTest`: "109 checks, all passing: grading, rewards, every exception, the sort, broken files, and save and reload."
+- Show `SelfTest`: "112 checks, all passing: grading, rewards, every exception, the sort, broken files, and save and reload."
 - "Java does the processing, the AI only explains, and everything is saved in text files. Thank you."
 
 ## Who presents what

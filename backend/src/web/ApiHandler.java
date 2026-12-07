@@ -23,6 +23,7 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import quiz.GradeResult;
 import quiz.Question;
+import quiz.QuizService;
 
 /**
  * Every /api/ endpoint. Each one reads a small JSON body, calls a service (the same ones the text menu
@@ -149,6 +150,7 @@ public class ApiHandler implements HttpHandler {
     /** GET /api/profile: level, title, XP and the other numbers the game page shows. */
     private String profile(Student s) {
         GameRules rules = app.getRules();
+        QuizService quiz = app.getQuiz();
         int level = rules.levelFor(s.getXp());
         int next = level < rules.maxLevel() ? rules.xpForLevel(level + 1) : s.getXp();
         return "{" + Json.field("nickname", s.getNickname()) + "," + Json.field("level", level) + ","
@@ -160,7 +162,14 @@ public class ApiHandler implements HttpHandler {
                 + Json.field("discount", rules.discountFor(level)) + ","
                 + Json.field("lessonsDone", app.getLessons().doneCount(s.getUsername())) + ","
                 + Json.field("lessonsTotal", app.getLessons().total("")) + ","
-                + Json.field("tutor", app.getShop().hasTutor(s)) + "}";
+                + Json.field("tutor", app.getShop().hasTutor(s)) + ","
+                + Json.field("bestStreak", s.getBestStreak()) + ","
+                + Json.field("answered", quiz.attemptCount(s.getUsername())) + ","
+                + Json.field("correct", quiz.correctCount(s.getUsername())) + ","
+                + Json.field("m6aRight", quiz.masteredCount(s.getUsername(), "m6a")) + ","
+                + Json.field("m6aTotal", app.getQuestions().filter("m6a", "").length) + ","
+                + Json.field("m6bRight", quiz.masteredCount(s.getUsername(), "m6b")) + ","
+                + Json.field("m6bTotal", app.getQuestions().filter("m6b", "").length) + "}";
     }
 
     /**

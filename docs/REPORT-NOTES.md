@@ -130,7 +130,7 @@ All in `backend/data/`, one record per line, fields separated by `|`. Blank line
 
 | File | Line format | Example line |
 |---|---|---|
-| `users.txt` | `role\|username\|pin\|nickname\|coins\|xp\|hintLevel\|boostLeft\|streak` | `S\|demo\|1234\|CircuitCat\|20\|40\|1\|0\|0` |
+| `users.txt` | `role\|username\|pin\|nickname\|coins\|xp\|hintLevel\|boostLeft\|streak\|bestStreak` | `S\|demo\|1234\|CircuitCat\|20\|40\|1\|0\|0\|0` (older 9-field lines still load; best streak then starts at the current streak) |
 | `questions.txt` | `id\|module\|topic\|difficulty\|answer\|question\|optA\|optB\|optC\|optD\|hint\|explain\|whyA\|whyB\|whyC\|whyD` | `m6aq1\|m6a\|Combinational basics\|Easy\|0\|Which of these is a combinational circuit?\|Full adder\|D flip-flop\|...` |
 | `attempts.txt` | `time\|username\|questionId\|pick\|correct\|fled\|hintUsed\|coins\|xp` | `2026-12-08T10:15\|demo\|m6aq3\|2\|true\|false\|false\|2\|10` |
 | `lessons.txt` | `module\|conceptId\|title` | `m6a\|half-adder\|Half adder` |
@@ -210,6 +210,8 @@ Other arrays: `User[]` (`UserManager`), `ShopItem[]` (`Shop`), `Attempt[]` (`Qui
 | Method | Rule |
 |---|---|
 | `QuizService.grade(student, questionId, pick, hintUsed, keepStreak)` | Java checks the answer. The first correct answer to a question pays the reward for its difficulty; a repeat pays only 2 XP. A streak of 3 or more adds 1 coin. A Boost doubles the coins. A wrong answer or Flee resets the streak unless a Flee charm was spent. Saves `users.txt` and appends to `attempts.txt` |
+| `QuizService.masteredCount(username, module)` | Counts the different questions of one chapter answered right at least once (a nested loop skips a question already counted). The Profile shows it as Combinational and Sequential mastery |
+| `Student.setStreak(n)` | Also raises the best streak when the new streak is higher; the best streak never goes down |
 | `GameRules.levelFor(xp)` | The highest level whose XP threshold is reached; capped at level 10, extra XP is kept |
 | `Inventory.grantPerks(user, rules, levelBefore, levelAfter)` | On level-up, gives the free items of every level passed (levels 4, 7, 9) |
 | `Shop.priceFor(item, student)` | Price minus the level discount (10% at level 6, 15% at 8, 20% at 10), rounded to the nearest coin |
@@ -299,13 +301,13 @@ The website is our GUI. Java serves it and does every calculation for it:
 1. `Main` starts `WebServer` (the JDK's built-in `com.sun.net.httpserver.HttpServer`) on `http://localhost:8081/`. It serves the site's HTML, CSS and JavaScript files from the project folder, and refuses anything private (`backend/`, `docs/`, `.git`, `config.txt`).
 2. Every address starting with `/api/` goes to `ApiHandler`. The browser sends a small JSON body; `ApiHandler` reads it with `Json`, calls the same service objects the text menu uses (through `App`), and answers with JSON built by `Json`.
 3. Logging in returns a random 32-character session token. The page sends it back in an `X-Session` header with every request; `UserManager.findSession` turns it into the student.
-4. One new script, `backend-hook.js`, connects the existing pages. The quiz calls it when a student answers, uses an item or flees; the lesson player calls it when a concept is finished. The new `game.html` page shows the profile, shop, inventory, leaderboard and Ask Bit. These scripts contain no game rules: they only call the endpoints and show the replies. When nobody is logged in, or the page is opened without the Java server, the site keeps working on its own as before.
+4. One new script, `backend-hook.js`, connects the existing pages. The quiz calls it when a student answers, uses an item or flees; the lesson player calls it when a concept is finished. A second script, `rpg.js` (with `rpg.css`), draws the game screens in the style of a paper RPG: the title screen (`index.html`), file select (`login.html`), a corridor of doors (`world.html`), the pause menu with Profile, Ask Bit and Gear (`menu.html`), the shop (`shop.html`), the battle arena with a rewards screen (`battle.html`) and the notice board (`board.html`). These scripts contain no game rules: they only call the endpoints and show the replies. When nobody is logged in, or the page is opened without the Java server, the site keeps working on its own as before.
 
 | Method and path | Sends | Gets back |
 |---|---|---|
 | `POST /api/register` | username, pin, nickname | token, nickname, coins |
 | `POST /api/login`, `POST /api/logout` | username, pin / nothing | token, nickname / ok |
-| `GET /api/profile` | | level, title, perk, XP to next level, coins, hint level, boost, streak, discount, lessons done, tutor owned |
+| `GET /api/profile` | | level, title, perk, XP to next level, coins, hint level, boost, streak, best streak, discount, lessons done, tutor owned, questions answered and answered right, 6A and 6B mastery (different questions answered right, out of the chapter's bank) |
 | `POST /api/quiz/answer` | qid, pick (-1 = flee), hint, charm | correct, first time, coins, XP, balance, level, level-up, title, gift, streak |
 | `POST /api/quiz/explain` | qid, pick | text, source (`ai` or `fallback`) |
 | `GET /api/shop`, `POST /api/shop/buy` | / item | items with your price, state and reason / message, balance |

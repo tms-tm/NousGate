@@ -103,6 +103,28 @@ public class QuizService {
         return n;
     }
 
+    /** Mastery: how many different questions of one module ("m6a" or "m6b") this student has answered right at least once. */
+    public synchronized int masteredCount(String username, String module) {
+        int n = 0;
+        for (int i = 0; i < count; i++) {
+            Attempt a = attempts[i];
+            if (!a.isCorrect() || !a.getUsername().equals(username) || !a.getQuestionId().startsWith(module + "q")) {
+                continue;
+            }
+            boolean before = false;
+            for (int j = 0; j < i; j++) {
+                if (attempts[j].isCorrect() && attempts[j].getUsername().equals(username)
+                        && attempts[j].getQuestionId().equals(a.getQuestionId())) {
+                    before = true;
+                }
+            }
+            if (!before) {
+                n++;
+            }
+        }
+        return n;
+    }
+
     /** Number of correct answers this student has given. */
     public synchronized int correctCount(String username) {
         int n = 0;

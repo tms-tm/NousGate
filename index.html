@@ -4,56 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NousGate: WIX1003 revision</title>
-<meta name="description" content="Interactive revision for WIX1003 Computer Systems and Organisation.">
+<meta name="description" content="Revise WIX1003 Chapter 6, combinational and sequential circuits, with Bit.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rpg.css">
 <script src="app.js"></script>
+<script src="backend-hook.js"></script>
+<script src="rpg.js"></script>
 </head>
-<body data-page="home">
+<body class="rpg" data-screen="title">
 <a class="skip" href="#main">Skip to content</a>
-<header data-shell="header"><noscript><p style="padding:1rem">NousGate needs JavaScript for navigation and practice. The notes still read without it.</p></noscript></header>
+<noscript><p style="padding:1rem">NousGate needs JavaScript.</p></noscript>
 
-<main id="main">
-  <!-- the stage: curtains open once on load (skipped in calm motion) -->
-  <section class="stage-hero" aria-labelledby="home-title">
-    <div data-scene="hero"></div>
-    <div data-curtain="l"></div>
-    <div data-curtain="r"></div>
+<main id="main" class="stage-hero rpg-title" aria-labelledby="home-title">
+  <div data-scene="hero"></div>
+  <div data-curtain="l"></div>
+  <div data-curtain="r"></div>
 
-    <div class="stage-hero__left">
-      <h1 class="logo-h" id="home-title"><span data-logo-word="NousGate"></span><span class="sr-only">NousGate</span></h1>
-      <span class="ribbon">WIX1003 revision</span>
-      <p class="stage-hero__lede">Chapter 6 in two stages: combinational circuits, then sequential circuits. In each stage Bit teaches the lesson step by step, walks you through worked examples, then tests you in a battle quiz and a review. Finish a concept and the trail fills in.</p>
-      <nav aria-label="Start here">
-        <ul class="menu" data-menu>
-          <li><a class="menu-btn" href="#trail" style="--mi:var(--p-tomato)"><span class="menu-btn__icon"><i data-icon="play"></i></span>Start revising</a></li>
-          <li><a class="menu-btn" href="game.html" style="--mi:var(--p-gold)"><span class="menu-btn__icon"><i data-icon="trophy"></i></span>Play</a></li>
-          <li><a class="menu-btn" href="styleguide.html" style="--mi:var(--p-cyan)"><span class="menu-btn__icon"><i data-icon="palette"></i></span>Style guide</a></li>
-        </ul>
-      </nav>
-    </div>
+  <div class="stage-hero__left">
+    <h1 class="logo-h" id="home-title"><span data-logo-word="NousGate"></span><span class="sr-only">NousGate</span></h1>
+    <span class="ribbon">WIX1003 Chapter 6</span>
+    <nav aria-label="Title menu">
+      <ul class="menu" data-menu>
+        <li><a class="menu-btn" href="world.html" data-play data-go="The corridor" style="--mi:var(--p-gold)"><span class="menu-btn__icon"><i data-icon="play"></i></span><span data-play-label>Play</span></a></li>
+        <li><button class="menu-btn" type="button" data-settings style="--mi:var(--p-cyan)"><span class="menu-btn__icon"><i data-icon="wrench"></i></span>Settings</button></li>
+      </ul>
+    </nav>
+  </div>
 
-    <div class="stage-hero__right">
-      <button class="stage-hero__bit" type="button" data-bit-cycle aria-label="Bit. Press to change pose"><span data-bit="idle"></span></button>
-    </div>
-  </section>
-
-  <div class="page" id="trail">
-    <div class="home-intro">
-      <h2 class="board-title">The trail</h2>
-      <div class="home-stat"><span>Overall progress</span><span class="meter meter--mint" data-overall></span><b data-overall-pct>0%</b></div>
-    </div>
-    <div class="dialogue">
-      <span class="dialogue__bit" data-bit="thinking"></span>
-      <div class="dialogue__box">
-        <span class="dialogue__name">Bit</span>
-        <p class="dialogue__text">Start with 6A, combinational circuits. Sequential circuits in 6B build on it. Your progress is saved in this browser.</p>
-        <span class="dialogue__next" aria-hidden="true"></span>
-      </div>
-    </div>
-    <div data-trail aria-label="Stage map"></div>
+  <div class="stage-hero__right">
+    <button class="stage-hero__bit" type="button" data-bit-cycle aria-label="Bit. Press to change pose"><span data-bit="idle"></span></button>
   </div>
 </main>
 
-<footer data-shell="footer"></footer>
+<dialog class="rpg-window" data-settings-win aria-labelledby="settings-title">
+  <h2 class="rpg-window__h" id="settings-title">Settings</h2>
+  <div class="rpg-row"><span>Theme</span><button class="hbtn hbtn--icon" type="button" data-theme-toggle aria-label="Switch between night and day"></button></div>
+  <div class="rpg-row"><span>Calm motion <small class="rpg-row__note">Turns animations off</small></span><button class="hbtn hbtn--icon" type="button" data-calm-toggle aria-label="Calm motion"><i data-icon="wind"></i></button></div>
+  <div class="rpg-row rpg-row--wrap" data-account></div>
+  <p class="rpg-about">NousGate revises WIX1003 Chapter 6: combinational and sequential circuits. Made by group G__ for WIX1002 Fundamentals of Programming.</p>
+  <div class="btn-row"><button class="btn btn--primary" type="button" data-close>Done</button></div>
+</dialog>
+
+<div class="rpg-say" data-say></div>
 </body>
 </html>

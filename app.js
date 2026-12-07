@@ -180,6 +180,12 @@ function bit(pose,label){
     eyes=px(56,70,8,14)+px(84,70,8,14);
     mouth=line('M62 97q8 7 16 0');
     arms=arm('M30 94q-12 6-12 20')+glove(18,116)+arm('M110 90q20-14 30-34')+pointer(142,50);
+  }else if(pose==='torn'){
+    /* two doors, one Bit: eyes glance between them (CSS), a hand points each way, a sweat drop */
+    eyes='<g class="bit-eyes">'+px(52,72,8,14)+px(80,72,8,14)+'</g>';
+    mouth=line('M60 100q3-3 6 0t6 0 6 0 6 0',3.2);
+    arms=arm('M30 94q-16-4-24-18')+glove(5,74)+arm('M110 94q16-4 24-18')+glove(135,74);
+    extra='<path d="M118 50q-7 9 0 13q7-4 0-13z" fill="#9fd8ff"'+sw(2.5)+'/>';
   }else if(pose==='careful'){
     /* both palms out at chest height: "wait, watch this" */
     eyes=line('M51 79h10M79 79h10',4.2);
@@ -427,31 +433,15 @@ NG.refreshProgress=refreshProgress;
 /* ---------- header, map menu, footer ---------- */
 function renderHeader(){
   var el=$('[data-shell="header"]');if(!el)return;
-  var here=document.body.getAttribute('data-module')||'';
-  var items=NG.MODULES.map(function(m){
-    var pct=moduleProgress(m.id);
-    var state=!m.ready?icon('lock','',''):(pct===100?icon('check'):'<span class="muted">'+pct+'%</span>');
-    var inner='<span class="mapnav__num">'+m.num+'</span><span class="mapnav__title">'+esc(m.title)+'</span>'+state;
-    if(m.ready)return '<li><a class="mapnav__item" href="'+ROOT+m.file+'"'+(here===m.id?' aria-current="page"':'')+'>'+inner+'</a></li>';
-    return '<li><span class="mapnav__item" aria-disabled="true" title="Not built yet">'+inner+'<span class="sr-only">(locked)</span></span></li>';
-  }).join('');
   el.className='shell-header';
   el.innerHTML='<div class="shell-header__in">'+
     '<a class="brand" href="'+ROOT+'index.html" aria-label="NousGate home">'+logo()+'<span class="brand__text">'+logoWord('NousGate','brand__word')+'<span class="brand__sub">WIX1003 Computer Systems and Organisation</span></span></a>'+
-    '<div class="mapnav"><button class="hbtn" type="button" aria-expanded="false" aria-controls="mapnav-panel">'+icon('map')+'<span>Module map</span>'+icon('chevron-down')+'</button>'+
-      '<div class="mapnav__panel" id="mapnav-panel" hidden><ul class="mapnav__list">'+items+'</ul>'+
-      '<div class="mapnav__foot"><a class="btn btn--small" href="'+ROOT+'index.html">'+icon('home')+'Home</a><a class="btn btn--small" href="'+ROOT+'game.html">'+icon('trophy')+'Play</a><a class="btn btn--small" href="'+ROOT+'styleguide.html">'+icon('palette')+'Style guide</a></div></div></div>'+
+    '<a class="hbtn" href="'+ROOT+'world.html">'+icon('door')+'<span>Corridor</span></a>'+
     '<span class="grow"></span>'+
-    '<div class="hprogress"><span>Overall</span><span class="meter" data-overall style="--meter-w:90px"></span><b data-overall-pct>0%</b></div>'+
+    '<span data-hud></span>'+
     '<button class="hbtn hbtn--icon" type="button" data-theme-toggle></button>'+
     '<button class="hbtn" type="button" data-calm-toggle>'+icon('wind')+'<span>Calm motion</span></button>'+
   '</div>';
-  var btn=$('.mapnav .hbtn',el),panel=$('#mapnav-panel',el);
-  function close(){panel.hidden=true;btn.setAttribute('aria-expanded','false');}
-  btn.addEventListener('click',function(){var open=panel.hidden;panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));
-    if(open){replay(panel,'is-opening');var f=$('a,[tabindex]',panel);if(f)f.focus();}});
-  document.addEventListener('click',function(e){if(!panel.hidden&&!e.target.closest('.mapnav'))close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){close();btn.focus();}});
   syncToggles();
 }
 function syncToggles(){
@@ -463,7 +453,7 @@ function renderFooter(){
   var el=$('[data-shell="footer"]');if(!el)return;
   el.className='shell-footer';
   el.innerHTML='<span>NousGate, a revision site for WIX1003. Progress is saved in this browser only.</span>'+
-    '<span class="cluster"><a href="'+ROOT+'index.html">Home</a><a href="'+ROOT+'styleguide.html">Style guide</a><button class="btn btn--small" type="button" data-reset-progress>'+icon('reset')+'Reset my progress</button></span>';
+    '<span class="cluster"><a href="'+ROOT+'index.html">Home</a><button class="btn btn--small" type="button" data-reset-progress>'+icon('reset')+'Reset my progress</button></span>';
 }
 
 /* ---------- module page: one section per page, Previous / Next, curtain transition, done toggles, print ----------
@@ -707,6 +697,7 @@ function hydrate(root){
   (NG.hydrateExtra||[]).forEach(function(f){f(root);});
 }
 NG.hydrate=hydrate;
+NG.drapeArt=drapeArt;NG.gloveArt=gloveArt;NG.logo=logo;
 
 /* stage menu: the glove glides to whichever item is hovered or focused */
 function initMenu(ul){
@@ -719,7 +710,7 @@ function initMenu(ul){
   if(btns[0]){point(btns[0]);window.addEventListener('resize',function(){var p=$('.menu-btn.is-pointed',ul)||btns[0];point(p);});}
 }
 /* tap Bit to see the next pose */
-var POSES=['idle','explaining','pointing','thinking','careful','celebrating','confused'];
+var POSES=['idle','explaining','pointing','thinking','careful','celebrating','confused','torn'];
 function initBitCycle(b){
   if(b._ng)return;b._ng=1;var k=0;
   b.addEventListener('click',function(){k=(k+1)%POSES.length;var span=$('[data-bit]',b)||b;span.innerHTML=bit(POSES[k],'Bit, '+POSES[k]);
@@ -1165,6 +1156,7 @@ function initQuiz(el){
       '<button class="btn" type="button" data-again>'+icon('shuffle')+'New round</button></div></div></div>';
     var r=$('[data-retry]',body);if(r)r.addEventListener('click',function(){start(missed.filter(function(q){return !q.retrieval;}));});
     $('[data-again]',body).addEventListener('click',setup);
+    if(NG.quizHook&&NG.quizHook.finished)NG.quizHook.finished(results,body);
   }
   el.addEventListener('keydown',function(e){if(answered||!round.length)return;var opts=$('.opts',body);if(!opts||opts.hidden)return;
     var n='1234'.indexOf(e.key);if(n>-1){var b=$$('.opt',body)[n];if(b){e.preventDefault();b.click();}}});

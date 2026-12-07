@@ -9,8 +9,9 @@ var NG=window.NG;if(!NG)return;
 var ROOT=document.documentElement.getAttribute('data-root')||'';
 var SKEY='nousgate:session';
 
-/* game.css styles the quiz additions too */
-var css=document.createElement('link');css.rel='stylesheet';css.href=ROOT+'game.css';document.head.appendChild(css);
+/* rpg.css styles the quiz additions and the header HUD; rpg.js fills the HUD. Game screens link both themselves. */
+if(!document.querySelector('link[href$="rpg.css"]')){var css=document.createElement('link');css.rel='stylesheet';css.href=ROOT+'rpg.css';document.head.appendChild(css);}
+if(!document.querySelector('script[src$="rpg.js"]')){var js=document.createElement('script');js.src=ROOT+'rpg.js';document.head.appendChild(js);}
 
 /* ---------- session and API ---------- */
 function session(){try{return JSON.parse(localStorage.getItem(SKEY))||null;}catch(e){return null;}}
@@ -43,7 +44,7 @@ function levelUp(d,at,before){
   NG.toast((before||'')+'Level up! Level '+d.level+': '+d.title+'.'+(d.gift?' '+d.gift:''));
   NG.announce('Level up. You are now level '+d.level+', '+d.title+'.');
 }
-function playLink(){return '<a href="'+ROOT+'game.html#shop">Open the shop</a>';}
+function playLink(){return '<a href="'+ROOT+'shop.html">Open the shop</a>';}
 
 /* ---------- battle quiz ---------- */
 /* the battle menu last clicked, so the Flee question appears under the right quiz */
@@ -86,7 +87,9 @@ NG.quizHook={
   answered:function(r,body,bitSays){
     if(!loggedIn()||r.q.retrieval)return;
     var ex=body.querySelector('.explain');
-    api('POST','quiz/answer',{qid:r.q.id,pick:r.pick,hint:!!r.hint,charm:!!r.keep}).then(function(d){
+    /* the arena's rewards screen waits for the last answer to be paid before it counts up */
+    NG.backend.last=api('POST','quiz/answer',{qid:r.q.id,pick:r.pick,hint:!!r.hint,charm:!!r.keep});
+    NG.backend.last.then(function(d){
       if(!d.tracked||!ex)return;
       var t=rewardText(d);
       var line=document.createElement('p');line.className='gh-reward';
