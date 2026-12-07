@@ -231,30 +231,70 @@ html:not(.calm) .hud__coins.is-short{animation:rpg-shake .45s var(--ease-spring)
 /* icon discs, one colour per item type */
 .ico--tutor{--ico:var(--p-magenta)}.ico--hint{--ico:var(--p-cyan)}.ico--flee{--ico:var(--p-mint)}.ico--boost{--ico:var(--p-yellow)}.ico--upgrade{--ico:var(--p-lilac)}
 
-/* ---------- shop: list left, detail right ---------- */
-.shop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--sp-5) var(--sp-7);align-items:start}
-.shop__list{list-style:none;margin:0;padding:0 0 0 calc(var(--glove-w) + 6px);display:grid;gap:.6rem}
-.shop__row{display:flex;align-items:center;gap:.8rem;min-height:56px;padding:.35rem 1rem .35rem .4rem;background:var(--c-surface);border:var(--bw-2) solid var(--c-line);border-radius:999px;
-  font-weight:700;cursor:pointer;outline:none;transition:transform var(--dur-2) var(--ease-spring),background var(--dur-1)}
-.shop__row.is-pointed{background:linear-gradient(#ffe98a,#ffd23f);color:var(--p-ink);transform:translateX(8px)}
-.shop__row:focus-visible{box-shadow:0 0 0 3px var(--c-focus)}
-.shop__row.is-locked .shop__ico{filter:saturate(.2)}
-.shop__row.is-locked .shop__name{opacity:.7}
-.shop__ico,.shop__big{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:var(--bw-2) solid var(--p-ink);background:var(--ico,var(--p-cyan));color:var(--p-ink)}
-.shop__ico .icon{width:22px;height:22px}
-.shop__name{flex:1;min-width:0}
-.shop__price{display:inline-flex;align-items:center;gap:.3rem;font-family:var(--f-display);font-variant-numeric:tabular-nums;white-space:nowrap}
-.shop__price .coin{width:20px;height:20px}
-.shop__detail{min-height:250px}
-.shop__big{width:72px;height:72px;margin-bottom:var(--sp-3)}
-.shop__big .icon{width:38px;height:38px}
-.shop__h{margin:0 0 .4rem;font-family:var(--f-display);font-size:var(--fs-lg)}
-.shop__detail p{margin:0 0 .6rem}
-.shop__cost{display:flex;align-items:center;gap:.4rem;font-weight:700}
-.shop__cost b{font-family:var(--f-display);font-size:1.5rem}
-.shop__held{display:flex;align-items:center;gap:.35rem;font-weight:700}
-.shop__why{display:flex;gap:.4rem;align-items:flex-start;color:var(--c-error-text);font-weight:700}
-.shop__why .icon{flex:none}
+/* ---------- shop: a shopfront, Bit behind the counter, wares on top, the pointed one on the plaque ---------- */
+.sf{--kw:270px;--wall-h:340px;position:relative;isolation:isolate;overflow:hidden;background:var(--tex-gate),var(--c-surface);border:var(--bw-3) solid var(--c-line);border-radius:var(--r-sheet);box-shadow:var(--sh-cut)}
+.sf__wall{position:relative;height:var(--wall-h)}
+.sf__awning{position:absolute;inset:-3px 0 auto;height:44px;filter:drop-shadow(0 5px 0 var(--c-shade));
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg stroke='%231b1d3a' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M0 -4h22v34a11 11 0 0 1-22 0z' fill='%23f05a45'/%3E%3Cpath d='M22 -4h22v34a11 11 0 0 1-22 0z' fill='%23f8f9ff'/%3E%3C/g%3E%3C/svg%3E") 0 0/44px 44px repeat-x}
+.sf__sign{position:absolute;top:66px;left:5%;padding:.4rem 1.1rem;font:800 1.35rem/1 var(--f-display);color:var(--p-ink);background:var(--p-yellow);border:var(--bw-2) solid var(--p-ink);border-radius:10px;
+  box-shadow:0 0 0 4px var(--c-rim),0 0 0 5.5px var(--c-rim-edge);transform:rotate(-4deg);transform-origin:50% -24px}
+.sf__sign::before{content:"";position:absolute;left:20%;right:20%;bottom:calc(100% + 4px);height:24px;border:2px solid var(--c-text);border-bottom:0;opacity:.7}
+.sf__shelf{position:absolute;display:flex;align-items:flex-end;gap:10px;padding:0 12px}
+.sf__shelf::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:var(--sc-wood-hi);border:var(--bw-2) solid var(--c-line);border-radius:4px;box-shadow:0 4px 0 var(--c-shade)}
+.sf__shelf svg{display:block;flex:none}
+.sf__shelf--a{left:4%;top:128px}
+.sf__shelf--b{right:3%;top:110px}
+.sf__shelf--c{left:34%;top:96px}
+.sf__keeper{position:absolute;z-index:1;right:16%;bottom:calc(var(--kw) * -.27);width:var(--kw)}
+.sf__keeper .bit-mascot{display:block;width:100%;height:auto}
+.sf__counter{position:relative;z-index:2;padding:30px clamp(.8rem,3vw,1.6rem) 22px;border-top:var(--bw-3) solid var(--c-line);
+  background:linear-gradient(90deg,transparent calc(100% - 3px),rgba(0,0,0,.2) 0) 0 0/128px 100%,var(--sc-wood)}
+.sf__counter::before{content:"";position:absolute;inset:0 0 auto;height:16px;background:var(--sc-wood-hi);border-bottom:var(--bw-3) solid var(--c-line)}
+.sf__wares{position:absolute;left:4%;bottom:calc(100% - 12px);display:flex;align-items:flex-end;gap:18px;margin:0;padding:0;list-style:none}
+.ware{display:grid;justify-items:center;cursor:pointer;outline:none;border-radius:16px}
+.ware:focus-visible{outline:3px solid var(--c-focus);outline-offset:4px}
+.ware__disc{--d:76px;position:relative;display:grid;place-items:center;width:var(--d);height:var(--d);border-radius:50%;background:var(--ico,var(--p-cyan));color:var(--p-ink);
+  border:var(--bw-3) solid var(--p-ink);box-shadow:0 0 0 4px var(--c-rim),0 0 0 5.5px var(--c-rim-edge);transition:transform var(--dur-2) var(--ease-spring)}
+.ware__disc>.icon{width:44%;height:44%}
+.ware__tag{position:relative;margin-top:-4px;display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-width:58px;padding:.15rem .5rem;
+  background:var(--p-paper);color:var(--p-ink);border:var(--bw-2) solid var(--p-ink);border-radius:8px;font:800 1rem/1.25 var(--f-display);font-variant-numeric:tabular-nums;box-shadow:0 3px 0 var(--c-line)}
+.ware__tag .coin{width:16px;height:16px;box-shadow:inset 0 0 0 2px #ffe27f}
+.ware__tag .icon{width:14px;height:14px}
+.ware.is-pointed .ware__disc{transform:translateY(-12px) rotate(-4deg);box-shadow:0 0 0 4px var(--p-gold),0 0 0 6.5px var(--p-ink),0 12px 0 2px var(--c-shade)}
+.ware.is-pointed .ware__tag{background:var(--p-gold)}
+.ware.is-owned .ware__tag{background:var(--p-mint)}
+.ware.is-locked .ware__disc{filter:saturate(.25) brightness(.92)}
+.ware__lock{position:absolute;right:-6px;bottom:-4px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--p-paper);border:var(--bw-2) solid var(--p-ink)}
+.ware__lock .icon{width:14px;height:14px}
+.sf__plaque{min-height:132px;padding:1rem 1.25rem;background:var(--sc-wood-dark);color:#f8f9ff;border:var(--bw-3) solid var(--c-line);border-radius:14px;
+  box-shadow:inset 0 5px 0 rgba(0,0,0,.35),0 0 0 3px var(--sc-wood-hi)}
+.sf__plaque-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.sf__name{margin:0;font:800 var(--fs-lg)/1.15 var(--f-display);color:var(--p-gold)}
+.sf__price{display:inline-flex;align-items:center;gap:.4rem;margin:0;font:800 1.7rem/1 var(--f-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sf__price s{font-size:1rem;opacity:.7}
+.sf__desc{margin:.45rem 0 0;max-width:62ch;line-height:1.45}
+.sf__note{display:flex;align-items:center;gap:.4rem;margin:.5rem 0 0;font-weight:700;color:var(--p-trace)}
+.sf__note.is-warn{color:#ffb4a6}
+.sf__note .icon{flex:none}
+/* Bit is standing in the shop, so the dialogue box drops his portrait */
+.rpg:has(.sf) .rpg-say__face{display:none}
+@media (max-width:900px){
+  .sf{--kw:230px;--wall-h:280px}
+  .sf__counter{padding-top:26px}
+  .sf__wares{position:static;justify-content:center;flex-wrap:wrap;margin:6px 0 18px}
+}
+@media (max-width:600px){
+  .sf{--kw:170px;--wall-h:230px}
+  .sf__keeper{right:4%}
+  .sf__shelf--a,.sf__shelf--c{display:none}
+  .sf__shelf--b{left:4%;right:auto;top:132px}
+  .sf__sign{top:56px}
+  .sf__wares{gap:10px}
+  .ware__disc{--d:54px}
+  .ware__tag{min-width:48px;font-size:.9rem;padding:.1rem .35rem}
+  .sf__plaque{min-height:150px;padding:.8rem .9rem}
+  .sf__price{font-size:1.4rem}
+}
 
 /* ---------- menu: Bit and Gear tabs ---------- */
 .askbit{display:grid;gap:var(--sp-2);max-width:720px}
@@ -333,8 +373,7 @@ html:not(.calm) .hud__coins.is-short{animation:rpg-shake .45s var(--ease-spring)
 .arena-fight>.btn-row{margin-top:var(--sp-3)}
 
 @media (max-width:760px){
-  .shop,.nboard,.arena{grid-template-columns:minmax(0,1fr)}
-  .shop__detail{min-height:0}
+  .nboard,.arena{grid-template-columns:minmax(0,1fr)}
   .askbit--locked{flex-direction:column;align-items:flex-start}
   .askbit__bit{width:96px}
 }

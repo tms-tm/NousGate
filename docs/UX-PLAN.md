@@ -143,22 +143,23 @@ SETUP                                   REWARDS (after the last question)
 
 ```
 +------------------------------------------------------------+
-|  (Bit behind the counter) "What can I get you?"  coin x 23  |
-| +----------------------------+---------------------------+ |
-| | > Bit tutor          15    |   [big item icon]         | |
-| |   Hint scroll         3    |   Hint scroll             | |
-| |   Flee charm          4    |   Shows the question's    | |
-| |   Boost               6    |   hint in a battle.       | |
-| |   Hint upgrade       10    |   You have x 1            | |
-| +----------------------------+---------------------------+ |
-| [Bit] Buy Hint scroll for 3 coins?       > Yes    No       |
+| /\/\/\/\/\/\/\/\ awning /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\ |
+|  [Open]        shelf: LED, chip           shelf: coins     |
+|  shelf: jar, chip, LED              (Bit, behind counter)  |
+|  (15) (3) (4) (6) (10)  <- items on the counter top        |
+|============================================================|
+| +--------------------------------------------------------+ |
+| | Hint scroll                                     coin 3 | |
+| | Shows the question's hint.   You have 1.               | |
+| +--------------------------------------------------------+ |
 +------------------------------------------------------------+
+| Buy Hint scroll for 3 coins?             > Yes    No       |
 ```
 
 - **Job:** spend coins. **Primary action:** Buy the focused item.
-- **Borrowed:** the shopkeeper counter: list on the left, details on the right, coins always in view, "Buy? Yes / No" in the dialogue box.
+- **Borrowed:** the shopkeeper counter. The composition follows a classic counter shop scene (items standing on the counter, the keeper leaning behind it, a dark panel on the counter front naming the pointed item and its price), drawn in NousGate's own paper style: indigo stage-plank counter, tomato and white awning from the Shop door, paper circuit parts on the shelves. Left and right move along the counter; the pointed item lifts with a gold rim. Bit's pose follows what he says (pointing, explaining at "Buy?", celebrating after a purchase, careful when short, thinking at a locked item), so the dialogue box drops his portrait here. Below 900px the items move into the counter front above the plaque.
 - **Five rows** (Q14): the two hint upgrades are one row that shows the next level you can buy, or "Fully upgraded".
-- **States:** a locked item shows its reason in the details ("Reach level 3"), and its row is dimmed with a lock. Short of coins: the coin counter shakes once and Bit says "You need 2 more coins for Boost." After buying, the coins count down; that is the only purchase animation.
+- **States:** a locked item shows its reason in the details ("Reach level 3"), and the item is dimmed with a lock badge. Short of coins: the coin counter shakes once and Bit says "You need 2 more coins for Boost." After buying, the coins count down; that is the only purchase animation.
 - **Data:** `GET /api/shop`, `POST /api/shop/buy`.
 - **Not on it:** your inventory (that is Gear), level stats.
 

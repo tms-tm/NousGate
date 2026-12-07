@@ -216,6 +216,23 @@ var DOORS={
   board:{name:'The notice board',href:'board.html',label:'Notice board',line:'See where you stand among your classmates. Press Enter to go in.',lock:1}
 };
 /* door props drawn as paper cut-outs; colours are palette tokens, so both themes match */
+/* Shop back wall: awning, an Open sign on strings, shelves of paper circuit parts, and Bit standing behind the counter (all original art) */
+function shopWall(){
+  var K=' stroke="#1b1d3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  var P={
+    chip:[56,38,'<path d="M14 4v6M24 4v6M34 4v6M44 4v6M14 28v6M24 28v6M34 28v6M44 28v6" fill="none"'+K+'/><rect x="6" y="9" width="46" height="20" rx="3" fill="#2a2f6e"'+K+'/><circle cx="13" cy="15" r="2.5" fill="#7fe0ff"/><text x="31" y="23" text-anchor="middle" fill="#e6eaff" style="font:700 8px var(--f-display)">AND</text>'],
+    led:[30,52,'<path d="M10 30v18M20 30v14" fill="none"'+K+'/><path d="M4 30V16a11 11 0 0 1 22 0v14z" fill="#f05a45" fill-opacity=".9"'+K+'/><rect x="2" y="28" width="26" height="5" rx="2" fill="#f05a45"'+K+'/><path d="M9 11q3-4 7-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>'],
+    jar:[44,52,'<rect x="6" y="4" width="32" height="8" rx="3" fill="#a98bf5"'+K+'/><path d="M8 12h28v32a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="#cdeffd" fill-opacity=".75"'+K+'/>'+
+      '<g'+K+' stroke-width="2"><rect x="12" y="30" width="14" height="6" rx="3" fill="#e2b876" transform="rotate(-20 19 33)"/><rect x="20" y="38" width="14" height="6" rx="3" fill="#e2b876" transform="rotate(15 27 41)"/><rect x="13" y="20" width="14" height="6" rx="3" fill="#e2b876" transform="rotate(8 20 23)"/></g>'],
+    coins:[42,34,'<g'+K+'><ellipse cx="21" cy="26" rx="16" ry="5" fill="#e0ac10"/><ellipse cx="21" cy="20" rx="16" ry="5" fill="#ffcf3a"/><ellipse cx="19" cy="13" rx="16" ry="5" fill="#ffcf3a"/><ellipse cx="22" cy="7" rx="14" ry="4.5" fill="#ffe27f"/></g>'],
+    spool:[40,44,'<rect x="4" y="4" width="32" height="7" rx="3" fill="#2e3480"'+K+'/><rect x="9" y="11" width="22" height="22" fill="#ef6aa8"'+K+'/><path d="M9 17h22M9 23h22M9 29h22" stroke="#1b1d3a" stroke-width="1.5" opacity=".45"/><rect x="4" y="33" width="32" height="7" rx="3" fill="#2e3480"'+K+'/>']
+  };
+  function shelf(cls,list){return '<span class="sf__shelf '+cls+'" aria-hidden="true">'+list.map(function(n){var p=P[n];return '<svg viewBox="0 0 '+p[0]+' '+p[1]+'" width="'+p[0]+'" height="'+p[1]+'">'+p[2]+'</svg>';}).join('')+'</span>';}
+  return '<div class="sf__wall"><span class="sf__awning" aria-hidden="true"></span><span class="sf__sign" aria-hidden="true">Open</span>'+
+    shelf('sf__shelf--a',['jar','chip','led'])+shelf('sf__shelf--b',['coins','spool'])+shelf('sf__shelf--c',['led','chip'])+
+    '<span class="sf__keeper" data-keeper aria-hidden="true"></span></div>';
+}
+
 function doorArt(id){
   var K=' stroke="#1b1d3a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',f=function(v){return ' style="fill:var('+v+')"';};
   var arch='M20 200V52Q20 14 75 14Q130 14 130 52V200Z',panel='M33 200V58Q33 28 75 28Q117 28 117 58V200Z';
@@ -387,36 +404,43 @@ SCREENS.shop=function(){
     draw();
   }).catch(function(x){root.innerHTML='<div class="rpg-panel rpg-empty"><p>'+esc(x.message)+'</p></div>';R.say(x.message,'careful');});}
   function owned(it){return it.permanent&&it.held>0;}
+  /* Bit behind the counter takes the pose of whatever he is saying */
+  function pose(p){var k=$('[data-keeper]',root);if(k&&k.getAttribute('data-pose')!==p){k.setAttribute('data-pose',p);k.innerHTML=NG.bit(p);}}
+  function talk(t,p){if(R.asking)return;R.say(t,p);pose(p);}
   function draw(){
-    root.innerHTML='<div class="shop rpg-panel">'+
-      '<ul class="shop__list" data-list aria-label="Items for sale">'+items.map(function(it,k){
-        return '<li class="shop__row'+(it.state==='locked'?' is-locked':'')+(owned(it)?' is-owned':'')+'" data-k="'+k+'" role="button" aria-describedby="shop-detail">'+
-          '<span class="shop__ico ico--'+it.type.toLowerCase()+'">'+NG.icon(ICON[it.type]||'star')+'</span><span class="shop__name">'+esc(it.name)+'</span>'+
-          (owned(it)?'<span class="shop__price">Yours</span>':'<span class="shop__price"><span class="coin" aria-hidden="true"></span>&times; '+it.price+'<span class="sr-only"> coins</span></span>')+'</li>';}).join('')+'</ul>'+
-      '<section class="shop__detail rpg-sub" id="shop-detail" data-detail aria-live="polite"></section></div>';
-    R.list($('[data-list]',root),{items:'.shop__row',axis:'y',start:sel,onFocus:function(el,k){sel=k;detail(items[k]);},onChoose:function(el,k){buy(items[k]);}});
+    root.innerHTML='<div class="sf">'+shopWall()+
+      '<div class="sf__counter"><ul class="sf__wares" data-list aria-label="Items for sale">'+items.map(function(it,k){
+        var lock=it.state==='locked'||it.state==='limit';
+        return '<li class="ware'+(lock?' is-locked':'')+(owned(it)?' is-owned':'')+'" data-k="'+k+'" role="button" aria-describedby="shop-detail" aria-label="'+
+          esc(it.name+', '+(owned(it)?'yours':it.price+' coins'+(lock?', locked':'')))+'">'+
+          '<span class="ware__disc ico--'+it.type.toLowerCase()+'" aria-hidden="true">'+NG.icon(ICON[it.type]||'star')+(lock?'<span class="ware__lock">'+NG.icon('lock')+'</span>':'')+'</span>'+
+          '<span class="ware__tag" aria-hidden="true">'+(owned(it)?NG.icon('check')+'Yours':'<span class="coin"></span>'+it.price)+'</span></li>';}).join('')+'</ul>'+
+      '<section class="sf__plaque" id="shop-detail" data-detail aria-live="polite"></section></div></div>';
+    pose('pointing');
+    R.list($('[data-list]',root),{items:'.ware',axis:'x',glove:false,start:sel,onFocus:function(el,k){sel=k;detail(items[k]);},onChoose:function(el,k){buy(items[k]);}});
     $('[data-list]',root).addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();buy(items[sel]);}});
-    $$('.shop__row',root)[sel].focus();
+    $$('.ware',root)[sel].focus();
   }
   function detail(it){
-    var held=it.held&&!owned(it)?'<p class="shop__held">You have '+it.held+'.</p>':'';
-    var why=it.state==='locked'||it.state==='limit'?'<p class="shop__why">'+NG.icon('lock')+esc(it.reason||'You are carrying as many as you can.')+'</p>':'';
-    $('[data-detail]',root).innerHTML='<span class="shop__big ico--'+it.type.toLowerCase()+'" aria-hidden="true">'+NG.icon(ICON[it.type]||'star')+'</span>'+
-      '<h2 class="shop__h">'+esc(it.name)+'</h2><p>'+esc(it.description)+'</p>'+
-      (owned(it)?'<p class="shop__held">'+NG.icon('check')+'Yours.</p>':'<p class="shop__cost"><span class="coin" aria-hidden="true"></span>'+(it.price<it.basePrice?'<s>'+it.basePrice+'</s> ':'')+'<b>'+it.price+'</b> coins</p>')+held+why;
-    R.say(owned(it)?'You already have '+it.name+'.':it.description+' '+it.price+' coins.','pointing');
+    var note=owned(it)?NG.icon('check')+'Yours.':it.state==='locked'||it.state==='limit'?NG.icon('lock')+esc(it.reason||'You are carrying as many as you can.'):it.held?'You have '+it.held+'.':'';
+    $('[data-detail]',root).innerHTML='<div class="sf__plaque-top"><h2 class="sf__name">'+esc(it.name)+'</h2>'+
+      (owned(it)?'':'<p class="sf__price"><span class="coin" aria-hidden="true"></span>'+(it.price<it.basePrice?'<s>'+it.basePrice+'</s>':'')+'<b>'+it.price+'</b><span class="sr-only"> coins</span></p>')+'</div>'+
+      '<p class="sf__desc">'+esc(it.description)+'</p>'+(note?'<p class="sf__note'+(/lock/.test(note)&&!owned(it)?' is-warn':'')+'">'+note+'</p>':'');
+    var lock=it.state==='locked'||it.state==='limit';
+    talk(owned(it)?'You already have '+it.name+'.':lock?it.reason||'You are carrying as many as you can.':'That one is '+it.price+' coins. Select it again to buy.',lock?'thinking':'pointing');
   }
   function buy(it){
     if(R.asking)return;
-    if(it.type==='TUTOR'&&owned(it)){R.say('I am already your tutor. Ask me anything from the Bit tab in the Menu.','celebrating');return;}
-    if(owned(it)){R.say('You already have '+it.name+'.','explaining');return;}
-    if(it.state==='locked'||it.state==='limit'){R.say(it.reason||'You are carrying as many '+it.name+'s as you can. Use some in battle first.','careful');return;}
+    if(it.type==='TUTOR'&&owned(it)){talk('I am already your tutor. Ask me anything from the Bit tab in the Menu.','celebrating');return;}
+    if(owned(it)){talk('You already have '+it.name+'.','explaining');return;}
+    if(it.state==='locked'||it.state==='limit'){talk(it.reason||'You are carrying as many '+it.name+'s as you can. Use some in battle first.','thinking');return;}
     if(it.state==='coins'){R.shakeCoins();var short=it.price-(+$('[data-hud-coins]').textContent||0);
-      R.say('You need '+short+' more coin'+(short===1?'':'s')+' for '+it.name+'. Win a few battles and come back.','careful');return;}
+      talk('You need '+short+' more coin'+(short===1?'':'s')+' for '+it.name+'. Win a few battles and come back.','careful');return;}
+    pose('explaining');
     R.ask('Buy '+it.name+' for '+it.price+' coins?','explaining','Yes','No').then(function(yes){
-      if(!yes){R.say('No problem. Anything else?','pointing');return;}
-      B().api('POST','shop/buy',{item:it.id}).then(function(d){R.setCoins(d.balance);return load().then(function(){R.say(d.message,'celebrating');});})
-        .catch(function(x){R.say(x.message,'careful');if(/coin/i.test(x.message))R.shakeCoins();});
+      if(!yes){talk('No problem. Anything else?','pointing');return;}
+      B().api('POST','shop/buy',{item:it.id}).then(function(d){R.setCoins(d.balance);return load().then(function(){talk(d.message,'celebrating');});})
+        .catch(function(x){talk(x.message,'careful');if(/coin/i.test(x.message))R.shakeCoins();});
     });
   }
   R.say('Welcome to my shop. Have a look around.','pointing');

@@ -26,7 +26,7 @@ Four presenters, one per package. Times are targets; the whole run is about 6.5 
 ## 2:00 to 4:30 Live demo on the website (member 3 drives, member 4 for AI)
 
 1. **Log in:** on the title screen press Play, then "Use the demo file" (`demo` / `1234`). In the corridor press Menu (or Esc): the Profile shows level 2 Pull-up Resistor, 20 coins, 10 of 47 concepts, Bit tutor not owned.
-2. **Buy a hint scroll:** walk to the Shop door, point at Hint scroll, press Enter, answer Yes in Bit's box (3 coins; the coins in the corner drop to 17). Point at Bit tutor too: "Buy?" works the same, or the coins shake if you are short.
+2. **Buy a hint scroll:** walk to the Shop door, press Right to point at Hint scroll on the counter, press Enter, answer Yes in Bit's box (3 coins; the coins in the corner drop to 17). Point at Bit tutor too: "Buy?" works the same, or the coins shake if you are short.
 3. **Battle:** walk to the Battle arena, pick chapter A (the bag shows 1 hint scroll), To battle, Start battle. Answer one question right: point at the gold line "+2 coins, +10 XP" that Java sent back.
 4. **Use the hint:** on the next question press Item. Java takes the scroll from the inventory and sends back the hint ("0 scrolls left").
 5. **Explain my mistake (AI):** answer one question wrong on purpose, press "Explain this". Bit's bubble shows the AI's explanation. Say: "Java graded it and sent the AI the facts; the AI only explains."
