@@ -1,0 +1,784 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.089 --> 00:00:02.270 align:start position:0%
+ 
+welcome<00:00:00.900><c> to</c><00:00:01.050><c> digital</c><00:00:01.199><c> electronics</c><00:00:01.920><c> lecture</c>
+
+00:00:02.270 --> 00:00:02.280 align:start position:0%
+welcome to digital electronics lecture
+ 
+
+00:00:02.280 --> 00:00:04.370 align:start position:0%
+welcome to digital electronics lecture
+series<00:00:02.490><c> i</c><00:00:02.790><c> professor</c><00:00:03.419><c> is</c><00:00:03.540><c> s</c><00:00:03.689><c> Dholakia</c><00:00:04.200><c> is</c>
+
+00:00:04.370 --> 00:00:04.380 align:start position:0%
+series i professor is s Dholakia is
+ 
+
+00:00:04.380 --> 00:00:06.619 align:start position:0%
+series i professor is s Dholakia is
+going<00:00:04.710><c> to</c><00:00:04.830><c> explain</c><00:00:05.220><c> you</c><00:00:05.400><c> decimal</c><00:00:06.029><c> to</c><00:00:06.210><c> BCD</c>
+
+00:00:06.619 --> 00:00:06.629 align:start position:0%
+going to explain you decimal to BCD
+ 
+
+00:00:06.629 --> 00:00:08.900 align:start position:0%
+going to explain you decimal to BCD
+encoder<00:00:07.109><c> in</c><00:00:07.350><c> this</c><00:00:07.529><c> session</c><00:00:07.710><c> and</c><00:00:08.099><c> to</c>
+
+00:00:08.900 --> 00:00:08.910 align:start position:0%
+encoder in this session and to
+ 
+
+00:00:08.910 --> 00:00:11.060 align:start position:0%
+encoder in this session and to
+understand<00:00:09.330><c> decimal</c><00:00:09.780><c> to</c><00:00:09.900><c> BCD</c><00:00:10.260><c> encoder</c><00:00:10.620><c> first</c>
+
+00:00:11.060 --> 00:00:11.070 align:start position:0%
+understand decimal to BCD encoder first
+ 
+
+00:00:11.070 --> 00:00:12.799 align:start position:0%
+understand decimal to BCD encoder first
+I'll<00:00:11.250><c> explain</c><00:00:11.370><c> you</c><00:00:11.790><c> the</c><00:00:11.969><c> basics</c><00:00:12.389><c> regarding</c>
+
+00:00:12.799 --> 00:00:12.809 align:start position:0%
+I'll explain you the basics regarding
+ 
+
+00:00:12.809 --> 00:00:15.200 align:start position:0%
+I'll explain you the basics regarding
+decimal<00:00:13.259><c> to</c><00:00:13.380><c> be</c><00:00:13.500><c> silly</c><00:00:13.710><c> encoder</c><00:00:14.130><c> after</c><00:00:15.030><c> that</c>
+
+00:00:15.200 --> 00:00:15.210 align:start position:0%
+decimal to be silly encoder after that
+ 
+
+00:00:15.210 --> 00:00:17.810 align:start position:0%
+decimal to be silly encoder after that
+we<00:00:15.420><c> will</c><00:00:15.540><c> make</c><00:00:15.809><c> truth</c><00:00:16.529><c> table</c><00:00:16.949><c> of</c><00:00:17.100><c> decimal</c><00:00:17.699><c> to</c>
+
+00:00:17.810 --> 00:00:17.820 align:start position:0%
+we will make truth table of decimal to
+ 
+
+00:00:17.820 --> 00:00:21.590 align:start position:0%
+we will make truth table of decimal to
+BCD<00:00:18.480><c> encoder</c><00:00:18.900><c> then</c><00:00:19.800><c> we</c><00:00:20.070><c> will</c><00:00:20.220><c> find</c><00:00:20.600><c> boolean</c>
+
+00:00:21.590 --> 00:00:21.600 align:start position:0%
+BCD encoder then we will find boolean
+ 
+
+00:00:21.600 --> 00:00:24.200 align:start position:0%
+BCD encoder then we will find boolean
+expressions<00:00:22.260><c> of</c><00:00:22.410><c> decimal</c><00:00:23.250><c> to</c><00:00:23.369><c> BCD</c><00:00:23.789><c> encoder</c>
+
+00:00:24.200 --> 00:00:24.210 align:start position:0%
+expressions of decimal to BCD encoder
+ 
+
+00:00:24.210 --> 00:00:26.300 align:start position:0%
+expressions of decimal to BCD encoder
+and<00:00:24.480><c> at</c><00:00:24.750><c> then</c><00:00:24.960><c> and</c><00:00:25.260><c> explain</c><00:00:25.619><c> you</c><00:00:25.769><c> how</c><00:00:25.980><c> we</c><00:00:26.039><c> can</c>
+
+00:00:26.300 --> 00:00:26.310 align:start position:0%
+and at then and explain you how we can
+ 
+
+00:00:26.310 --> 00:00:28.519 align:start position:0%
+and at then and explain you how we can
+connect<00:00:26.699><c> circuit</c><00:00:27.180><c> of</c><00:00:27.330><c> decimal</c><00:00:28.050><c> to</c><00:00:28.170><c> BCD</c>
+
+00:00:28.519 --> 00:00:28.529 align:start position:0%
+connect circuit of decimal to BCD
+ 
+
+00:00:28.529 --> 00:00:31.700 align:start position:0%
+connect circuit of decimal to BCD
+encoder<00:00:28.980><c> so</c><00:00:29.939><c> when</c><00:00:30.119><c> we</c><00:00:30.269><c> say</c><00:00:30.539><c> decimal</c><00:00:31.140><c> to</c><00:00:31.289><c> BCD</c>
+
+00:00:31.700 --> 00:00:31.710 align:start position:0%
+encoder so when we say decimal to BCD
+ 
+
+00:00:31.710 --> 00:00:35.270 align:start position:0%
+encoder so when we say decimal to BCD
+encoder<00:00:32.099><c> then</c><00:00:32.880><c> this</c><00:00:33.210><c> encoder</c><00:00:33.860><c> that</c><00:00:34.860><c> is</c><00:00:35.040><c> what</c>
+
+00:00:35.270 --> 00:00:35.280 align:start position:0%
+encoder then this encoder that is what
+ 
+
+00:00:35.280 --> 00:00:37.790 align:start position:0%
+encoder then this encoder that is what
+one<00:00:35.550><c> can</c><00:00:35.730><c> easily</c><00:00:36.120><c> simplify</c><00:00:36.329><c> from</c><00:00:37.230><c> its</c><00:00:37.440><c> name</c>
+
+00:00:37.790 --> 00:00:37.800 align:start position:0%
+one can easily simplify from its name
+ 
+
+00:00:37.800 --> 00:00:47.720 align:start position:0%
+one can easily simplify from its name
+you<00:00:38.280><c> see</c><00:00:38.510><c> decimal</c><00:00:41.149><c> means</c><00:00:42.149><c> 0</c><00:00:42.989><c> to</c><00:00:43.579><c> 9</c><00:00:44.579><c> right</c><00:00:46.489><c> to</c><00:00:47.489><c> be</c>
+
+00:00:47.720 --> 00:00:47.730 align:start position:0%
+you see decimal means 0 to 9 right to be
+ 
+
+00:00:47.730 --> 00:00:51.520 align:start position:0%
+you see decimal means 0 to 9 right to be
+CD<00:00:48.590><c> so</c><00:00:49.590><c> BCD</c><00:00:50.039><c> is</c><00:00:50.100><c> what</c><00:00:50.340><c> binary</c><00:00:50.820><c> coded</c><00:00:51.300><c> decimal</c>
+
+00:00:51.520 --> 00:00:51.530 align:start position:0%
+CD so BCD is what binary coded decimal
+ 
+
+00:00:51.530 --> 00:00:57.619 align:start position:0%
+CD so BCD is what binary coded decimal
+so<00:00:52.530><c> that</c><00:00:52.710><c> is</c><00:00:52.860><c> changing</c><00:00:53.460><c> from</c><00:00:53.640><c> 0</c><00:00:54.270><c> 0</c><00:00:54.329><c> 0</c><00:00:54.989><c> 0</c><00:00:55.460><c> to</c><00:00:56.460><c> 1</c><00:00:57.120><c> 0</c>
+
+00:00:57.619 --> 00:00:57.629 align:start position:0%
+so that is changing from 0 0 0 0 to 1 0
+ 
+
+00:00:57.629 --> 00:01:06.770 align:start position:0%
+so that is changing from 0 0 0 0 to 1 0
+0<00:00:57.660><c> 1</c><00:00:58.350><c> right</c><00:01:00.140><c> encoder</c><00:01:03.920><c> so</c><00:01:04.920><c> from</c><00:01:05.189><c> name</c><00:01:05.430><c> itself</c><00:01:05.850><c> we</c>
+
+00:01:06.770 --> 00:01:06.780 align:start position:0%
+0 1 right encoder so from name itself we
+ 
+
+00:01:06.780 --> 00:01:11.560 align:start position:0%
+0 1 right encoder so from name itself we
+can<00:01:06.869><c> easily</c><00:01:07.080><c> design</c><00:01:08.570><c> decimal</c><00:01:09.570><c> to</c><00:01:09.750><c> BCD</c><00:01:10.280><c> encoder</c>
+
+00:01:11.560 --> 00:01:11.570 align:start position:0%
+can easily design decimal to BCD encoder
+ 
+
+00:01:11.570 --> 00:01:15.289 align:start position:0%
+can easily design decimal to BCD encoder
+now<00:01:12.799><c> let</c><00:01:13.799><c> me</c><00:01:14.010><c> explain</c><00:01:14.040><c> you</c><00:01:14.490><c> this</c><00:01:14.760><c> by</c><00:01:15.000><c> block</c>
+
+00:01:15.289 --> 00:01:15.299 align:start position:0%
+now let me explain you this by block
+ 
+
+00:01:15.299 --> 00:01:20.390 align:start position:0%
+now let me explain you this by block
+diagram<00:01:15.810><c> first</c><00:01:17.180><c> so</c><00:01:18.180><c> as</c><00:01:18.360><c> if</c><00:01:18.540><c> we</c><00:01:18.720><c> have</c><00:01:19.400><c> decimal</c>
+
+00:01:20.390 --> 00:01:20.400 align:start position:0%
+diagram first so as if we have decimal
+ 
+
+00:01:20.400 --> 00:01:23.740 align:start position:0%
+diagram first so as if we have decimal
+to<00:01:21.000><c> BCD</c><00:01:21.420><c> encoder</c>
+
+00:01:23.740 --> 00:01:23.750 align:start position:0%
+to BCD encoder
+ 
+
+00:01:23.750 --> 00:01:27.910 align:start position:0%
+to BCD encoder
+in<00:01:24.750><c> that</c><00:01:24.990><c> case</c><00:01:25.260><c> we</c><00:01:25.979><c> have</c><00:01:26.190><c> total</c><00:01:26.580><c> ten</c><00:01:27.240><c> inputs</c>
+
+00:01:27.910 --> 00:01:27.920 align:start position:0%
+in that case we have total ten inputs
+ 
+
+00:01:27.920 --> 00:01:35.690 align:start position:0%
+in that case we have total ten inputs
+right<00:01:29.000><c> it</c><00:01:30.000><c> starts</c><00:01:30.800><c> from</c><00:01:31.800><c> zero</c><00:01:32.630><c> one</c><00:01:33.630><c> two</c><00:01:34.110><c> and</c><00:01:34.700><c> it</c>
+
+00:01:35.690 --> 00:01:35.700 align:start position:0%
+right it starts from zero one two and it
+ 
+
+00:01:35.700 --> 00:01:39.410 align:start position:0%
+right it starts from zero one two and it
+goes<00:01:35.909><c> up</c><00:01:36.119><c> to</c><00:01:36.150><c> nine</c><00:01:37.130><c> so</c><00:01:38.130><c> total</c><00:01:38.460><c> 10</c><00:01:38.700><c> inputs</c><00:01:38.970><c> are</c>
+
+00:01:39.410 --> 00:01:39.420 align:start position:0%
+goes up to nine so total 10 inputs are
+ 
+
+00:01:39.420 --> 00:01:44.770 align:start position:0%
+goes up to nine so total 10 inputs are
+there<00:01:39.630><c> and</c><00:01:40.430><c> we</c><00:01:41.430><c> have</c><00:01:41.460><c> total</c><00:01:42.119><c> four</c><00:01:42.420><c> outputs</c>
+
+00:01:44.770 --> 00:01:44.780 align:start position:0%
+there and we have total four outputs
+ 
+
+00:01:44.780 --> 00:01:53.660 align:start position:0%
+there and we have total four outputs
+right<00:01:45.780><c> and</c><00:01:46.110><c> let</c><00:01:46.979><c> us</c><00:01:47.130><c> say</c><00:01:47.390><c> those</c><00:01:48.390><c> are</c><00:01:50.450><c> b0</c><00:01:51.680><c> b1</c><00:01:52.680><c> b2</c>
+
+00:01:53.660 --> 00:01:53.670 align:start position:0%
+right and let us say those are b0 b1 b2
+ 
+
+00:01:53.670 --> 00:02:00.320 align:start position:0%
+right and let us say those are b0 b1 b2
+and<00:01:54.090><c> b3</c><00:01:56.270><c> so</c><00:01:57.270><c> we</c><00:01:57.450><c> have</c><00:01:57.630><c> ten</c><00:01:58.470><c> inputs</c><00:01:58.979><c> and</c><00:01:59.330><c> four</c>
+
+00:02:00.320 --> 00:02:00.330 align:start position:0%
+and b3 so we have ten inputs and four
+ 
+
+00:02:00.330 --> 00:02:03.290 align:start position:0%
+and b3 so we have ten inputs and four
+outputs<00:02:00.630><c> so</c><00:02:01.380><c> that</c><00:02:01.530><c> is</c><00:02:01.710><c> what</c><00:02:01.890><c> decimal</c><00:02:02.610><c> to</c><00:02:02.820><c> BCD</c>
+
+00:02:03.290 --> 00:02:03.300 align:start position:0%
+outputs so that is what decimal to BCD
+ 
+
+00:02:03.300 --> 00:02:07.790 align:start position:0%
+outputs so that is what decimal to BCD
+encoder<00:02:04.250><c> now</c><00:02:05.250><c> let</c><00:02:05.520><c> us</c><00:02:05.550><c> make</c><00:02:05.880><c> a</c><00:02:06.179><c> truth</c><00:02:06.780><c> table</c><00:02:06.990><c> so</c>
+
+00:02:07.790 --> 00:02:07.800 align:start position:0%
+encoder now let us make a truth table so
+ 
+
+00:02:07.800 --> 00:02:09.410 align:start position:0%
+encoder now let us make a truth table so
+that<00:02:07.830><c> will</c><00:02:08.220><c> resolve</c><00:02:08.610><c> your</c><00:02:08.759><c> understanding</c>
+
+00:02:09.410 --> 00:02:09.420 align:start position:0%
+that will resolve your understanding
+ 
+
+00:02:09.420 --> 00:02:16.100 align:start position:0%
+that will resolve your understanding
+right<00:02:10.259><c> so</c><00:02:10.830><c> here</c><00:02:11.039><c> at</c><00:02:11.340><c> input</c><00:02:11.820><c> side</c><00:02:14.930><c> we</c><00:02:15.930><c> have</c>
+
+00:02:16.100 --> 00:02:16.110 align:start position:0%
+right so here at input side we have
+ 
+
+00:02:16.110 --> 00:02:21.860 align:start position:0%
+right so here at input side we have
+decimal<00:02:16.560><c> number</c><00:02:17.540><c> and</c><00:02:18.540><c> at</c><00:02:19.290><c> output</c><00:02:19.860><c> side</c><00:02:20.870><c> we</c>
+
+00:02:21.860 --> 00:02:21.870 align:start position:0%
+decimal number and at output side we
+ 
+
+00:02:21.870 --> 00:02:27.510 align:start position:0%
+decimal number and at output side we
+have<00:02:22.670><c> b0</c><00:02:23.670><c> b1</c><00:02:23.940><c> b2</c><00:02:24.120><c> b3</c><00:02:24.769><c> BC</c><00:02:25.769><c> did</c>
+
+00:02:27.510 --> 00:02:27.520 align:start position:0%
+have b0 b1 b2 b3 BC did
+ 
+
+00:02:27.520 --> 00:02:32.530 align:start position:0%
+have b0 b1 b2 b3 BC did
+now<00:02:28.520><c> here</c><00:02:30.280><c> if</c><00:02:31.280><c> you</c><00:02:31.520><c> observe</c><00:02:31.910><c> this</c><00:02:32.060><c> decimal</c>
+
+00:02:32.530 --> 00:02:32.540 align:start position:0%
+now here if you observe this decimal
+ 
+
+00:02:32.540 --> 00:02:35.890 align:start position:0%
+now here if you observe this decimal
+number<00:02:32.870><c> then</c><00:02:33.350><c> that</c><00:02:33.380><c> is</c><00:02:33.740><c> starting</c><00:02:34.100><c> from</c><00:02:34.310><c> 0</c><00:02:34.730><c> 1</c><00:02:35.330><c> 2</c>
+
+00:02:35.890 --> 00:02:35.900 align:start position:0%
+number then that is starting from 0 1 2
+ 
+
+00:02:35.900 --> 00:02:42.760 align:start position:0%
+number then that is starting from 0 1 2
+3<00:02:36.470><c> 4</c><00:02:37.400><c> 5</c><00:02:38.060><c> 6</c><00:02:38.690><c> 7</c><00:02:39.320><c> 8</c><00:02:39.710><c> &amp;</c><00:02:40.220><c> 9</c><00:02:40.750><c> total</c><00:02:41.750><c> 10</c><00:02:41.990><c> decimal</c><00:02:42.440><c> numbers</c>
+
+00:02:42.760 --> 00:02:42.770 align:start position:0%
+3 4 5 6 7 8 &amp; 9 total 10 decimal numbers
+ 
+
+00:02:42.770 --> 00:02:44.800 align:start position:0%
+3 4 5 6 7 8 &amp; 9 total 10 decimal numbers
+are<00:02:42.950><c> there</c><00:02:43.130><c> and</c><00:02:43.430><c> with</c><00:02:44.180><c> respect</c><00:02:44.330><c> to</c><00:02:44.630><c> this</c>
+
+00:02:44.800 --> 00:02:44.810 align:start position:0%
+are there and with respect to this
+ 
+
+00:02:44.810 --> 00:02:50.020 align:start position:0%
+are there and with respect to this
+decimal<00:02:45.290><c> number</c><00:02:45.590><c> binary</c><00:02:46.430><c> data</c><00:02:46.670><c> are</c><00:02:47.060><c> 0</c><00:02:47.780><c> 0</c><00:02:47.840><c> 0</c><00:02:48.560><c> 0</c><00:02:49.030><c> 0</c>
+
+00:02:50.020 --> 00:02:50.030 align:start position:0%
+decimal number binary data are 0 0 0 0 0
+ 
+
+00:02:50.030 --> 00:03:02.610 align:start position:0%
+decimal number binary data are 0 0 0 0 0
+0<00:02:50.330><c> 0</c><00:02:50.450><c> 1</c><00:02:51.370><c> 0</c><00:02:52.370><c> 0</c><00:02:52.400><c> 1</c><00:02:52.850><c> 0</c><00:02:53.540><c> 0</c><00:02:53.800><c> 0</c><00:02:54.800><c> 1</c><00:02:55.580><c> 1</c><00:02:55.610><c> 0</c><00:02:56.620><c> 1</c><00:02:57.620><c> 0</c><00:02:57.950><c> 0</c><00:02:59.680><c> 0</c><00:03:00.680><c> 1</c><00:03:01.100><c> 0</c><00:03:01.760><c> 1</c><00:03:01.820><c> 0</c>
+
+00:03:02.610 --> 00:03:02.620 align:start position:0%
+0 0 1 0 0 1 0 0 0 1 1 0 1 0 0 0 1 0 1 0
+ 
+
+00:03:02.620 --> 00:03:13.540 align:start position:0%
+0 0 1 0 0 1 0 0 0 1 1 0 1 0 0 0 1 0 1 0
+1<00:03:03.620><c> 1</c><00:03:03.680><c> 0</c><00:03:04.520><c> 0</c><00:03:05.470><c> 1</c><00:03:06.470><c> 1</c><00:03:06.500><c> 1</c><00:03:07.390><c> 1</c><00:03:08.390><c> 0</c><00:03:09.020><c> 0</c><00:03:09.050><c> 0</c><00:03:09.800><c> &amp;</c><00:03:10.130><c> 4</c><00:03:10.520><c> 9</c><00:03:10.880><c> 1</c><00:03:11.750><c> 0</c><00:03:11.960><c> 0</c><00:03:12.770><c> 1</c><00:03:13.220><c> C</c>
+
+00:03:13.540 --> 00:03:13.550 align:start position:0%
+1 1 0 0 1 1 1 1 0 0 0 &amp; 4 9 1 0 0 1 C
+ 
+
+00:03:13.550 --> 00:03:17.170 align:start position:0%
+1 1 0 0 1 1 1 1 0 0 0 &amp; 4 9 1 0 0 1 C
+this<00:03:13.730><c> is</c><00:03:13.880><c> how</c><00:03:14.110><c> this</c><00:03:15.110><c> BCD</c><00:03:15.710><c> binary</c><00:03:16.670><c> data</c><00:03:16.910><c> is</c>
+
+00:03:17.170 --> 00:03:17.180 align:start position:0%
+this is how this BCD binary data is
+ 
+
+00:03:17.180 --> 00:03:22.090 align:start position:0%
+this is how this BCD binary data is
+there<00:03:17.450><c> right</c><00:03:18.380><c> so</c><00:03:19.270><c> now</c><00:03:20.270><c> you</c><00:03:20.330><c> see</c><00:03:20.780><c> we</c><00:03:21.320><c> have</c><00:03:21.350><c> this</c>
+
+00:03:22.090 --> 00:03:22.100 align:start position:0%
+there right so now you see we have this
+ 
+
+00:03:22.100 --> 00:03:25.060 align:start position:0%
+there right so now you see we have this
+truth<00:03:22.460><c> table</c><00:03:22.670><c> and</c><00:03:23.410><c> based</c><00:03:24.410><c> on</c><00:03:24.620><c> this</c><00:03:24.830><c> truth</c>
+
+00:03:25.060 --> 00:03:25.070 align:start position:0%
+truth table and based on this truth
+ 
+
+00:03:25.070 --> 00:03:30.130 align:start position:0%
+truth table and based on this truth
+table<00:03:25.280><c> now</c><00:03:26.030><c> we</c><00:03:26.090><c> can</c><00:03:26.510><c> simplify</c><00:03:29.140><c> boolean</c>
+
+00:03:30.130 --> 00:03:30.140 align:start position:0%
+table now we can simplify boolean
+ 
+
+00:03:30.140 --> 00:03:36.750 align:start position:0%
+table now we can simplify boolean
+expression<00:03:30.940><c> so</c><00:03:32.260><c> C</c><00:03:33.370><c> to</c><00:03:34.370><c> have</c><00:03:34.610><c> B</c><00:03:35.060><c> 3</c><00:03:35.470><c> how</c><00:03:36.470><c> III</c>
+
+00:03:36.750 --> 00:03:36.760 align:start position:0%
+expression so C to have B 3 how III
+ 
+
+00:03:36.760 --> 00:03:42.340 align:start position:0%
+expression so C to have B 3 how III
+relation<00:03:37.760><c> is</c><00:03:37.910><c> there</c><00:03:38.350><c> so</c><00:03:39.350><c> B</c><00:03:39.620><c> 3</c><00:03:39.920><c> that</c><00:03:40.510><c> is</c><00:03:41.510><c> active</c>
+
+00:03:42.340 --> 00:03:42.350 align:start position:0%
+relation is there so B 3 that is active
+ 
+
+00:03:42.350 --> 00:03:46.660 align:start position:0%
+relation is there so B 3 that is active
+high<00:03:42.530><c> in</c><00:03:42.920><c> case</c><00:03:43.370><c> of</c><00:03:43.640><c> 8</c><00:03:44.570><c> &amp;</c><00:03:44.840><c> 9</c><00:03:44.900><c> terminal</c><00:03:45.709><c> right</c><00:03:46.190><c> so</c>
+
+00:03:46.660 --> 00:03:46.670 align:start position:0%
+high in case of 8 &amp; 9 terminal right so
+ 
+
+00:03:46.670 --> 00:03:53.550 align:start position:0%
+high in case of 8 &amp; 9 terminal right so
+B<00:03:46.850><c> 3</c><00:03:47.120><c> that</c><00:03:48.020><c> is</c><00:03:48.170><c> equals</c><00:03:48.530><c> to</c><00:03:48.650><c> 8</c><00:03:49.840><c> terminal</c><00:03:50.860><c> or</c><00:03:52.150><c> 9</c>
+
+00:03:53.550 --> 00:03:53.560 align:start position:0%
+B 3 that is equals to 8 terminal or 9
+ 
+
+00:03:53.560 --> 00:03:57.759 align:start position:0%
+B 3 that is equals to 8 terminal or 9
+terminal<00:03:54.640><c> right</c><00:03:55.640><c> if</c><00:03:56.269><c> you</c><00:03:56.750><c> want</c><00:03:56.959><c> to</c><00:03:57.080><c> solve</c><00:03:57.290><c> B</c><00:03:57.530><c> 2</c>
+
+00:03:57.759 --> 00:03:57.769 align:start position:0%
+terminal right if you want to solve B 2
+ 
+
+00:03:57.769 --> 00:04:03.550 align:start position:0%
+terminal right if you want to solve B 2
+then<00:03:58.489><c> you</c><00:03:58.670><c> see</c><00:03:58.910><c> B</c><00:03:59.870><c> 2</c><00:04:00.050><c> is</c><00:04:00.200><c> at</c><00:04:00.350><c> T</c><00:04:00.530><c> high</c><00:04:00.739><c> when</c><00:04:01.280><c> 4</c><00:04:01.820><c> 5</c><00:04:02.780><c> 6</c>
+
+00:04:03.550 --> 00:04:03.560 align:start position:0%
+then you see B 2 is at T high when 4 5 6
+ 
+
+00:04:03.560 --> 00:04:06.940 align:start position:0%
+then you see B 2 is at T high when 4 5 6
+&amp;<00:04:03.860><c> 7</c><00:04:03.910><c> terminal</c><00:04:04.910><c> is</c><00:04:05.030><c> on</c><00:04:05.239><c> so</c><00:04:06.019><c> we</c><00:04:06.140><c> can</c><00:04:06.260><c> say</c><00:04:06.470><c> B</c><00:04:06.680><c> 2</c>
+
+00:04:06.940 --> 00:04:06.950 align:start position:0%
+&amp; 7 terminal is on so we can say B 2
+ 
+
+00:04:06.950 --> 00:04:15.330 align:start position:0%
+&amp; 7 terminal is on so we can say B 2
+that<00:04:07.700><c> is</c><00:04:07.850><c> active</c><00:04:08.209><c> high</c><00:04:08.500><c> during</c><00:04:09.500><c> 4</c><00:04:09.910><c> 5</c><00:04:11.709><c> 6</c><00:04:12.709><c> &amp;</c><00:04:13.160><c> 7</c>
+
+00:04:15.330 --> 00:04:15.340 align:start position:0%
+ 
+ 
+
+00:04:15.340 --> 00:04:20.440 align:start position:0%
+ 
+terminal<00:04:16.340><c> as</c><00:04:16.940><c> if</c><00:04:17.930><c> you</c><00:04:18.049><c> want</c><00:04:18.230><c> to</c><00:04:18.350><c> calculate</c><00:04:19.209><c> B</c><00:04:20.209><c> 1</c>
+
+00:04:20.440 --> 00:04:20.450 align:start position:0%
+terminal as if you want to calculate B 1
+ 
+
+00:04:20.450 --> 00:04:25.150 align:start position:0%
+terminal as if you want to calculate B 1
+then<00:04:21.019><c> you</c><00:04:21.200><c> see</c><00:04:21.550><c> B</c><00:04:22.550><c> 1</c><00:04:22.700><c> is</c><00:04:22.820><c> active</c><00:04:23.180><c> high</c><00:04:23.360><c> during</c><00:04:24.169><c> 2</c>
+
+00:04:25.150 --> 00:04:25.160 align:start position:0%
+then you see B 1 is active high during 2
+ 
+
+00:04:25.160 --> 00:04:36.159 align:start position:0%
+then you see B 1 is active high during 2
+3<00:04:26.140><c> 6</c><00:04:27.140><c> &amp;</c><00:04:27.440><c> 7</c><00:04:28.010><c> terminal</c><00:04:29.350><c> 2</c><00:04:30.350><c> 3</c><00:04:32.200><c> 6</c><00:04:33.200><c> &amp;</c><00:04:34.390><c> 7</c><00:04:35.390><c> terminal</c><00:04:36.020><c> so</c>
+
+00:04:36.159 --> 00:04:36.169 align:start position:0%
+3 6 &amp; 7 terminal 2 3 6 &amp; 7 terminal so
+ 
+
+00:04:36.169 --> 00:04:39.119 align:start position:0%
+3 6 &amp; 7 terminal 2 3 6 &amp; 7 terminal so
+oaring<00:04:36.650><c> operation</c><00:04:37.130><c> that</c><00:04:37.280><c> we</c><00:04:37.430><c> need</c><00:04:37.610><c> to</c><00:04:37.760><c> do</c>
+
+00:04:39.119 --> 00:04:39.129 align:start position:0%
+oaring operation that we need to do
+ 
+
+00:04:39.129 --> 00:04:44.649 align:start position:0%
+oaring operation that we need to do
+-<00:04:40.129><c> how</c><00:04:40.370><c> b0</c><00:04:41.240><c> and</c><00:04:41.919><c> coding</c><00:04:42.919><c> if</c><00:04:43.280><c> you</c><00:04:43.639><c> observe</c><00:04:44.090><c> it</c><00:04:44.509><c> is</c>
+
+00:04:44.649 --> 00:04:44.659 align:start position:0%
+- how b0 and coding if you observe it is
+ 
+
+00:04:44.659 --> 00:04:48.070 align:start position:0%
+- how b0 and coding if you observe it is
+active<00:04:45.080><c> high</c><00:04:45.229><c> during</c><00:04:45.710><c> one</c><00:04:45.949><c> three</c><00:04:46.819><c> five</c><00:04:47.720><c> seven</c>
+
+00:04:48.070 --> 00:04:48.080 align:start position:0%
+active high during one three five seven
+ 
+
+00:04:48.080 --> 00:04:54.339 align:start position:0%
+active high during one three five seven
+and<00:04:48.949><c> nine</c><00:04:49.599><c> so</c><00:04:50.599><c> oaring</c><00:04:50.990><c> of</c><00:04:51.199><c> one</c><00:04:51.940><c> three</c><00:04:53.349><c> five</c>
+
+00:04:54.339 --> 00:04:54.349 align:start position:0%
+and nine so oaring of one three five
+ 
+
+00:04:54.349 --> 00:05:00.100 align:start position:0%
+and nine so oaring of one three five
+seven<00:04:55.150><c> and</c><00:04:56.150><c> nine</c><00:04:56.949><c> that</c><00:04:57.949><c> will</c><00:04:58.159><c> result</c><00:04:58.550><c> in</c><00:04:58.819><c> to</c><00:04:59.110><c> be</c>
+
+00:05:00.100 --> 00:05:00.110 align:start position:0%
+seven and nine that will result in to be
+ 
+
+00:05:00.110 --> 00:05:03.820 align:start position:0%
+seven and nine that will result in to be
+zero<00:05:00.530><c> so</c><00:05:00.819><c> this</c><00:05:01.819><c> is</c><00:05:01.970><c> what</c><00:05:02.259><c> boolean</c><00:05:03.259><c> expression</c>
+
+00:05:03.820 --> 00:05:03.830 align:start position:0%
+zero so this is what boolean expression
+ 
+
+00:05:03.830 --> 00:05:07.529 align:start position:0%
+zero so this is what boolean expression
+that<00:05:03.979><c> we</c><00:05:04.190><c> have</c><00:05:04.430><c> and</c><00:05:04.669><c> now</c><00:05:05.210><c> we</c><00:05:05.629><c> are</c><00:05:05.720><c> able</c><00:05:06.080><c> to</c><00:05:06.289><c> make</c>
+
+00:05:07.529 --> 00:05:07.539 align:start position:0%
+that we have and now we are able to make
+ 
+
+00:05:07.539 --> 00:05:10.360 align:start position:0%
+that we have and now we are able to make
+circuit<00:05:08.539><c> which</c><00:05:08.780><c> will</c><00:05:08.930><c> solve</c><00:05:09.830><c> this</c><00:05:10.009><c> boolean</c>
+
+00:05:10.360 --> 00:05:10.370 align:start position:0%
+circuit which will solve this boolean
+ 
+
+00:05:10.370 --> 00:05:14.020 align:start position:0%
+circuit which will solve this boolean
+expression<00:05:11.000><c> so</c><00:05:11.870><c> to</c><00:05:11.930><c> have</c><00:05:12.319><c> a</c><00:05:12.590><c> circuit</c><00:05:13.159><c> here</c>
+
+00:05:14.020 --> 00:05:14.030 align:start position:0%
+expression so to have a circuit here
+ 
+
+00:05:14.030 --> 00:05:18.490 align:start position:0%
+expression so to have a circuit here
+I'll<00:05:14.300><c> be</c><00:05:14.599><c> going</c><00:05:14.810><c> to</c><00:05:14.960><c> connect</c><00:05:17.020><c> input</c><00:05:18.020><c> terminals</c>
+
+00:05:18.490 --> 00:05:18.500 align:start position:0%
+I'll be going to connect input terminals
+ 
+
+00:05:18.500 --> 00:05:27.909 align:start position:0%
+I'll be going to connect input terminals
+so<00:05:18.979><c> see</c><00:05:19.159><c> we</c><00:05:19.789><c> have</c><00:05:20.000><c> 0</c><00:05:20.360><c> 1</c><00:05:20.990><c> 2</c><00:05:21.710><c> 3</c><00:05:22.659><c> 4</c><00:05:23.659><c> 5</c><00:05:24.500><c> 6</c><00:05:25.310><c> 7</c><00:05:26.180><c> 8</c><00:05:26.599><c> 9</c>
+
+00:05:27.909 --> 00:05:27.919 align:start position:0%
+so see we have 0 1 2 3 4 5 6 7 8 9
+ 
+
+00:05:27.919 --> 00:05:30.629 align:start position:0%
+so see we have 0 1 2 3 4 5 6 7 8 9
+these<00:05:28.129><c> are</c><00:05:28.340><c> my</c><00:05:28.460><c> input</c><00:05:28.819><c> terminals</c><00:05:29.300><c> let</c><00:05:30.229><c> us</c>
+
+00:05:30.629 --> 00:05:30.639 align:start position:0%
+these are my input terminals let us
+ 
+
+00:05:30.639 --> 00:05:37.180 align:start position:0%
+these are my input terminals let us
+stretch<00:05:31.639><c> a</c><00:05:32.000><c> line</c><00:05:33.669><c> now</c><00:05:35.319><c> first</c><00:05:36.319><c> I</c><00:05:36.590><c> will</c><00:05:37.129><c> explain</c>
+
+00:05:37.180 --> 00:05:37.190 align:start position:0%
+stretch a line now first I will explain
+ 
+
+00:05:37.190 --> 00:05:42.399 align:start position:0%
+stretch a line now first I will explain
+you<00:05:37.520><c> how</c><00:05:38.800><c> we</c><00:05:39.800><c> can</c><00:05:39.949><c> simplify</c><00:05:40.340><c> B</c><00:05:40.669><c> 3</c><00:05:40.940><c> so</c><00:05:41.449><c> you</c><00:05:41.479><c> see</c><00:05:41.840><c> B</c>
+
+00:05:42.399 --> 00:05:42.409 align:start position:0%
+you how we can simplify B 3 so you see B
+ 
+
+00:05:42.409 --> 00:05:48.730 align:start position:0%
+you how we can simplify B 3 so you see B
+3<00:05:42.680><c> is</c><00:05:42.740><c> 8</c><00:05:43.159><c> or</c><00:05:43.599><c> 9</c><00:05:44.599><c> so</c><00:05:44.979><c> here</c><00:05:46.960><c> we</c><00:05:47.960><c> need</c><00:05:48.110><c> to</c><00:05:48.169><c> have</c><00:05:48.500><c> or</c>
+
+00:05:48.730 --> 00:05:48.740 align:start position:0%
+3 is 8 or 9 so here we need to have or
+ 
+
+00:05:48.740 --> 00:05:56.260 align:start position:0%
+3 is 8 or 9 so here we need to have or
+gate<00:05:49.659><c> here</c><00:05:50.659><c> we</c><00:05:50.900><c> have</c><00:05:51.110><c> B</c><00:05:51.289><c> 3</c><00:05:51.560><c> so</c><00:05:52.520><c> that</c><00:05:52.669><c> is</c><00:05:53.319><c> 8</c><00:05:54.319><c> or</c><00:05:55.270><c> 9</c>
+
+00:05:56.260 --> 00:05:56.270 align:start position:0%
+gate here we have B 3 so that is 8 or 9
+ 
+
+00:05:56.270 --> 00:05:59.379 align:start position:0%
+gate here we have B 3 so that is 8 or 9
+so<00:05:56.509><c> that</c><00:05:56.539><c> is</c><00:05:56.810><c> my</c><00:05:56.990><c> B</c><00:05:57.139><c> 3</c><00:05:57.490><c> now</c><00:05:58.490><c> if</c><00:05:58.729><c> you</c><00:05:58.849><c> see</c><00:05:59.029><c> what</c><00:05:59.270><c> is</c>
+
+00:05:59.379 --> 00:05:59.389 align:start position:0%
+so that is my B 3 now if you see what is
+ 
+
+00:05:59.389 --> 00:06:06.120 align:start position:0%
+so that is my B 3 now if you see what is
+B<00:05:59.630><c> 2</c><00:05:59.840><c> so</c><00:06:00.080><c> that</c><00:06:00.199><c> is</c><00:06:00.550><c> 4</c><00:06:01.550><c> or</c><00:06:01.819><c> 5</c><00:06:02.449><c> or</c><00:06:02.719><c> 6</c><00:06:02.779><c> or</c><00:06:03.560><c> 7</c><00:06:04.779><c> so</c><00:06:05.779><c> here</c>
+
+00:06:06.120 --> 00:06:06.130 align:start position:0%
+B 2 so that is 4 or 5 or 6 or 7 so here
+ 
+
+00:06:06.130 --> 00:06:14.170 align:start position:0%
+B 2 so that is 4 or 5 or 6 or 7 so here
+to<00:06:07.130><c> have</c><00:06:07.370><c> B</c><00:06:07.610><c> 2</c><00:06:09.490><c> we</c><00:06:10.490><c> have</c><00:06:11.050><c> for</c><00:06:12.050><c> that</c><00:06:12.879><c> is</c><00:06:13.879><c> this</c>
+
+00:06:14.170 --> 00:06:14.180 align:start position:0%
+to have B 2 we have for that is this
+ 
+
+00:06:14.180 --> 00:06:21.279 align:start position:0%
+to have B 2 we have for that is this
+terminal<00:06:14.659><c> or</c><00:06:14.949><c> 5</c><00:06:16.000><c> or</c><00:06:17.000><c> 6</c><00:06:17.259><c> or</c><00:06:18.789><c> 7</c><00:06:19.810><c> right</c><00:06:20.810><c> so</c><00:06:21.020><c> that</c><00:06:21.169><c> is</c>
+
+00:06:21.279 --> 00:06:21.289 align:start position:0%
+terminal or 5 or 6 or 7 right so that is
+ 
+
+00:06:21.289 --> 00:06:24.279 align:start position:0%
+terminal or 5 or 6 or 7 right so that is
+how<00:06:21.409><c> we</c><00:06:21.529><c> can</c><00:06:21.710><c> have</c><00:06:21.860><c> me</c><00:06:22.009><c> to</c><00:06:22.300><c> now</c><00:06:23.300><c> see</c><00:06:23.539><c> to</c><00:06:23.840><c> have</c><00:06:24.020><c> B</c>
+
+00:06:24.279 --> 00:06:24.289 align:start position:0%
+how we can have me to now see to have B
+ 
+
+00:06:24.289 --> 00:06:31.149 align:start position:0%
+how we can have me to now see to have B
+1<00:06:24.879><c> it</c><00:06:25.879><c> is</c><00:06:25.940><c> 2</c><00:06:26.419><c> or</c><00:06:26.990><c> 3</c><00:06:27.590><c> or</c><00:06:27.830><c> 6</c><00:06:28.430><c> or</c><00:06:28.729><c> 7</c><00:06:29.500><c> so</c><00:06:30.500><c> here</c><00:06:30.529><c> we</c><00:06:31.039><c> need</c>
+
+00:06:31.149 --> 00:06:31.159 align:start position:0%
+1 it is 2 or 3 or 6 or 7 so here we need
+ 
+
+00:06:31.159 --> 00:06:37.290 align:start position:0%
+1 it is 2 or 3 or 6 or 7 so here we need
+to<00:06:31.400><c> have</c><00:06:31.550><c> or</c><00:06:31.759><c> gate</c><00:06:33.279><c> this</c><00:06:34.279><c> is</c><00:06:34.340><c> B</c><00:06:34.759><c> 1</c><00:06:35.000><c> and</c><00:06:35.650><c> that</c><00:06:36.650><c> is</c>
+
+00:06:37.290 --> 00:06:37.300 align:start position:0%
+to have or gate this is B 1 and that is
+ 
+
+00:06:37.300 --> 00:06:46.990 align:start position:0%
+to have or gate this is B 1 and that is
+two<00:06:38.860><c> or</c><00:06:39.969><c> three</c><00:06:41.229><c> or</c><00:06:42.580><c> six</c><00:06:43.580><c> or</c><00:06:44.349><c> seven</c><00:06:45.669><c> see</c><00:06:46.669><c> that</c><00:06:46.849><c> is</c>
+
+00:06:46.990 --> 00:06:47.000 align:start position:0%
+two or three or six or seven see that is
+ 
+
+00:06:47.000 --> 00:06:51.760 align:start position:0%
+two or three or six or seven see that is
+how<00:06:47.120><c> we</c><00:06:47.240><c> can</c><00:06:47.419><c> have</c><00:06:47.570><c> B</c><00:06:47.750><c> 1</c><00:06:48.219><c> right</c><00:06:49.659><c> now</c><00:06:50.659><c> to</c><00:06:51.110><c> have</c><00:06:51.289><c> B</c>
+
+00:06:51.760 --> 00:06:51.770 align:start position:0%
+how we can have B 1 right now to have B
+ 
+
+00:06:51.770 --> 00:06:52.810 align:start position:0%
+how we can have B 1 right now to have B
+0
+
+00:06:52.810 --> 00:06:52.820 align:start position:0%
+0
+ 
+
+00:06:52.820 --> 00:06:55.510 align:start position:0%
+0
+you<00:06:52.880><c> see</c><00:06:53.030><c> it</c><00:06:53.300><c> is</c><00:06:53.450><c> one</c><00:06:53.870><c> or</c><00:06:54.140><c> three</c><00:06:54.470><c> or</c><00:06:54.770><c> five</c><00:06:55.280><c> or</c>
+
+00:06:55.510 --> 00:06:55.520 align:start position:0%
+you see it is one or three or five or
+ 
+
+00:06:55.520 --> 00:07:00.030 align:start position:0%
+you see it is one or three or five or
+seven<00:06:55.970><c> or</c><00:06:56.330><c> nine</c><00:06:57.160><c> so</c><00:06:58.160><c> here</c><00:06:58.370><c> -</c><00:06:58.760><c> how</c><00:06:58.940><c> beezy</c><00:06:59.420><c> row</c><00:06:59.540><c> I</c>
+
+00:07:00.030 --> 00:07:00.040 align:start position:0%
+seven or nine so here - how beezy row I
+ 
+
+00:07:00.040 --> 00:07:13.530 align:start position:0%
+seven or nine so here - how beezy row I
+need<00:07:01.040><c> to</c><00:07:01.220><c> connect</c><00:07:04.360><c> one</c><00:07:06.250><c> or</c><00:07:07.540><c> three</c><00:07:09.010><c> or</c><00:07:10.450><c> five</c><00:07:11.950><c> or</c>
+
+00:07:13.530 --> 00:07:13.540 align:start position:0%
+need to connect one or three or five or
+ 
+
+00:07:13.540 --> 00:07:17.860 align:start position:0%
+need to connect one or three or five or
+seven<00:07:14.540><c> or</c><00:07:14.750><c> nine</c><00:07:15.940><c> see</c><00:07:16.940><c> that</c><00:07:17.180><c> is</c><00:07:17.330><c> how</c><00:07:17.480><c> we</c><00:07:17.540><c> can</c>
+
+00:07:17.860 --> 00:07:17.870 align:start position:0%
+seven or nine see that is how we can
+ 
+
+00:07:17.870 --> 00:07:22.150 align:start position:0%
+seven or nine see that is how we can
+have<00:07:18.620><c> B</c><00:07:19.490><c> 0</c><00:07:19.850><c> right</c><00:07:20.630><c> so</c><00:07:20.900><c> this</c><00:07:21.560><c> is</c><00:07:21.710><c> how</c><00:07:21.830><c> we</c><00:07:21.890><c> can</c>
+
+00:07:22.150 --> 00:07:22.160 align:start position:0%
+have B 0 right so this is how we can
+ 
+
+00:07:22.160 --> 00:07:25.570 align:start position:0%
+have B 0 right so this is how we can
+form<00:07:22.490><c> a</c><00:07:22.670><c> circuit</c><00:07:23.210><c> for</c><00:07:23.630><c> decimal</c><00:07:24.200><c> -</c><00:07:24.440><c> BCD</c><00:07:24.920><c> encoder</c>
+
+00:07:25.570 --> 00:07:25.580 align:start position:0%
+form a circuit for decimal - BCD encoder
+ 
+
+00:07:25.580 --> 00:07:27.370 align:start position:0%
+form a circuit for decimal - BCD encoder
+I<00:07:25.820><c> hope</c><00:07:26.120><c> that</c><00:07:26.390><c> you</c><00:07:26.570><c> have</c><00:07:26.720><c> understood</c><00:07:26.750><c> this</c>
+
+00:07:27.370 --> 00:07:27.380 align:start position:0%
+I hope that you have understood this
+ 
+
+00:07:27.380 --> 00:07:29.260 align:start position:0%
+I hope that you have understood this
+session<00:07:27.650><c> thank</c><00:07:28.580><c> you</c><00:07:28.730><c> so</c><00:07:28.880><c> much</c><00:07:29.000><c> for</c><00:07:29.180><c> watching</c>
+
+00:07:29.260 --> 00:07:29.270 align:start position:0%
+session thank you so much for watching
+ 
+
+00:07:29.270 --> 00:07:31.510 align:start position:0%
+session thank you so much for watching
+this<00:07:29.570><c> video</c><00:07:29.750><c> please</c><00:07:30.440><c> do</c><00:07:30.740><c> give</c><00:07:30.770><c> your</c><00:07:31.070><c> valuable</c>
+
+00:07:31.510 --> 00:07:31.520 align:start position:0%
+this video please do give your valuable
+ 
+
+00:07:31.520 --> 00:07:33.160 align:start position:0%
+this video please do give your valuable
+suggestions<00:07:31.850><c> the</c><00:07:32.150><c> reason</c><00:07:32.480><c> is</c><00:07:32.600><c> based</c><00:07:32.870><c> on</c><00:07:33.050><c> your</c>
+
+00:07:33.160 --> 00:07:33.170 align:start position:0%
+suggestions the reason is based on your
+ 
+
+00:07:33.170 --> 00:07:35.470 align:start position:0%
+suggestions the reason is based on your
+suggestions<00:07:33.680><c> in</c><00:07:33.830><c> future</c><00:07:34.220><c> I</c><00:07:34.430><c> will</c><00:07:34.970><c> make</c><00:07:35.090><c> videos</c>
+
+00:07:35.470 --> 00:07:35.480 align:start position:0%
+suggestions in future I will make videos
+ 
+
+00:07:35.480 --> 00:07:37.330 align:start position:0%
+suggestions in future I will make videos
+which<00:07:35.750><c> will</c><00:07:35.870><c> resolve</c><00:07:36.260><c> queries</c><00:07:36.680><c> of</c><00:07:36.860><c> students</c>
+
+00:07:37.330 --> 00:07:37.340 align:start position:0%
+which will resolve queries of students
+ 
+
+00:07:37.340 --> 00:07:40.630 align:start position:0%
+which will resolve queries of students
+so<00:07:37.940><c> your</c><00:07:38.090><c> suggestions</c><00:07:38.660><c> are</c><00:07:39.160><c> motivating</c><00:07:40.160><c> me</c><00:07:40.340><c> so</c>
+
+00:07:40.630 --> 00:07:40.640 align:start position:0%
+so your suggestions are motivating me so
+ 
+
+00:07:40.640 --> 00:07:42.640 align:start position:0%
+so your suggestions are motivating me so
+please<00:07:40.790><c> give</c><00:07:41.120><c> it</c><00:07:41.210><c> over</c><00:07:41.330><c> here</c><00:07:41.450><c> thank</c><00:07:42.410><c> you</c><00:07:42.530><c> so</c>
+
+00:07:42.640 --> 00:07:42.650 align:start position:0%
+please give it over here thank you so
+ 
+
+00:07:42.650 --> 00:07:45.700 align:start position:0%
+please give it over here thank you so
+much<00:07:42.980><c> for</c><00:07:43.130><c> watching</c><00:07:43.430><c> this</c><00:07:43.520><c> video</c>
+
