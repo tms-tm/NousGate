@@ -1,0 +1,13 @@
+.git
+.claude
+marketing
+tools
+capture.mjs
+backend/config.txt
+backend/out
+backend/sources.txt
+backend/data/attempts.txt
+backend/data/inventory.txt
+backend/data/transactions.txt
+backend/data/ai_log.txt
+backend/data/reports
