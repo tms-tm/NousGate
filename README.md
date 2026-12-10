@@ -37,6 +37,18 @@ Log in with the demo account: username `demo`, PIN `1234`. The lecturer (admin) 
 
 Without a key, everything works and the AI features show Bit's offline notes. To turn the AI on, copy `backend/config.example.txt` to `backend/config.txt` and put the key after `API_KEY=`. `config.txt` is ignored by git, so the key is never committed.
 
+## Questions and grading
+
+The question bank is `backend/data/questions.txt`: 124 multiple-choice questions (56 in 6A, 68 in 6B) across 22 topics, each marked Easy, Medium, Hard or Trap. Lessons cover 47 concepts (24 in 6A, 23 in 6B), listed in `lessons.txt`.
+
+Each question is one line of 16 fields separated by `|`: id, module, topic, difficulty, the right answer (0 to 3), the question, four options, a hint, an explanation, and a note on each option saying why it is right or tempting. Broken lines are skipped when the file loads.
+
+`QuizService` grades every answer and returns a `GradeResult`: right or wrong, coins and XP earned, the new coin balance, the level, and whether the student levelled up. Only the first correct answer to a question pays the full reward for its difficulty; a streak bonus adds coins, a Boost doubles them, and a repeat earns only a little XP. A wrong answer resets the streak. Every attempt is added to `attempts.txt`, so progress survives a restart.
+
+`LessonService` pays coins and XP the first time a student finishes a concept (saved in `lesson_progress.txt`); finishing it again pays nothing. `ReportService` writes `class_results_report.txt` and `leaderboard_report.txt` to `data/reports/` for the lecturer.
+
+If the lecturer edits or deletes a question id that does not exist, `QuestionBank` throws a `QuestionNotFoundException`.
+
 ## Folders
 
 ```
