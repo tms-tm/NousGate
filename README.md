@@ -6,6 +6,16 @@ A revision site for WIX1003 Chapter 6 (6A combinational circuits, 6B sequential 
 - **Backend:** Java (JDK only, no libraries). It holds every rule, the data files and the AI calls.
 - **Frontend:** HTML, CSS and JavaScript, served by the Java backend and talking to it through `/api/...`.
 - **Live copy:** https://nousgate.up.railway.app/
+- **Report (PDF):** https://drive.google.com/file/d/1lLR6Dgw4P0Ld2mj9oTwdt69FapSn_lkX/view?usp=drive_link
+
+## Team: DinoIsOne (Group 72)
+
+| Member | Package |
+|---|---|
+| Wong Yik Sheng (leader) | `core` |
+| Tan Yong Sheng | `quiz` |
+| Adam Go Zi Yang | `game` |
+| Bryan Yeo Chin Kiat | `web` and AI |
 
 ## How to run
 
@@ -21,7 +31,7 @@ sh backend/run.sh
 
 The script compiles the Java code and starts the server. When the terminal shows the menu, open **http://localhost:8081/** in a browser. Keep the terminal open; closing it stops the server.
 
-Log in with the demo account: username `demo`, PIN `1234`.
+Log in with the demo account: username `demo`, PIN `1234`. The lecturer (admin) account is `admin`, PIN `0000`; it works in the text menu only.
 
 ### AI key (optional)
 
@@ -38,7 +48,7 @@ assets/                mascot images
 backend/src/           the Java code: core (users, menus, files), quiz, game (shop, items, levels), web (server, API, AI)
 backend/data/          every .txt data file, already seeded
 Dockerfile, start.sh   how the live copy runs on Railway
-submission/            the project report and the demo video
+NousGate_FOP_Report.docx  the project report
 ```
 
 More detail (settings, every account, the self-test and troubleshooting) is in [backend/README.md](backend/README.md).
