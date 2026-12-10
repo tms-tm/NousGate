@@ -88,11 +88,10 @@ backend/
   src/game/   shop items, shop, inventory, levels, leaderboard      (member 3)
   src/web/    web server, API, JSON, AI helper and AI features      (member 4)
   data/       every .txt data file (seeded); reports/ is created when a report is saved
-  tools/export_banks.js   made questions.txt and lessons.txt from the site's question banks (run once, with Node)
   config.example.txt      copy to config.txt
 ```
 
-Every data file format is listed in `docs/REPORT-NOTES.md`. To start over with fresh data, delete `attempts.txt`, `inventory.txt`, `transactions.txt` and `ai_log.txt` from `data/`; the program recreates them.
+Every data file format is listed in the project report. To start over with fresh data, delete `attempts.txt`, `inventory.txt`, `transactions.txt` and `ai_log.txt` from `data/`; the program recreates them.
 
 ## Troubleshooting
 

@@ -1,5 +1,5 @@
 /* NousGate RPG shell: the HUD, Bit's dialogue box, glove-cursor lists, keys, the curtain between screens,
-   and the code for each game screen (chosen by <body data-screen>). Plan: docs/UX-PLAN.md.
+   and the code for each game screen (chosen by <body data-screen>).
    No game rules here: numbers come from Java through NG.backend (backend-hook.js). Loaded after it. */
 (function(){
 'use strict';

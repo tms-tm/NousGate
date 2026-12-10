@@ -1,1 +1,10 @@
 .claude/
+
+# Only the app goes on GitHub. Planning notes, video material and dev tools stay on our PCs.
+docs/
+tools/
+marketing/
+backend/tools/
+backend/reset-demo.bat
+assets/mascot/*.py
+capture.mjs
